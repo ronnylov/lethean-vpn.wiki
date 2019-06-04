@@ -12,7 +12,7 @@ Then you must give the user a pasword:
 ```
 Store this password in a safe place and don't loose it. Yo will need it to login to your server.
 
-If your user have a different name you can create the group lthn and add this user to the lthn group. Let's say if we created an user named vpnuser (instead of lthn above) then following steps would have been needed.
+If your user have a different name you can create the group lthn and add this user to the lthn group. Let's say if we created an user named vpnuser (instead of lthn above) then following steps would have been needed. This is only needed if your user have other name than lthn.
 
 ```bash
 # groupadd lthn
