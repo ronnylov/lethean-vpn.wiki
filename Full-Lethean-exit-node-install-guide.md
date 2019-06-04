@@ -58,9 +58,31 @@ Last login: Tue Jun  4 15:37:04 2019 from 123.123.123.123
 lthn@vps694579:~$
 
 ```
-Test if you can install system updates with lthn user using sudo. It may ask for your password to execute this.
+Test if you can install system updates with lthn user using sudo. It will ask for your password to execute this and first time you do this you also get a warning message. You can ignore the warning and enter your password for lthn user.
 ```bash
 $ sudo apt-get update
 $ sudo apt-get upgrade
 ```
 
+## Disable remote root login
+If sudo worked for the lthn user in previous section you should disable remote root login for security reasons.
+```bash
+$ sudo nano /etc/ssh/sshd_config
+```
+Change following line
+```bash
+PermitRootLogin yes
+```
+To this line:
+```bash
+PermitRootLogin no
+```
+Save the file with Ctrl-O and press Enter.
+Exit nano with Ctrl-X
+
+Reboot the server and then check that you can't login with root user but can login with lthn user.
+To reboot:
+```bash
+sudo reboot
+```
+Then login again as described in previous sections of this guide.
