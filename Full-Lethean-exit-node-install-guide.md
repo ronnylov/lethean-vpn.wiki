@@ -29,7 +29,7 @@ Before installing anything we want to make sure that the operating system is up-
 # apt-get update
 # apt-get upgrade
 ```
-Answer Y to any quastions if you want to install upgraded packages. Then we want to install sudo to make it possible for the lthn user to do system administration.
+Answer Y to any questions if you want to install upgraded packages. Then we want to install sudo to make it possible for the lthn user to do system administration.
 ```bash
 # apt-get install sudo
 ```
