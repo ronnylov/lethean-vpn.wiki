@@ -33,4 +33,5 @@ Answer Y to any quastions if you want to install upgraded packages. Then we want
 Now we add the lthn user to the sudo group to allow that this user can use sudo for system administration.
 ```bash
 # gpasswd -a lthn sudo
+Adding user lthn to group sudo
 ```
