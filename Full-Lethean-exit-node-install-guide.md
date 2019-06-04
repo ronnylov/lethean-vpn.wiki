@@ -242,6 +242,11 @@ There is no mandatory client configuration in this file so we try create an empt
 ```bash
 sudo touch /etc/lthn/dispatcher.ini
 ```
+Yes now it works to list exit nodes:
+```bash
+$ lthnvpnc list
+```
+So it looks like that the client part of lethean-vpn is functional.
 
 If you want to play with the VPN client lthnvpnc you would need a wallet too. On a remote server we could open the command line wallet in one window (using Another terminal window with ssh remote Connection to the exit node or PuTTY or even tmux to switch windows) and the lthnvpnc in another window.
 
