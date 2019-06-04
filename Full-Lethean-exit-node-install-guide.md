@@ -113,3 +113,9 @@ With your own domain name you could login from Another Linux machine like this:
 ssh lthn@usnode.extremenet.com
 ```
 Or enter usnode.extremenet.com instead of the ip address in the "Host name (or IP address)" in PuTTY.
+After you login your command line prompt would look like:
+```bash
+lthn@usnode:~$
+```
+This is handy when you are remotely connected to different machines because you see which machine you are logged in to and what user is logged in. It is easy to mix upp your terminal windows...
+
