@@ -102,3 +102,6 @@ sudo nano /etc/hostname
 On this particular server I also had to change "manage_etc_hosts" to false in the file /etc/cloud/cloud.cfg to allow this change (there was a message in the /etc/hosts file that told me to do so, first time I ever seen that).
 
 Reboot and and login again to see if the hostname at command line prompt was changed.
+
+## Get a doimain name for your exit node (optional)
+Let's say you own the domain extremenet.com and want to access your node by usnode.extremenet.com you add an A-record to your DNS settings for extrementet.com with the name usnode and enter your IP-address for the exit node to that A-record. An alternative if you have dynamic IP-address as your public internet address (this should also work if you have static IP) is to get a domain name at [DuckDNS](https://www.duckdns.org/) and use an updater script for DuckDNS. An example how to do this is described in [this](https://github.com/T00mm/duckdns) github repository.
