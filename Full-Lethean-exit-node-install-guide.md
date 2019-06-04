@@ -86,3 +86,5 @@ To reboot:
 sudo reboot
 ```
 Then login again as described in previous sections of this guide.
+If you try to login as root with the root password it should respond with "Access denied".
+Login with lthn user and password and use sudo before commands that need root access.
