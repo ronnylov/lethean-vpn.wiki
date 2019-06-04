@@ -3,3 +3,8 @@ To follow this guide you need basic knowledge how to use Linux by command line i
 When you first login on a debian server you login as root user. You must create a normal user that is a member of the lthn group. Easiest way to do this is to name the user lthn.
 
 `# useradd -m lthn`
+
+If your user have a different name you can create the group lthn and add this user to the lthn group. Let's say if we created an user named vpnuser (instead of lthn above) then following steps would have been needed.
+
+`# groupadd lthn`
+`# gpasswd -a vpnuser lthn`
