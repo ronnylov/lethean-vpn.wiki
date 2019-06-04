@@ -118,5 +118,8 @@ With your own domain name you could login from Another Linux machine like this:
 ```bash
 ssh lthn@usnode.extremenet.com
 ```
-Or enter usnode.extremenet.com instead of the ip address in the "Host name (or IP address)" in PuTTY.
+Or enter usnode.extremenet.com instead of the ip address in the "Host name (or IP address)" in PuTTY and then login as user lthn.
+
+## Add Lethean package repository to Debian package manager.
+There is a description how to do this [here](http://monitor.lethean.io/dl/readme.txt).
 
