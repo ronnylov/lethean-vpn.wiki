@@ -203,7 +203,7 @@ lthn@pl01:~$ systemctl status
              └─systemd-journald.service
                └─460 /lib/systemd/systemd-journald
 ```
-Tinyproxy is used for the Proxy service but we have not installed a firewall yet and we don't want people to use tinyproxy unathorized so we should disable and stop that for now. Haproxy is started by lethean-vpn so we don't need that service running in background. Se we disable and stop tinyproxy and haproxy services. I Think a service should always be manually configured before being started so debian is doing this wrong.
+Tinyproxy is used for the Proxy service but we have not installed a firewall yet and we don't want people to use tinyproxy unathorized so we should disable and stop that for now. Haproxy is started by lethean-vpn so we don't need that service running in background. Se we disable and stop tinyproxy and haproxy services. In my personal opinion a service should always be manually configured before being started so debian is doing this wrong when autostarting them.
 
 ```bash
 $ sudo systemctl stop haproxy.service
@@ -211,4 +211,20 @@ $ sudo systemctl stop tinyproxy.service
 $ sudo systemctl disable haproxy.service
 $ sudo systemctl disable tinyproxy.service
 ```
+
+Let's check them:
+```bash
+$ systemctl status haproxy.service
+● haproxy.service - HAProxy Load Balancer
+   Loaded: loaded (/lib/systemd/system/haproxy.service; disabled; vendor preset: enabled)
+   Active: inactive (dead)
+     Docs: man:haproxy(1)
+           file:/usr/share/doc/haproxy/configuration.txt.gz
+```
+
+We see that the service is disabled and inactive. Check tinyproxy service in the same way:
+```bash
+$ systemctl status tinyproxy.service
+```
+It should also be disabled and not running.
 
