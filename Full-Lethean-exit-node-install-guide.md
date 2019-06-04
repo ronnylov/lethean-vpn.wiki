@@ -228,3 +228,25 @@ $ systemctl status tinyproxy.service
 ```
 It should also be disabled and not running.
 
+By now we should be able to start the lethean VPN client lthnvpnc, just to check that things are installed.
+We could list the existing exit nodes:
+```bash
+$ lthnvpnc list
+```
+And the result was:
+```bash
+lthnvpnc: error: File not found: //etc/lthn/dispatcher.ini
+```
+So the VPN clients needs this configuration file?
+There is no mandatory client configuration in this file so we try create an empty one.
+```bash
+sudo touch /etc/lthn/dispatcher.ini
+```
+
+If you want to play with the VPN client lthnvpnc you would need a wallet too. On a remote server we could open the command line wallet in one window (using Another terminal window with ssh remote Connection to the exit node or PuTTY or even tmux to switch windows) and the lthnvpnc in another window.
+
+For the exit node we would also need the lethean-wallet-vpn-rpc program so we install these packages.
+```bash
+sudo apt-get install lethean-wallet-cli lethean-wallet-vpn-rpc tmux
+```
+
