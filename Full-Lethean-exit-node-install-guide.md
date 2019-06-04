@@ -125,6 +125,9 @@ There is a description how to do this [here](http://monitor.lethean.io/dl/readme
 
 We are using debian Stretch so we do it like this:
 ```bash
+$ sudo apt-get update
+$ sudo apt-get upgrade
+$ sudo apt-get install apt-transport-https
 $ sudo su
 # echo  'deb [trusted=yes] http://monitor.lethean.io/dl/stretch/ ./' >/etc/apt/sources.list.d/lethean.list
 # exit
