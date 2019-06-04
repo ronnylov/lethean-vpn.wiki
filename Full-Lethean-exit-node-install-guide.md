@@ -33,5 +33,15 @@ Answer Y to any quastions if you want to install upgraded packages. Then we want
 Now we add the lthn user to the sudo group to allow that this user can use sudo for system administration.
 ```bash
 # gpasswd -a lthn sudo
-Adding user lthn to group sudo
 ```
+Reboot the server
+```bash
+# reboot
+```
+Wait for it to restart and login again but this time with lthn user and password.
+Test if you can install system updates with lthn user using sudo. It may ask for your password to execute this.
+```bash
+$ sudo apt-get update
+$ sudo apt-get upgrade
+```
+
