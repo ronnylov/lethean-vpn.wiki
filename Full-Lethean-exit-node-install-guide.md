@@ -18,4 +18,19 @@ If your user have a different name you can create the group lthn and add this us
 # groupadd lthn
 # gpasswd -a vpnuser lthn
 ```
+In the rest of this guide we assume that you have created the user lthn which is a member of lthn group.
 
+## Update system and install sudo
+Before installing anything we want to make sure that the operating system is up-to-date
+```bash
+# apt-get update
+# apt-get upgrade
+```
+Answer Y to any quastions if you want to install upgraded packages. Then we want to install sudo to make it possible for the lthn user to do system administration.
+```bash
+# apt-get install sudo
+```
+Now we add the lthn user to the sudo group to allow that this user can use sudo for system administration.
+```bash
+# gpasswd -a lthn sudo
+```
