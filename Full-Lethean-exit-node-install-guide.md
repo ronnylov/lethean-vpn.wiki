@@ -117,5 +117,5 @@ After you login your command line prompt would look like:
 ```bash
 lthn@usnode:~$
 ```
-This is handy when you are remotely connected to different machines because you see which machine you are logged in to and what user is logged in. It is easy to mix upp your terminal windows...
+This is handy when you are remotely connected to different machines because you see which machine you are logged in to and what user is logged in. It is easy to mix up your terminal windows...
 
