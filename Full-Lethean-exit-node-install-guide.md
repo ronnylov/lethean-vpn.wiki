@@ -102,6 +102,12 @@ sudo nano /etc/hostname
 On this particular server I also had to change "manage_etc_hosts" to false in the file /etc/cloud/cloud.cfg to allow this change (there was a message in the /etc/hosts file that told me to do so, first time I ever seen that).
 
 Reboot and and login again to see if the hostname at command line prompt was changed.
+Let's say you changed your host name to usnode then your command line prompt would look like this:
+```bash
+lthn@usnode:~$
+```
+This is handy when you are remotely connected to different machines because you see which machine you are logged in to and what user is logged in. It is easy to mix up your terminal windows...
+
 
 ## Get a domain name for your exit node (optional)
 Let's say you own the domain extremenet.com and want to access your node by usnode.extremenet.com you add an A-record to your DNS settings for extremenet.com with the name usnode and enter your IP-address for the exit node to that A-record.
@@ -113,9 +119,4 @@ With your own domain name you could login from Another Linux machine like this:
 ssh lthn@usnode.extremenet.com
 ```
 Or enter usnode.extremenet.com instead of the ip address in the "Host name (or IP address)" in PuTTY.
-After you login your command line prompt would look like:
-```bash
-lthn@usnode:~$
-```
-This is handy when you are remotely connected to different machines because you see which machine you are logged in to and what user is logged in. It is easy to mix up your terminal windows...
 
