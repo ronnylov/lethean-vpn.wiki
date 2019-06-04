@@ -88,3 +88,17 @@ sudo reboot
 Then login again as described in previous sections of this guide.
 If you try to login as root with the root password it should respond with "Access denied".
 Login with lthn user and password and use sudo before commands that need root access.
+
+## Change the host name (optional)
+When you rent a server you might get a strange hostname like "vps123456" or something similar that the hosting Company set during the installation of the server. You might want to change it:
+```bash
+sudo nano /etc/hostname
+```
+Change to the hostname you want. Save the file and exit nano.
+You should also replace this name and add your own domain (if you have one) in the file /etc/hosts
+```bash
+sudo nano /etc/hostname
+```
+On this particular server I also had to change "manage_etc_hosts" to false in the file /etc/cloud/cloud.cfg to allow this change (there was a message in the /etc/hosts file that told me to do so, first time I ever seen that).
+
+Reboot and and login again to see if the hostname at command line prompt was changed.
