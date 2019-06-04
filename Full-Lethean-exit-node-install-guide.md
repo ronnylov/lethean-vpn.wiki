@@ -123,3 +123,11 @@ Or enter usnode.extremenet.com instead of the ip address in the "Host name (or I
 ## Add Lethean package repository to Debian package manager.
 There is a description how to do this [here](http://monitor.lethean.io/dl/readme.txt).
 
+We are using debian Stretch so we do it like this:
+```bash
+sudo su
+echo  'deb [trusted=yes] http://monitor.lethean.io/dl/stretch/ ./' >/etc/apt/sources.list.d/lethean.list
+exit
+sudo apt-get update
+```
+
