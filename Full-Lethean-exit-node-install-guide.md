@@ -254,4 +254,4 @@ For the exit node we would also need the lethean-wallet-vpn-rpc program so we in
 ```bash
 sudo apt-get install lethean-wallet-cli lethean-wallet-vpn-rpc tmux
 ```
-
+## Run the deploy script
