@@ -4,7 +4,7 @@ To follow this guide you need basic knowledge how to use Linux by command line i
 When you first login on a debian server you login as root user. You must create a normal user that is a member of the lthn group. Easiest way to do this is to name the user lthn.
 
 ```bash
-# useradd -m lthn
+# useradd -m lthn -s /bin/bash
 ```
 Then you must give the user a pasword:
 ```bash
