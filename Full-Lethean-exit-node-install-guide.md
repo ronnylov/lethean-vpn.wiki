@@ -55,7 +55,7 @@ individual files in /usr/share/doc/*/copyright.
 Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
 permitted by applicable law.
 Last login: Tue Jun  4 15:37:04 2019 from 123.123.123.123
-lthn@vps694579:~$
+lthn@vps123456:~$
 
 ```
 Test if you can install system updates with lthn user using sudo. It will ask for your password to execute this and first time you do this you also get a warning message. You can ignore the warning and enter your password for lthn user.
