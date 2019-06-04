@@ -83,7 +83,7 @@ Exit nano with Ctrl-X
 Reboot the server and then check that you can't login with root user but can login with lthn user.
 To reboot:
 ```bash
-sudo reboot
+$ sudo reboot
 ```
 Then login again as described in previous sections of this guide.
 If you try to login as root with the root password it should respond with "Access denied".
@@ -92,12 +92,12 @@ Login with lthn user and password and use sudo before commands that need root ac
 ## Change the host name (optional)
 When you rent a server you might get a strange hostname like "vps123456" or something similar that the hosting Company set during the installation of the server. You might want to change it:
 ```bash
-sudo nano /etc/hostname
+$ sudo nano /etc/hostname
 ```
 Change to the hostname you want. Save the file and exit nano.
 You should also replace this name and add your own domain (if you have one) in the file /etc/hosts
 ```bash
-sudo nano /etc/hostname
+$ sudo nano /etc/hosts
 ```
 On this particular server I also had to change "manage_etc_hosts" to false in the file /etc/cloud/cloud.cfg to allow this change (there was a message in the /etc/hosts file that told me to do so, first time I ever seen that).
 
@@ -116,7 +116,7 @@ An alternative if you have dynamic IP-address as your public internet address (t
 
 With your own domain name you could login from Another Linux machine like this:
 ```bash
-ssh lthn@usnode.extremenet.com
+$ ssh lthn@usnode.extremenet.com
 ```
 Or enter usnode.extremenet.com instead of the ip address in the "Host name (or IP address)" in PuTTY and then login as user lthn.
 
@@ -125,9 +125,9 @@ There is a description how to do this [here](http://monitor.lethean.io/dl/readme
 
 We are using debian Stretch so we do it like this:
 ```bash
-sudo su
-echo  'deb [trusted=yes] http://monitor.lethean.io/dl/stretch/ ./' >/etc/apt/sources.list.d/lethean.list
-exit
-sudo apt-get update
+$ sudo su
+# echo  'deb [trusted=yes] http://monitor.lethean.io/dl/stretch/ ./' >/etc/apt/sources.list.d/lethean.list
+# exit
+$ sudo apt-get update
 ```
 
