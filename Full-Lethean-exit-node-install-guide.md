@@ -39,6 +39,22 @@ Reboot the server
 # reboot
 ```
 Wait for it to restart and login again but this time with lthn user and password.
+It will look something like this:
+```bash
+login as: lthn
+lthn@pl01.lethernet.com's password:
+Linux vps694579 4.9.0-9-amd64 #1 SMP Debian 4.9.168-1+deb9u2 (2019-05-13) x86_64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+Last login: Tue Jun  4 15:37:04 2019 from 123.123.123.123
+lthn@vps694579:~$
+
+```
 Test if you can install system updates with lthn user using sudo. It may ask for your password to execute this.
 ```bash
 $ sudo apt-get update
