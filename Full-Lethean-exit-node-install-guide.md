@@ -1,4 +1,7 @@
-To follow this guide you need basic knowledge how to use Linux by command line interface. We are using a fresh installed debian 9 64-bit Linux installation. You can rent a VPS online and remotely control it over ssh. If you are a windows user you can use [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html).
+To follow this guide you need basic knowledge how to use Linux by command line interface. We are using a fresh installed debian 9 64-bit Linux installation. You can rent a VPS online and remotely control it over ssh. If you are a windows user you can use [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html). Connect to the ip address of your server. If you connect from a Linux machine you can do it like this:
+```bash
+ssh root@125.124.123.122
+```
 
 ## Create user and group
 When you first login on a debian server you login as root user. You must create a normal user that is a member of the lthn group. Easiest way to do this is to name the user lthn.
@@ -42,7 +45,7 @@ Wait for it to restart and login again but this time with lthn user and password
 It will look something like this:
 ```bash
 login as: lthn
-lthn@pl01.lethernet.com's password:
+lthn@125.124.123.122's password:
 Linux vps694579 4.9.0-9-amd64 #1 SMP Debian 4.9.168-1+deb9u2 (2019-05-13) x86_64
 
 The programs included with the Debian GNU/Linux system are free software;
