@@ -107,3 +107,9 @@ Reboot and and login again to see if the hostname at command line prompt was cha
 Let's say you own the domain extremenet.com and want to access your node by usnode.extremenet.com you add an A-record to your DNS settings for extremenet.com with the name usnode and enter your IP-address for the exit node to that A-record.
 
 An alternative if you have dynamic IP-address as your public internet address (this should also work if you have static IP) is to get a domain name at [DuckDNS](https://www.duckdns.org/) and use an updater script for DuckDNS. An example how to do this is described in [this](https://github.com/T00mm/duckdns) github repository. You will get a domain name like extremenet.duckdns.org or whatever you choose. But you can add this one to your domain as a CNAME record if you want your own domain name for a dynamic IP addressas described in DuckDNS [FAQ](https://www.duckdns.org/faqs.jsp).
+
+With your own domain name you could login from Another Linux machine like this:
+```bash
+ssh lthn@usnode.extremenet.com
+```
+Or enter usnode.extremenet.com instead of the ip address in the "Host name (or IP address)" in PuTTY.
