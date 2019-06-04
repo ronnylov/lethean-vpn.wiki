@@ -133,4 +133,82 @@ $ sudo su
 # exit
 $ sudo apt-get update
 ```
+## Install software packages
+```bash
+$ sudo apt-get install lethean-vpn
+```
+Debian have a nasty habit of enable daemons when istalling them. We take a look and see what is running after the installation:
+```bash
+$ sudo systemctl status
+```
+
+On this server we got following result:
+```bash
+lthn@pl01:~$ systemctl status
+● pl01
+    State: running
+     Jobs: 0 queued
+   Failed: 0 units
+    Since: Tue 2019-06-04 16:30:42 CEST; 1h 20min ago
+   CGroup: /
+           ├─init.scope
+           │ └─1 /sbin/init
+           └─system.slice
+             ├─systemd-timesyncd.service
+             │ └─502 /lib/systemd/systemd-timesyncd
+             ├─dbus.service
+             │ └─720 /usr/bin/dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation
+             ├─ssh.service
+             │ ├─ 735 /usr/sbin/sshd -D
+             │ ├─ 763 sshd: lthn [priv]
+             │ ├─ 769 sshd: lthn@pts/0
+             │ ├─ 770 -bash
+             │ ├─1005 sshd: lthn [priv]
+             │ ├─1011 sshd: lthn@pts/1
+             │ ├─1012 -bash
+             │ ├─2469 systemctl status
+             │ └─2470 systemctl status
+             ├─system-serial\x2dgetty.slice
+             │ └─serial-getty@ttyS0.service
+             │   └─732 /sbin/agetty --keep-baud 115200,38400,9600 ttyS0 vt220
+             ├─system-getty.slice
+             │ └─getty@tty1.service
+             │   └─731 /sbin/agetty --noclear tty1 linux
+             ├─systemd-logind.service
+             │ └─727 /lib/systemd/systemd-logind
+             ├─haproxy.service
+             │ ├─2259 /usr/sbin/haproxy-systemd-wrapper -f /etc/haproxy/haproxy.cfg -p /run/haproxy.pid
+             │ ├─2262 /usr/sbin/haproxy-master
+             │ └─2264 /usr/sbin/haproxy -f /etc/haproxy/haproxy.cfg -p /run/haproxy.pid -Ds
+             ├─tinyproxy.service
+             │ ├─2049 /usr/sbin/tinyproxy
+             │ ├─2052 /usr/sbin/tinyproxy
+             │ ├─2055 /usr/sbin/tinyproxy
+             │ ├─2056 /usr/sbin/tinyproxy
+             │ ├─2057 /usr/sbin/tinyproxy
+             │ ├─2058 /usr/sbin/tinyproxy
+             │ ├─2059 /usr/sbin/tinyproxy
+             │ ├─2060 /usr/sbin/tinyproxy
+             │ ├─2062 /usr/sbin/tinyproxy
+             │ ├─2064 /usr/sbin/tinyproxy
+             │ └─2065 /usr/sbin/tinyproxy
+             ├─cron.service
+             │ └─725 /usr/sbin/cron -f
+             ├─systemd-udevd.service
+             │ └─481 /lib/systemd/systemd-udevd
+             ├─rsyslog.service
+             │ └─2462 /usr/sbin/rsyslogd -n
+             ├─networking.service
+             │ └─647 /sbin/dhclient -4 -v -pf /run/dhclient.ens3.pid -lf /var/lib/dhcp/dhclient.ens3.leases -I -df /var/lib/dhcp/dhclient6.ens3.leases ens3
+             └─systemd-journald.service
+               └─460 /lib/systemd/systemd-journald
+```
+Tinyproxy is used for the Proxy service but we have not installed a firewall yet and we don't want people to use tinyproxy unathorized so we should disable and stop that for now. Haproxy is started by lethean-vpn so we don't need that service running in background. Se we disable and stop tinyproxy and haproxy services. I Think a service should always be manually configured before being started so debian is doing this wrong.
+
+```bash
+$ sudo systemctl stop haproxy.service
+$ sudo systemctl stop tinyproxy.service
+$ sudo systemctl disable haproxy.service
+$ sudo systemctl disable tinyproxy.service
+```
 
