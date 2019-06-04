@@ -9,7 +9,7 @@ When you first login on a debian server you login as root user. You must create 
 ```bash
 # useradd -m lthn -s /bin/bash
 ```
-Then you must give the user a pasword:
+Then you must give the user a password:
 ```bash
 # passwd lthn
 ```
