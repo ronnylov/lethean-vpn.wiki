@@ -6,7 +6,7 @@ When you first login on a debian server you login as root user. You must create 
 
 If your user have a different name you can create the group lthn and add this user to the lthn group. Let's say if we created an user named vpnuser (instead of lthn above) then following steps would have been needed.
 
-'''
+´´´
 # groupadd lthn
 # gpasswd -a vpnuser lthn
-'''
+´´´
