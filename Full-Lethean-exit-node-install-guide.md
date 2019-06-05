@@ -357,3 +357,6 @@ fi
 
 export LTHNPREFIX BRANCH CAPASS CACN ENDPOINT PORT PROVTYPE WALLET EMAIL DAEMON_BIN_URL DAEMON_HOST WALLETPASS PROVIDERID PROVIDERKEY ZABBIX_SERVER ZABBIX_PSK ZABBIX_PORT ZABBIX_META USER HOME HTTP_PROXY HTTPS_PROXY
 ```
+All these variables should be set with your specific settings for this edit node. It is possible to manually edit stuff later but if Everything is set up correctly to start with then it is a lot easier. Especially passwords should be changed before running the script so at least WALLETPASS and CAPASS should be changed (otherwise you must recreate wallet and certificates later with your own password because of security reasons).
+
+Also we can spot some errors here. The export line should probably have WALLETFILE instead of WALLET. BRANCH and DAEMON_BIN_URL is not used when installing from packages. I am not sure about the ZABBIX variables, not used zabbix yet but they are not set in the script before the export line so they looks redundant. Anyway the WALLETFILE variable is missing in the export line.
