@@ -500,3 +500,9 @@ We can take a look:
 $ ls /var/lib/lthn/
 ha  log  ovpn  run  supereasynode  supereasynode.address.txt  supereasynode.keys
 ```
+
+To confirm that the wallet is OK we can try it with the command line wallet lethean-wallet-cli using sync.lethean.io as daemon host. Use the wallet password entered in WALLETPASS variable in the custom-lthn-easy-deploy-node.sh file above.
+```bash
+$ lethean-wallet-cli --daemon-host sync.lethean.io --wallet-file /var/lib/lthn/supereasynode
+```
+
