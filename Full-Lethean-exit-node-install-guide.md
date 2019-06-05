@@ -630,4 +630,16 @@ Now is a good time to test if the lethean-wallet-vpn-rpc service can be started 
 $ sudo systemctl start lethean-wallet-vpn-rpc.service
 $ systemctl status lethean-wallet-vpn-rpc.service
 ```
+If it works it should say something like "Active: active (running)" and show no failed status.
+Now we can enable the service to start at boot:
+```bash
+$ sudo systemctl enable lethean-wallet-vpn-rpc.service
+```
 
+There is a log file /var/log/lthn/wallet-vpn-rpc.log that we can check too:
+```bash
+$ cat /var/log/lthn/wallet-vpn-rpc.log
+```
+It should not show any errors at bottom of the file (there may be old errors from previous runs still left in the file).
+
+## Setup tinyproxy
