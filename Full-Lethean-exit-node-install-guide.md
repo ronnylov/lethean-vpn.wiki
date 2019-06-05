@@ -261,3 +261,16 @@ For the exit node we would also need the lethean-wallet-vpn-rpc program so we in
 sudo apt-get install lethean-wallet-cli lethean-wallet-vpn-rpc tmux
 ```
 ## Run the deploy script
+We use wget to download the install script. You may need to install wget first. On my server it was already installed.
+```bash
+$ wget https://raw.githubusercontent.com/LetheanMovement/lethean-vpn/develop/debian/lthn-easy-deploy-node.sh
+```
+Then make the script executable
+```bash
+$ chmod +x lthn-easy-deploy-node.sh
+```
+Run the script:
+Then make the script executable
+```bash
+$ ./lthn-easy-deploy-node.sh
+```
