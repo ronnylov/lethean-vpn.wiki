@@ -274,3 +274,33 @@ Then make the script executable
 ```bash
 $ ./lthn-easy-deploy-node.sh
 ```
+The script does some stuff like create wallet, generate certificates and other configuration. At the end of the run I got following output:
+```bash
+ERROR:root:Missing SDP file//etc/lthn/sdp.json
+ERROR:root:Missing SDP file//etc/lthn/sdp.json
+Your providerid keys are stored in files build/etc/provider.private, build/etc/provider.public, build/etc/provider.seed.
+You must edit your ini file.
+cp: cannot stat 'conf/lthnvpnd.service': No such file or directory
+
+Intense-vpn configured.
+Python bin:   /usr/bin/python3
+pip bin:      /usr/bin/pip3
+sudo bin:     /usr/bin/sudo
+Openssl bin:  /usr/bin/openssl
+Openvpn bin:  /usr/sbin/openvpn
+HAproxy bin:  /usr/sbin/haproxy
+Prefix:       /
+Bin dir:      /usr/bin/
+Conf dir:     /etc/lthn/
+CA dir:       /etc/lthn/ca/
+Data dir:     /var/lib/lthn/
+Temp dir:     /tmp/
+Run as user:  lthn
+Run as group: lthn
+Server:       1
+Client:       1
+
+dispatcher.ini already exists! Stopping. To continue, remove old /etc/lthn/dispatcher.ini and run again by yourself!
+```
+We got some error messages here.
+The last one "dispatcher.ini already exists!" is probably because I created that empty dispatcher.ini file earlier when I tried to list exit node providers with lthnpnc. So we should not do that before running the deploy script when installing an exit node.
