@@ -260,7 +260,7 @@ For the exit node we would also need the lethean-wallet-vpn-rpc program so we in
 ```bash
 sudo apt-get install lethean-wallet-cli lethean-wallet-vpn-rpc tmux
 ```
-## Run the deploy script
+## Run the deploy script (remove this section)
 We use wget to download the install script. You may need to install wget first. On my server it was already installed.
 ```bash
 $ wget https://raw.githubusercontent.com/LetheanMovement/lethean-vpn/develop/debian/lthn-easy-deploy-node.sh
@@ -412,3 +412,43 @@ Finally it generate sdp.json file and tries to upload it with lvmgmt program.
 
 So now we know a bit what the /usr/bin/lthn-easy-deploy-node.sh script does and where it store files.
 It creates files temporary in /tmp/lthn-easy/ directory and subdirectories and then copies files to /etc/lthn directory when finnished. If there is an error it will quit with error message before it copies files to /etc/lthn directory.
+
+So let's take a detailed look in the /etc/lthn directory
+```bash
+$ ls -al /etc/lthn/
+total 84
+drwxr-xr-x  2 root root 4096 Jun  4 18:37 .
+drwxr-xr-x 75 root root 4096 Jun  5 05:26 ..
+-rw-r--r--  1 root root    0 Jun  4 18:37 dispatcher.ini
+-rw-r--r--  1 root root  881 Mar 27 19:00 dispatcher.ini.tmpl
+-rw-r--r--  1 root root   22 Mar 27 19:00 dst_deny.doms
+-rw-r--r--  1 root root   52 Mar 27 19:00 dst_deny.ips
+-rw-r--r--  1 root root  155 Mar 27 19:00 ha_credit.http
+-rw-r--r--  1 root root  255 Mar 27 19:00 ha_err_badid.http
+-rw-r--r--  1 root root  285 Mar 27 19:00 ha_err_connect.http
+-rw-r--r--  1 root root  105 Mar 27 19:00 ha_err_generic.http
+-rw-r--r--  1 root root  267 Mar 27 19:00 ha_err_nopayment.http
+-rw-r--r--  1 root root  273 Mar 27 19:00 ha_err_overlimit.http
+-rw-r--r--  1 root root  243 Mar 27 19:00 ha_info.http
+-rw-r--r--  1 root root 3049 Mar 27 19:00 haproxy_client.tmpl
+-rw-r--r--  1 root root 7003 Mar 27 19:00 haproxy_server.tmpl
+-rw-r--r--  1 root root  544 Mar 27 19:00 logging.conf.tmpl
+-rw-r--r--  1 root root  839 Mar 27 19:00 openvpn_client.tmpl
+-rw-r--r--  1 root root  624 Mar 27 19:00 openvpn_server.tmpl
+-rw-r--r--  1 root root   10 Mar 27 19:00 src_allow.ips
+-rw-r--r--  1 root root    1 Mar 27 19:00 src_deny.ips
+-rw-r--r--  1 root root  341 Mar 27 19:00 stunnel.tmpl
+
+```
+All the files created "Mar 27 19:00" must have been installed by the lethean software packages. The only newer file there is the empty dispatcher.ini file which caused my error. There is no ca directory so no certificates have been copied. Only thing needed here to prepare for second run of deploy script is to remove the dispatcher.ini file:
+```bash
+$ sudo rm /etc/lthn/dispatcher.ini
+[sudo] password for lthn:
+```
+
+And we can clean the /tmp/lthn-easy directory since the first run failed and we want to try it again from scratch:
+```bash
+$ sudo rm -rf /tmp/lthn-easy
+```
+
+## Run the deploy script (2nd try)
