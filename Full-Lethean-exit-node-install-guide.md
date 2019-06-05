@@ -679,13 +679,12 @@ ConnectPort 563
 ```
 There is no reason to connect to port 563. This port is used for NNTP over TLS/SSL and we don't want to allow that.
 We should also allow port 80 for http and port 8443 to make Tradeogre work properly. Speedtest.net use ports 8080 and 5060 to measure speed but port 8080 might be good to not open because it can be abused. You decide but I choose following settings in that section:
-
+```bash
 ConnectPort 80
 ConnectPort 443
 ConnectPort 5060
 ConnectPort 8443
-
-
+```
 Edit the file as usual with nano
 ```bash
 $ sudo nano /etc/tinyproxy/tinyproxy.conf
