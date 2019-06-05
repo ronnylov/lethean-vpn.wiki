@@ -536,8 +536,10 @@ RPCPORT=13660
 DAEMONHOST=localhost
 
 RPCLOGIN="user:pass"
+
+WALLETPASS="walletpass"
 ```
-Since we are not using a local daemon we need to change DAEMONHOST. Also it is recommended to change the RPCLOGIN to something else. We do also need to change the wallet file name because we changed it in the deploy script. Here is an example how we may do it:
+Since we are not using a local daemon we need to change DAEMONHOST. Also it is recommended to change the RPCLOGIN to something else. We do also need to change the wallet file name because we changed it in the deploy script. WALLETPASS should be set to same as the password for the wallet. Here is an example how we may do it:
 ```bash
 LETHEANWALLET=/var/lib/lthn/supereasynode
 RPCPORT=13660
@@ -549,4 +551,72 @@ DAEMONHOST=sync.lethean.io
 RPCLOGIN="ajkldfhkl:s94rmkkf"
 
 WALLETPASS="sdriuwe589ns9e8"
+```
+Then we also need to tell the dispatcher to use these settings. This is made by editing the /etc/lthn/dispatcher.ini file
+```bash
+$ sudo nano /etc/lthn/dispatcher.ini
+```
+The file looks something like this before editing
+```bash
+[global]
+;log-level=DEBUG
+ca=/etc/lthn/ca/certs/ca.cert.pem
+provider-id=2e2573577e9b6c924b500ed45019efefb24c9c0fe1f07d9e17b5a04aacf4a76e
+provider-key=690c1a59ca4b2d4b1da2008278f76070decd1b4e59df6544cf565984e892e824
+provider-name=Provider
+provider-terms=Some Terms
+
+wallet-address=iz4GWcmt8BVbct3GhaEBNAJBknfb2yL1iQkCcfDgnEm2g3q7UrwukXoMteJGhUyFAyME6QNMFJddQ1jUdJBEQR6U2jQi1Z2zn
+wallet-username=user
+wallet-password=pass
+
+[service-1A]
+name=Proxy
+backend_proxy_server=localhost:8888
+crt=/etc/lthn/ca/certs/ha.cert.pem
+key=/etc/lthn/ca/private/ha.key.pem
+crtkey=/etc/lthn/ca/certs/ha.both.pem
+endpoint=127.0.0.1
+
+[service-1B]
+crt=/etc/lthn/ca/certs/vpn.cert.pem
+key=/etc/lthn/ca/private/vpn.key.pem
+crtkey=/etc/lthn/ca/certs/vpn.both.pem
+reneg=60
+enabled=false
+
+```
+In previous versions there have also been a variable telling what RPC port number to use. We can try without setting this variable first and see if it works. We need to change wallet-username and wallet-password to correspond with the settings in /etc/default/lethean-wallet-vpn-rpc
+We may also change the provider-name and provider-terms (not sure if used but still).
+We should also change "localhost" to "127.0.0.1" in backend_proxy_server variable because I have seen that tinyproxy might have issues and not work correctly if we don't do that.
+
+So after editing our dispatcher.ini file should look like this
+```bash
+[global]
+;log-level=DEBUG
+ca=/etc/lthn/ca/certs/ca.cert.pem
+provider-id=2e2573577e9b6c924b500ed45019efefb24c9c0fe1f07d9e17b5a04aacf4a76e
+provider-key=690c1a59ca4b2d4b1da2008278f76070decd1b4e59df6544cf565984e892e824
+provider-name=SuperEasyNode
+provider-terms=See https://www.extremenet.com
+
+wallet-address=iz4GWcmt8BVbct3GhaEBNAJBknfb2yL1iQkCcfDgnEm2g3q7UrwukXoMteJGhUyFAyME6QNMFJddQ1jUdJBEQR6U2jQi1Z2zn
+wallet-username=ajkldfhkl
+wallet-password=s94rmkkf
+
+[service-1A]
+name=Proxy
+backend_proxy_server=127.0.0.1:8888
+crt=/etc/lthn/ca/certs/ha.cert.pem
+key=/etc/lthn/ca/private/ha.key.pem
+crtkey=/etc/lthn/ca/certs/ha.both.pem
+endpoint=127.0.0.1
+
+[service-1B]
+crt=/etc/lthn/ca/certs/vpn.cert.pem
+key=/etc/lthn/ca/private/vpn.key.pem
+crtkey=/etc/lthn/ca/certs/vpn.both.pem
+reneg=60
+enabled=false
+
 ```
