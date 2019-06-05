@@ -230,6 +230,8 @@ $ systemctl status tinyproxy.service
 ```
 It should also be disabled and not running.
 
+**EDITORS NOTE:** _Later I discovered the deploy script takes care of this. It is more a habit of me as Arch Linux user to check this kind of stuff. It seems not strictly necessary and complicates this guide so I will probably remove the check of services above and maybe do it after running the deploy script instead._
+
 By now we should be able to start the lethean VPN client lthnvpnc, just to check that things are installed.
 We could list the existing exit nodes:
 ```bash
