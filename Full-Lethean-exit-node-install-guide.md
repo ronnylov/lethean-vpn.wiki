@@ -304,3 +304,5 @@ dispatcher.ini already exists! Stopping. To continue, remove old /etc/lthn/dispa
 ```
 We got some error messages here.
 The last one "dispatcher.ini already exists!" is probably because I created that empty dispatcher.ini file earlier when I tried to list exit node providers with lthnpnc. So we should not do that before running the deploy script when installing an exit node.
+
+Please take a copy of the full output of this script. It contains some information you might need, for instance how to recover the wallet it created. There may be an install log somewhere containing this. **NOTE: Check if there is!**
