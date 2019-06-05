@@ -504,5 +504,14 @@ ha  log  ovpn  run  supereasynode  supereasynode.address.txt  supereasynode.keys
 To confirm that the wallet is OK we can try it with the command line wallet lethean-wallet-cli using sync.lethean.io as daemon host. Use the wallet password entered in WALLETPASS variable in the custom-lthn-easy-deploy-node.sh file above.
 ```bash
 $ lethean-wallet-cli --daemon-host sync.lethean.io --wallet-file /var/lib/lthn/supereasynode
+Lethean 'Congo' (v3.1.0-89c3f11)
+Logging to lethean-wallet-cli.log
+Wallet password: ***************
+Opened wallet: iz4GWcmt8BVbct3GhaEBNAJBknfb2yL1iQkCcfDgnEm2g3q7UrwukXoMteJGhUyFAyME6QNMFJddQ1jUdJBEQR6U2jQi1Z2zn
+**********************************************************************
+Use "help" command to see the list of available commands.
+**********************************************************************
+Starting refresh...
+Height 210625 / 452801
 ```
-
+The refresh might take a while. It is the wallet syncing with the blockchain. Let it complete.
