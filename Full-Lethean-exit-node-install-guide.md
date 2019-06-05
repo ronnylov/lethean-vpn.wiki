@@ -701,3 +701,18 @@ Check status:
 $ systemctl status tinyproxy
 ```
 
+Tinyproxy can be tested with curl. First we need to install curl:
+```bash
+$ sudo apt-get update
+$ sudo apt-get upgrade
+$ sudo apt-get install curl
+```
+By using the -x option in curl we can specify a proxy address to use to load the wbpage we specify with the -L option. Example:
+```bash
+$ curl -x http://127.0.0.1:8888 -L https://www.youtube.com
+```
+This should load html code that should fill your screen with text.
+If that works the proxy can be used by lethean-vpn, as specified in dispatcher.ini file.
+
+## Configure the sdp.json file
+
