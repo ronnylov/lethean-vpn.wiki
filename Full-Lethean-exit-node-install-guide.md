@@ -23,6 +23,8 @@ If your user have a different name you can create the group lthn and add this us
 ```
 In the rest of this guide we assume that you have created the user lthn which is a member of lthn group.
 
+**EDITORS NOTE:** _lthn user is created when installing packages so this step may not be necessary if we install the software packages first. However you should still run the system as a normal user with a password so you might very well do it as the lthn user anyway._
+
 ## Update system and install sudo
 Before installing anything we want to make sure that the operating system is up-to-date
 ```bash
