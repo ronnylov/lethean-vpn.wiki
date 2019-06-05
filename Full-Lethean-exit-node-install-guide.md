@@ -360,3 +360,55 @@ export LTHNPREFIX BRANCH CAPASS CACN ENDPOINT PORT PROVTYPE WALLET EMAIL DAEMON_
 All these variables should be set with your specific settings for this edit node. It is possible to manually edit stuff later but if Everything is set up correctly to start with then it is a lot easier. Especially passwords should be changed before running the script so at least WALLETPASS and CAPASS should be changed (otherwise you must recreate wallet and certificates later with your own password because of security reasons).
 
 Also we can spot some errors here. The export line should probably have WALLETFILE instead of WALLET. BRANCH and DAEMON_BIN_URL is not used when installing from packages. I am not sure about the ZABBIX variables, not used zabbix yet but they are not set in the script before the export line so they looks redundant. Anyway the WALLETFILE variable is missing in the export line.
+
+We can also see that if DAEMON_HOST is not an empty string it will use a remote sync node. It is default setup to use sync.lethean.io. If you want to run a local deamon you should change this to an empty string. You might have your own daemon running on some other server, then you can set up this server to be a remote sync node and you can use it as alternative to sync.lethean.io. Running your own daemon requires fast disc drive, preferrably SSD and a fast CPU. It also need a lot of space on your system disc so the disc should not be too small.
+
+We continue to look in the script and we find this:
+```bash
+#rm -rf /tmp/lthn-easy
+mkdir -p /tmp/lthn-easy
+cd /tmp/lthn-easy
+mkdir -p conf
+
+```
+The first line is commented out. But if running this script again you might want to clean this directory to make a fresh setup. Anyway we can see it store some stuff in /tmp/lthn-easy directory and since it is in /tmp it is a temporary directory. It also create the subdirectory conf. I previously had an error "cp: cannot stat 'conf/lthnvpnd.service': No such file or directory" when I first run the script. Could it be related? Or maybe it was because I run not as root.
+
+Anyway let's take a look in /tmp/lthn-easy/ directory:
+```bash
+~$ ls /tmp/lthn-easy/
+build  conf  configure.log  env.mk
+```
+Oh! There we have a configure.log file! It might contain the log from the deploy script run.
+Take a look:
+```bash
+$ cat /tmp/lthn-easy/configure.log
+./configure.sh --generate-providerid --with-wallet-address iz49qfAhznd4PjF7LcZMSpWJYzEkoZ1tpP6ULWsZRG2uBBGSyNGKp1xACsriQTBZpMTNQKrmXp6jtKwcaoYoTgQf2giTFYme4 --with-wallet-rpc-pass user --with-wallet-rpc-pass pass --easy --client --server --prefix / --python-bin /usr/bin/python3 --pip-bin /usr/bin/pip3 --runas-user lthn --runas-group lthn
+```
+OK this is another log. How the configure.sh script was run. Here we also see default username and password used for the lethean-wallet-vpn-rpc so we need to find out where to change this too. Never use default passwords ;-)
+
+I think we should clean this directory because I got the error I need to run the script again. But before doing this we can look around and see what's in there. I found the files "build/etc/provider.private, build/etc/provider.public, build/etc/provider.seed" mentioned in the output from the script inside the directory /tmp/lthn-easy/ so at least it is temporarily stored there. For now it is enough to know it use /tmp/lthn-easy to store stuff during the run of the deploy script.
+
+Let's look further in lthn-easy-deploy-node.sh to see what is happening.
+It creates the ca.cfg file that is used when generating certificates.
+If variable DAEMON_HOST is empty it starts lethean-daemon service
+If the wallet file does not exist it creates a new wallet.
+
+It sets the WALLET variable to the wallet address. So what I said earlier about exporing variables I was probably wrong that WALLET should be replaced with WALLETFILE. Maybe it is not necessary to export WALLETFILE but WALLET is. I Think I can remove that comment above, or just ask Lukas if it should also include WALLETFILE or not. For now just leave things as they are and see what happens.
+
+It creates the file dispatcher.ini.tmpl
+It runs the script /usr/lib/lthn/lthn-configure.sh
+It creates the /etc/lthn/dispatcher.ini file if it does not exist
+If /etc/lthn/dispatcher.ini already exists it displays the error message "dispatcher.ini already exists! Stopping. To continue, remove old /etc/lthn/dispatcher.ini and run again by yourself!"
+
+I got that error message so I need to remove this file!
+
+It removes the file "build/etc/dispatcher.ini", I guess this is in /tmp/lthn/ directory
+
+If the directory /etc/lthn/ca/ exists it stops the script with an error message to clean it manually. I Think this is to avoid certificates being removed by mistake. You should be sure that you really want this.
+
+It deletes the directory /etc/lthn/ca/
+It copies everything from /tmp/lthn-easy/build/etc directory to /etc/lthn directory.
+Finally it generate sdp.json file and tries to upload it with lvmgmt program.
+
+So now we know a bit what the /usr/bin/lthn-easy-deploy-node.sh script does and where it store files.
+It creates files temporary in /tmp/lthn-easy/ directory and subdirectories and then copies files to /etc/lthn directory when finnished. If there is an error it will quit with error message before it copies files to /etc/lthn directory.
