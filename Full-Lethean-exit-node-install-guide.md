@@ -494,6 +494,7 @@ $ cat deploy.log
 ```
 The file contains all information needed to get access to the coins in the wallet (the 25 Words for recovery). Please write the 25 Words down at a safe place before deleting this file. Or store the file at a safe place. Also make backup of the generatted wallet.key file (here supereasynode.key) and your wallet password. You also would like to keep the your wallet address. 
 
+## Check that the wallet works
 The wallet files are stored in the directory /var/lib/lthn
 We can take a look:
 ```bash
@@ -515,3 +516,37 @@ Starting refresh...
 Height 210625 / 452801
 ```
 The refresh might take a while. It is the wallet syncing with the blockchain. Let it complete. You really want to be able to use this wallet because it is here you receive the payments to your exit node. If you want you can copy the wallet files (use the scp command or WinSCP if you are on Windows) and use them in your GUI wallet at home to access your funds on the exit node. However it is still good to know how to use the command line wallet. Once the refresh is completed you can learn more by entering help command in the wallet. Stop the wallet by Writing exit and press enter.
+
+## Setup of lethean-wallet-vpn-rpc
+The exit node use atormatic control of incoming transactions of LTHN cryptocurrency to the wallet before it accept incoming VPN connections. To programmatically control the wallet we need a wallet version specialized for remote programmatically usage. The lethean-wallet-vpn-rpc service enables an API (Applicaion Programming Interface) that can be used by other software to control the wallet functions programatically.
+
+There is a lethean-wallet-vpn-rpc.service unit file for systemd. This service use settings that are stored in the file /etc/default/lethean-wallet-vpn-rpc. However by some reason the settings entered in the deploy script have not been copied to the default settings file. So we do it manually:
+
+```bash
+$ sudo nano /etc/default/lethean-wallet-vpn-rpc
+```
+
+It looks like this when opened:
+```bash
+LETHEANWALLET=/var/lib/lthn/wallet
+RPCPORT=13660
+
+# To redirect to global daemon
+#DAEMONHOST=sync.lethean.io
+DAEMONHOST=localhost
+
+RPCLOGIN="user:pass"
+```
+Since we are not using a local daemon we need to change DAEMONHOST. Also it is recommended to change the RPCLOGIN to something else. We do also need to change the wallet file name because we changed it in the deploy script. Here is an example how we may do it:
+```bash
+LETHEANWALLET=/var/lib/lthn/supereasynode
+RPCPORT=13660
+
+# To redirect to global daemon
+DAEMONHOST=sync.lethean.io
+#DAEMONHOST=localhost
+
+RPCLOGIN="ajkldfhkl:s94rmkkf"
+
+WALLETPASS="sdriuwe589ns9e8"
+```
