@@ -643,3 +643,62 @@ $ cat /var/log/lthn/wallet-vpn-rpc.log
 It should not show any errors at bottom of the file (there may be old errors from previous runs still left in the file).
 
 ## Setup tinyproxy
+First we take a look at the content of the tinyproxy configuration file:
+```bash
+$ cat /etc/tinyproxy/tinyproxy.conf
+```
+Following settings are good, it makes it only possible to connect to tinyproxy locally:
+```bash
+#
+# Allow: Customization of authorization controls. If there are any
+# access control keywords then the default action is to DENY. Otherwise,
+# the default action is ALLOW.
+#
+# The order of the controls are important. All incoming connections are
+# tested against the controls based on order.
+#
+Allow 127.0.0.1
+#Allow 192.168.0.0/16
+#Allow 172.16.0.0/12
+#Allow 10.0.0.0/8
+```
+It should only allow 127.0.0.1 (this might also be the reason why we can't use localhost in dispatcher.ini and must change to 127.0.0.1 becuase then it might try ipv6 address for localhost).
+
+These lines are alos interesting:
+```bash
+#
+# ConnectPort: This is a list of ports allowed by tinyproxy when the
+# CONNECT method is used.  To disable the CONNECT method altogether, set
+# the value to 0.  If no ConnectPort line is found, all ports are
+# allowed (which is not very secure.)
+#
+# The following two ports are used by SSL.
+#
+ConnectPort 443
+ConnectPort 563
+```
+There is no reason to connect to port 563. This port is used for NNTP over TLS/SSL and we don't want to allow that.
+We should also allow port 80 for http and port 8443 to make Tradeogre work properly. Speedtest.net use ports 8080 and 5060 to measure speed but port 8080 might be good to not open because it can be abused. You decide but I choose following settings in that section:
+
+ConnectPort 80
+ConnectPort 443
+ConnectPort 5060
+ConnectPort 8443
+
+
+Edit the file as usual with nano
+```bash
+$ sudo nano /etc/tinyproxy/tinyproxy.conf
+```
+Change the ConnectPort settings as you wish.
+
+Now when we feel safe with tinyproxy settings we can enable and start tinyproxy.service
+```bash
+$ sudo systemctl enable tinyproxy
+$ sudo systemctl start tinyproxy
+```
+Check status:
+```bash
+$ systemctl status tinyproxy
+```
+
