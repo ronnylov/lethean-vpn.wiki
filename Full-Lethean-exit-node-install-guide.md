@@ -252,7 +252,7 @@ $ lthnvpnc list
 ```
 So it looks like that the client part of lethean-vpn is functional.
 
-If you want to play with the VPN client lthnvpnc you would need a wallet too. On a remote server we could open the command line wallet in one window (using Another terminal window with ssh remote Connection to the exit node or PuTTY or even tmux to switch windows) and the lthnvpnc in another window.
+If you want to play with the VPN client lthnvpnc you would need a wallet too. On a remote server we could open the command line wallet in one window (using Another terminal window with ssh remote Connection to the exit node or PuTTY or even tmux to switch windows) and the lthnvpnc in another window. **NOTE:** _If you connect with VPN on a remote server you will probably lock yourself out. On remote Machines you can test proxies without risk but OpenVPN clients need special setup to not block ssh, web servers and other stuff running on the same machine._
 
 For the exit node we would also need the lethean-wallet-vpn-rpc program so we install these packages.
 ```bash
