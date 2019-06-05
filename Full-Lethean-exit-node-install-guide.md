@@ -620,3 +620,14 @@ reneg=60
 enabled=false
 
 ```
+
+I have not seen the endpoint variable before in dispatcher.ini and should it really be set to 127.0.0.1?
+Normally endpoint is set in sdp.json file to the public IP or FQDN and port of the exit node. If we get problems we might need to come back and review dispatcher.ini again. I don't feel that this is as it use to have been.
+
+Now is a good time to test if the lethean-wallet-vpn-rpc service can be started without any error. If you use local daemon you should have lethean-daemon running first and wait until vlockchain is fully synced (check the file ~./intensecoin/intensecoin.log if you use local daemon). But here we use the remote node so we don't have to wait for the letheand to sync.
+
+```bash
+$ sudo systemctl start lethean-wallet-vpn-rpc.service
+$ systemctl status lethean-wallet-vpn-rpc.service
+```
+
