@@ -480,3 +480,16 @@ Let's say we want our node to be named SuperEasyNode, have our own wallet passwo
 ```
 Please don't just copy these settings. Choose your own settings you want to use on your own exit node!
 Save the script file in nano with Crtrl-O and then exit nano with Crtrl-X
+
+It is good to save the output when the script run because it show important information how to restore the wallet, error messages and other things. I have not found this is logged by default so we are doing this manually by redirecting the standard output and error out to a text file deploy.log like this:
+
+```bash
+$ sudo custom-lthn-easy-deploy-node.sh &> deploy.log
+```
+The command may take a while because it generates certificates that need some time of calculation. Just be patient until the command is completed. It may need several minutes.
+
+When completed check the file with:
+```bash
+$ cat deploy.log
+```
+The file contains all information needed to get access to the coins in the wallet (the 25 Words for recovery). Please write the 25 Words down at a safe place before deleting this file. Or store the file at a safe place. Also make backup of the generatted wallet.key file (here supereasynode.key) and your wallet password. You also would like to keep the your wallet address. 
