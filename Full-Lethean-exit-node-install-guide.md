@@ -452,3 +452,31 @@ $ sudo rm -rf /tmp/lthn-easy
 ```
 
 ## Run the deploy script (2nd try)
+After installing the software packages we need to run the deploy script when we install the exit node for the first time. This should only be done when installing from scratch. There are other ways to do upgrades and change of configuration.
+
+When installing lethean-vpn package we got a script file /usr/bin/lthn-easy-deploy-node.sh installed. This script have some environment variables we should set and the easiest way to change them is to edit the script itself. But we don't want the change the original script because it might be overwritten at upgrades of packages and it is also nice to have the original version left in case we do something stupid while editing. So let's create our own copy:
+```bash
+$ sudo cp /usr/bin/lthn-easy-deploy-node.sh /usr/bin/custom-lthn-easy-deploy-node.sh
+```
+And now we can edit our copy using the nano editor
+```bash
+$ sudo nano /usr/bin/custom-lthn-easy-deploy-node.sh
+```
+Let's say we want our node to be named SuperEasyNode, have our own wallet password "sdriuwe589ns9e8" and wallet name "supereasynode". We want to use sync.lethean.io as daemon host (as default) and change the CA password to "syriymnw49". Let's also set certificate name CACN to "SuperEasyNode". We want to change te Proxy port to 8081 because many port scanners is abusing port 8080 so we want to use some other port. We must change the endpoint to use our exit node address or domain name. As discussed earlier we can say we have the name usnode.extremenet.com. The PROVTYPE is set to "residental" if you have the exit node at home. If you rent a server from a server host it is not residental so we set it to commercial because we rent a VPS in this case. So with all this info we edit the contents in the variables as follows (leave the rest of the file untouched):
+```bash
+# Set defaults. Can be overriden by env variables
+[ -z "$LTHNPREFIX" ] && LTHNPREFIX=/
+[ -z "$PROVIDERID" ] && PROVIDERID=""
+[ -z "$PROVIDERKEY" ] && PROVIDERKEY=""
+[ -z "$DAEMON_HOST" ] && DAEMON_HOST="sync.lethean.io"
+[ -z "$WALLETFILE" ] && WALLETFILE="/var/lib/lthn/supereasynode"
+[ -z "$WALLETPASS" ] && WALLETPASS="sdriuwe589ns9e8"
+[ -z "$CAPASS" ] && CAPASS=syriymnw49
+[ -z "$CACN" ] && CACN=SuperEasyNode
+[ -z "$ENDPOINT" ] && ENDPOINT="usnode.extremenet.com"
+[ -z "$PORT" ] && PORT="8081"
+[ -z "$PROVTYPE" ] && PROVTYPE="commercial"
+
+```
+Please don't just copy these settings. Choose your own settings you want to use on your own exit node!
+Save the script file in nano with Crtrl-O and then exit nano with Crtrl-X
