@@ -493,3 +493,10 @@ When completed check the file with:
 $ cat deploy.log
 ```
 The file contains all information needed to get access to the coins in the wallet (the 25 Words for recovery). Please write the 25 Words down at a safe place before deleting this file. Or store the file at a safe place. Also make backup of the generatted wallet.key file (here supereasynode.key) and your wallet password. You also would like to keep the your wallet address. 
+
+The wallet files are stored in the directory /var/lib/lthn
+We can take a look:
+```bash
+$ ls /var/lib/lthn/
+ha  log  ovpn  run  supereasynode  supereasynode.address.txt  supereasynode.keys
+```
