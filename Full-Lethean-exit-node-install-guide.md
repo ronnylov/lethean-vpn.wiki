@@ -514,4 +514,4 @@ Use "help" command to see the list of available commands.
 Starting refresh...
 Height 210625 / 452801
 ```
-The refresh might take a while. It is the wallet syncing with the blockchain. Let it complete.
+The refresh might take a while. It is the wallet syncing with the blockchain. Let it complete. You really want to be able to use this wallet because it is here you receive the payments to your exit node. If you want you can copy the wallet files (use the scp command or WinSCP if you are on Windows) and use them in your GUI wallet at home to access your funds on the exit node. However it is still good to know how to use the command line wallet. Once the refresh is completed you can learn more by entering help command in the wallet. Stop the wallet by Writing exit and press enter.
