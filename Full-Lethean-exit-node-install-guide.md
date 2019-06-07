@@ -606,3 +606,21 @@ crtkey=/etc/lthn/ca/certs/ha.both.pem
 ```
 
 **NOTE:** _The backend_proxy_server was originally set to localhost:8888 but I have experienced problems with tinyproxy when using localhost instead of 127.0.0.1. Instead of tinyproxy it is also possible to use squid proxy and then the default port is 3128 instead of 8888._
+
+### Publish the exit node on the marketplace
+To make the exit node visible for customers in Lethean GUI wallet, in lthnvpnc client and on nodes.lethean.io we must upload the service description file sdp.json to Lethean SDP server. This is done by using the lvmgmt program like this:
+```bash
+$ lvmgmt -U
+```
+You will get a message similar to this:
+```bash
+WARNING:lvmgmt:Uploading SDP to server {'sdp': 'https://sdp.lethean.io/v1'}
+INFO:audit:type=SDP,obj=//etc/lthn/sdp.json,action=UPLOAD,
+INFO:audit:type=SDP_WALLET,paymentid=2E2573577E9B6C924B500ED45019EFEFB24C9C0FE1F07D9E17B5A04AACF4A76E,wallet=iz4xKrEdzsF5dP7rWaxEUT4sdaDVFbXTnD3Y9vXK5EniBFujLVp6fiAMMLEpoRno3VUccxJPnHWyRctmsPiX5Xcd3B61aDeas,action=NEED_PAYMENT,
+ERROR:lvmgmt:Failed to upload service/provider config to SDP server!
+ERROR:lvmgmt:You must send payment to the SDP before your service(s) will be uploaded! See documentation.
+ERROR:lvmgmt:Error uploading SDP!
+```
+To use the exit node marketplace you must pay a monthly service fee of 10 LTHN. The message above is both a description where and how to pay and an error that payment is needed. You should pay to LTHN address iz4xKrEdzsF5dP7rWaxEUT4sdaDVFbXTnD3Y9vXK5EniBFujLVp6fiAMMLEpoRno3VUccxJPnHWyRctmsPiX5Xcd3B61aDeas with a payment id that is the same as the provider-id of your exit node. The error message above give you the payment-id you should use. Easiest way to pay is to use your GUI wallet and send 10 LTHN to the address above and with the payment-id you get when you run the command (not the same as shown above).
+
+After you paid you have to wait a few minutes to get confirmation in the blockchain. The SDP server wallet will check if there is a payment with the same payment-id as the provider-id in the sdp.json file you are trying to upload.
