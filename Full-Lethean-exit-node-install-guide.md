@@ -606,3 +606,5 @@ crt=/etc/lthn/ca/certs/ha.cert.pem
 key=/etc/lthn/ca/private/ha.key.pem
 crtkey=/etc/lthn/ca/certs/ha.both.pem
 ```
+
+**NOTE:** _The backend_proxy_server was originally set to localhost:8888 but I have experienced problems with tinyproxy when using localhost instead of 127.0.0.1. Instead of tinyproxy it is also possible to use squid proxy and then the default port is 3128 instead of 8888._
