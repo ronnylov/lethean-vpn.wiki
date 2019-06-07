@@ -315,7 +315,7 @@ reneg=60
 enabled=false
 
 ```
-**NOTE:** _The naming of the variables wallet-username and wallet-password is confusing. It is not actually the wallet password we set, it is the RPC password and RPC username. RPC stands for Remote Programming Client and is used to programmatically control the wallet from another program. To prevent abuse by malware we se RPC user and pass that other software need to provide in order to remote control the wallet in the settings. This is the configuration of the dispatcher to be able to talk with wallet RPC._
+**NOTE:** _The naming of the variables wallet-username and wallet-password is confusing. It is not actually the wallet password we set, it is the RPC password and RPC username. RPC stands for Remote Programming Client and is used to programmatically control the wallet from another program. To prevent abuse by malware we set RPC user and pass that other software need to provide in order to remote control the wallet in the settings. This is the configuration of the dispatcher to be able to talk with wallet RPC so this is why the settings must be the same as in RPC configuration._
 
 I have not seen the endpoint variable before in dispatcher.ini and should it really be set to 127.0.0.1?
 Normally endpoint is set in sdp.json file to the public IP or FQDN and port of the exit node. If we get problems we might need to come back and review dispatcher.ini again. I don't feel that this is as it use to have been.
