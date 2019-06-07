@@ -569,3 +569,40 @@ After editing the file should look similar to this
    ]
 }
 ```
+### Edit dispatcher.ini file
+Now it is time to take another look at the file /etc/lthn/dispatcher.ini
+This file together with sdp.json contains configuration that is used by the lthnvpnd (VPN dispatcher) service. 
+
+```bash
+sudo nano /etc/lthn/dispatcher.ini
+```
+Set provider-name same as in sdp.json. In our example SuperEasyNode
+Set provider-terms same as in sdp.json (not sure if it is used for anything here, probably mostly for your own reference).
+
+The name variable for each service (in the [service-1A] section] should be set the same as in sdp.json. I beleive it is mostly used to see in logs "started service blablabla" and it is good to know which service we are setting up. Don't think it change any funcionality.
+
+If you have a line "endpoint=127.0.0.1" you can remove it, it is not needed here.
+
+We have only configured service 1A in sdp.json so we can remove the [service-1B] section. It is set to enabled=false so it does not do anything but I prefer to keep the file clean. Do as you wish. The enabled=false line is useful if you want to temporary disable a service. Then you can set enabled=false in dispatcher.ini for the service and disabled: "true" in sdp.json for the same service. 
+
+After editing the dispatcher.ini file should look similar to this:
+```bash
+[global]
+;log-level=DEBUG
+ca=/etc/lthn/ca/certs/ca.cert.pem
+provider-id=2e2573577e9b6c924b500ed45019efefb24c9c0fe1f07d9e17b5a04aacf4a76e
+provider-key=690c1a59ca4b2d4b1da2008278f76070decd1b4e59df6544cf565984e892e824
+provider-name=SuperEasyNode
+provider-terms=See https://www.extremenet.com
+
+wallet-address=iz4GWcmt8BVbct3GhaEBNAJBknfb2yL1iQkCcfDgnEm2g3q7UrwukXoMteJGhUyFAyME6QNMFJddQ1jUdJBEQR6U2jQi1Z2zn
+wallet-username=ajkldfhkl
+wallet-password=s94rmkkf
+
+[service-1A]
+name=My very special proxy service
+backend_proxy_server=127.0.0.1:8888
+crt=/etc/lthn/ca/certs/ha.cert.pem
+key=/etc/lthn/ca/private/ha.key.pem
+crtkey=/etc/lthn/ca/certs/ha.both.pem
+```
