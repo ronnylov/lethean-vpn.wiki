@@ -782,6 +782,18 @@ Now we enable the service to make it autostart at boot.
 $ sudo systemctl enable lethean-vpn-server.service
 Created symlink /etc/systemd/system/multi-user.target.wants/lethean-vpn-server.service → /lib/systemd/system/lethean-vpn-server.service.
 ```
+
+OK. This is a known issue and solved here:
+https://github.com/LetheanMovement/lethean/commit/ec64475004554bcb748f085d49f93a5b3e2a345c
+It was probably not yet implemented in the package I used.
+So I try to solve it by doing this manually:
+
+```bash
+chown lthn:lthn /var/run/lthn -R
+chmod 770 /var/run/lthn
+touch /var/run/lthn/.keep
+```
+
 We should later check that it starts correctly after reboot but now we continue with exit node setup.
 
 ### Publish the exit node on the marketplace
