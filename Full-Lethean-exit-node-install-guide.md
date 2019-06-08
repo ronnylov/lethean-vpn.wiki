@@ -845,6 +845,6 @@ $ sudo reboot
 Wait until it is rebooted and test the exit node again.
 Log in to exit node and check status of services.
 ``bash
-$ sustemctl status
+$ systemctl status
 ```
 Everything should work and there should be no errors.
