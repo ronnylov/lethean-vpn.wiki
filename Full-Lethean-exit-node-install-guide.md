@@ -893,3 +893,5 @@ sudo touch /var/run/lthn/.keep
 ```
 I think I forgot to execute some lines on my first try and I did not use sudo on the .keep file.
 Then reboot again and see if it works.
+
+Nope it did not work. Same errors after reboot and /var/run/lthn directory is gone again.
