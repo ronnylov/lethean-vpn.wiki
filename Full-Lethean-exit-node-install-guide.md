@@ -892,3 +892,4 @@ sudo chmod 770 /var/run/lthn
 sudo touch /var/run/lthn/.keep
 ```
 I think I forgot to execute some lines on my first try and I did not use sudo on the .keep file.
+Then reboot again and see if it works.
