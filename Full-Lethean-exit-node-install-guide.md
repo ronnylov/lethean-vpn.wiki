@@ -789,9 +789,9 @@ It was probably not yet implemented in the package I used.
 So I try to solve it by doing this manually:
 
 ```bash
-chown lthn:lthn /var/run/lthn -R
-chmod 770 /var/run/lthn
-touch /var/run/lthn/.keep
+$ sudo chown lthn:lthn /var/run/lthn -R
+$ sudo chmod 770 /var/run/lthn
+$ touch /var/run/lthn/.keep
 ```
 
 We should later check that it starts correctly after reboot but now we continue with exit node setup.
