@@ -895,3 +895,10 @@ I think I forgot to execute some lines on my first try and I did not use sudo on
 Then reboot again and see if it works.
 
 Nope it did not work. Same errors after reboot and /var/run/lthn directory is gone again.
+
+Tried adding this line:
+```bash
+sudo chmod 0400 /var/run/lthn/.keep
+```
+Thinking that if nobody have write access to the file it can't be removed without changing the permissions.
+No that did not help either. Still error and no /var/run/lthn directory after reboot.
