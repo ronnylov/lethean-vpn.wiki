@@ -837,3 +837,4 @@ $ lthnvpnc list
 Maybe you frogot set the name in sdp.json and it show up as EasyProvider :-)
 
 Now you can test the Proxy bu connecting from GUI wallet. Start vrowser (Chrome or Firefox) and enable Lethean plugin and try speedtest.net. Hopefully it should work!
+If you get "Latency Error" on speedtest try to open port 8080 in tinyproxy.conf (as ConnectPort).
