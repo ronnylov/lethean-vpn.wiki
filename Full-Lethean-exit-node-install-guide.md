@@ -824,14 +824,14 @@ WARNING:lvmgmt:SDP upload succeeded!
 ```
 This time it was successful! Now the exit node should be alive and visible on Lethean marketplace. It will show up in GUI wallet almost instantly but nodes.lethean.io is not updated as often so you may need to wait a while until you can see it there. We can use the Lethean VPN client to check if we can see our exit node. We can serach for the provider name using grep utility to find the line.
 
-``bash
+```bash
 $ lthnvpnc list | grep SuperEasyNode
 local:2e2573577e9b6c924b500ed45019efefb24c9c0fe1f07d9e17b5a04aacf4a76e/1A(pl01.lethernet.com:8081/TCP),proxy,SuperEasyNode,My very special proxy service
 ```
 NOTE: It show up as local instead of sdp if you do this command on the exit node. a better way to be sure it is published is to run it on another machine. Or just take a look in the GUI wallet and see if it is there.
 
 If it did not show up you can try view all exit nodes and see if you can spot it.
-``bash
+```bash
 $ lthnvpnc list
 ```
 Maybe you frogot set the name in sdp.json and it show up as EasyProvider :-)
@@ -839,12 +839,56 @@ Maybe you frogot set the name in sdp.json and it show up as EasyProvider :-)
 Now you can test the Proxy bu connecting from GUI wallet. Start browser (Chrome or Firefox) and enable Lethean plugin and try web surfing. Check your location with some ip checking service as https://checkmyip.com/. Test your speed with speedtest.net. Hopefully everything should work!
 
 ### Reboot and see if it still works
-``bash
+```bash
 $ sudo reboot
 ```
 Wait until it is rebooted and test the exit node again.
 Log in to exit node and check status of services.
-``bash
+```bash
 $ systemctl status
 ```
 Everything should work and there should be no errors.
+But I got failed 1 units.
+Check which one with:
+``bash
+$ systemctl --failed
+  UNIT                       LOAD   ACTIVE SUB    DESCRIPTION                                                                                                                                                
+     
+● lethean-vpn-server.service loaded failed failed LTHN VPN server                                                                                                                
+                                 
+
+LOAD   = Reflects whether the unit definition was properly loaded.
+ACTIVE = The high-level unit activation state, i.e. generalization of SUB.
+SUB    = The low-level unit activation state, values depend on unit type.
+
+1 loaded units listed. Pass --all to see loaded but inactive units, too.
+To show all installed unit files use 'systemctl list-unit-files'.
+```
+
+So we can check status of lethean-vpn-server
+```bash
+$ systemctl status lethean-vpn-server.service
+```
+And check logs with
+```bash
+$ sudo journalctl -u lethean-vpn-server.service -fe
+```
+Got following wailure again...
+```bash
+FileNotFoundError: [Errno 2] No such file or directory: '//var/run/lthn/lthnvpnd.pid'
+```
+The lthn directory is gone again. Hmmm maybe the .lock file should be owned by root? I should have put it there as sudo?
+
+Try the fix again but now like this:
+
+```bash
+sudo mkdir -p /var/log/lthn /var/lib/lthn /var/run/lthn
+sudo chown lthn:lthn /var/log/lthn -R
+sudo chmod 770 /var/log/lthn
+sudo chown lthn:lthn /var/lib/lthn -R
+sudo chmod 770 /var/lib/lthn
+sudo chown lthn:lthn /var/run/lthn -R
+sudo chmod 770 /var/run/lthn
+sudo touch /var/run/lthn/.keep
+```
+I think I forgot to execute some lines on my first try and I did not use sudo on the .keep file.
