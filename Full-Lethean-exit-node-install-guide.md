@@ -826,5 +826,14 @@ This time it was successful! Now the exit node should be alive and visible on Le
 
 ``bash
 $ lthnvpnc list | grep SuperEasyNode
-
+local:2e2573577e9b6c924b500ed45019efefb24c9c0fe1f07d9e17b5a04aacf4a76e/1A(pl01.lethernet.com:8081/TCP),proxy,SuperEasyNode,My very special proxy service
 ```
+NOTE: It show up as local instead of sdp if you do this command on the exit node. a better way to be sure it is published is to run it on another machine. Or just take a look in the GUI wallet and see if it is there.
+
+If it did not show up you can try view all exit nodes and see if you can spot it.
+``bash
+$ lthnvpnc list
+```
+Maybe you frogot set the name in sdp.json and it show up as EasyProvider :-)
+
+Now you can test the Proxy bu connecting from GUI wallet. Start vrowser (Chrome or Firefox) and enable Lethean plugin and try speedtest.net. Hopefully it should work!
