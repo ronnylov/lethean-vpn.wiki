@@ -850,7 +850,7 @@ $ systemctl status
 Everything should work and there should be no errors.
 But I got failed 1 units.
 Check which one with:
-``bash
+```bash
 $ systemctl --failed
   UNIT                       LOAD   ACTIVE SUB    DESCRIPTION                                                                                                                                                
      
