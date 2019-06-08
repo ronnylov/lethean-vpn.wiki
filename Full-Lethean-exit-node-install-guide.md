@@ -838,3 +838,13 @@ Maybe you frogot set the name in sdp.json and it show up as EasyProvider :-)
 
 Now you can test the Proxy bu connecting from GUI wallet. Start browser (Chrome or Firefox) and enable Lethean plugin and try web surfing. Check your location with some ip checking service as https://checkmyip.com/. Test your speed with speedtest.net. Hopefully everything should work!
 
+### Reboot and see if it still works
+``bash
+$ sudo reboot
+```
+Wait until it is rebooted and test the exit node again.
+Log in to exit node and check status of services.
+``bash
+$ sustemctl status
+```
+Everything should work and there should be no errors.
