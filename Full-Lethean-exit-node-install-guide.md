@@ -848,57 +848,39 @@ Log in to exit node and check status of services.
 $ systemctl status
 ```
 Everything should work and there should be no errors.
-But I got failed 1 units.
-Check which one with:
+However I got problems with following issues:
+A known bug: https://github.com/LetheanMovement/lethean-vpn/issues/102
+Start order of services: https://github.com/LetheanMovement/lethean-vpn/issues/109
+
+After fixing (or doing workarounds) it worked after reboot.
+
+### Using loacal Lethean daemon (optional)
+Start Lethean daemon
 ```bash
-$ systemctl --failed
-  UNIT                       LOAD   ACTIVE SUB    DESCRIPTION                                                                                                                                                
-     
-● lethean-vpn-server.service loaded failed failed LTHN VPN server                                                                                                                
-                                 
-
-LOAD   = Reflects whether the unit definition was properly loaded.
-ACTIVE = The high-level unit activation state, i.e. generalization of SUB.
-SUB    = The low-level unit activation state, values depend on unit type.
-
-1 loaded units listed. Pass --all to see loaded but inactive units, too.
-To show all installed unit files use 'systemctl list-unit-files'.
+$ sudo systemctl start lethean-daemon.service
 ```
+You might have to wait several hours for it to download blockchain and syncing to blockchain. I have not been able to fully test this yet using debian pacages because I have not large enough disk drive on my VPS server. You would need more than the 20 GB I have.
 
-So we can check status of lethean-vpn-server
+#### Change from remote daemon to local daemon
+Edit /etc/default/lethean-wallet-vpn-rpc file:
 ```bash
-$ systemctl status lethean-vpn-server.service
+$ sudo nano /etc/default/lethean-wallet-vpn-rpc
 ```
-And check logs with
+Change the DAEMONHOST to localhost, similar to this:
 ```bash
-$ sudo journalctl -u lethean-vpn-server.service -fe
+LETHEANWALLET=/var/lib/lthn/supereasynode
+RPCPORT=13660
+
+# To redirect to global daemon
+#DAEMONHOST=sync.lethean.io
+DAEMONHOST=localhost
+
+RPCLOGIN="ajkldfhkl:s94rmkkf"
+
+WALLETPASS="sdriuwe589ns9e8"
 ```
-Got following wailure again...
+Restart the lethean-wallet-vpn-rpc.service and lethean-vpn-server.service.
 ```bash
-FileNotFoundError: [Errno 2] No such file or directory: '//var/run/lthn/lthnvpnd.pid'
+$ sudo systemctl restart lethean-wallet-vpn-rpc.service
+$ sudo systemctl restart lethean-vpn-server.service
 ```
-The lthn directory is gone again. Hmmm maybe the .lock file should be owned by root? I should have put it there as sudo?
-
-Try the fix again but now like this:
-
-```bash
-sudo mkdir -p /var/log/lthn /var/lib/lthn /var/run/lthn
-sudo chown lthn:lthn /var/log/lthn -R
-sudo chmod 770 /var/log/lthn
-sudo chown lthn:lthn /var/lib/lthn -R
-sudo chmod 770 /var/lib/lthn
-sudo chown lthn:lthn /var/run/lthn -R
-sudo chmod 770 /var/run/lthn
-sudo touch /var/run/lthn/.keep
-```
-I think I forgot to execute some lines on my first try and I did not use sudo on the .keep file.
-Then reboot again and see if it works.
-
-Nope it did not work. Same errors after reboot and /var/run/lthn directory is gone again.
-
-Tried adding this line:
-```bash
-sudo chmod 0400 /var/run/lthn/.keep
-```
-Thinking that if nobody have write access to the file it can't be removed without changing the permissions.
-No that did not help either. Still error and no /var/run/lthn directory after reboot.
