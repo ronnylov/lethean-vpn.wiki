@@ -207,6 +207,12 @@ $ cat deploy.log
 The file contains all information needed to get access to the coins in the wallet (the 25 Words for recovery). Please write the 25 Words down at a safe place before deleting this file. Or store the file at a safe place. Also make backup of the generatted wallet.key file (here supereasynode.key) and your wallet password. You also would like to keep the your wallet address. 
 
 **NOTE:** _Got "unable to write 'random state'" messages in the deploy.log file_
+**NOTE2:** _haproxy.service is still running after executing lthn-easy-deploy-node as root. The part of the script that stop and disable haproxy.service does not seem to work._
+Temporary fix: Stop and disable haproxy.service manually
+```bash
+$ sudo systemctl stop haproxy.service
+$ sudo systemctl disable haproxy.service
+```
 
 ## Syncronize the wallet with blockchain and test that it works
 The wallet files are stored in the directory /var/lib/lthn
