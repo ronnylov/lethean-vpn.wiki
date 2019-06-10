@@ -336,7 +336,7 @@ enabled=false
 ```
 **NOTE:** _The naming of the variables wallet-username and wallet-password is confusing. It is not actually the wallet password we set, it is the RPC password and RPC username. RPC stands for Remote Programming Client and is used to programmatically control the wallet from another program. To prevent abuse by malware we set RPC user and pass that other software need to provide in order to remote control the wallet in the settings. This is the configuration of the dispatcher to be able to talk with wallet RPC so this is why the settings must be the same as in RPC configuration._
 
-Now is a good time to test if the lethean-wallet-vpn-rpc service can be started without any error. If you use local daemon you should have lethean-daemon running first and wait until vlockchain is fully synced (check the file ~./intensecoin/intensecoin.log if you use local daemon). But here we use the remote node so we don't have to wait for the letheand to sync.
+Now is a good time to test if the lethean-wallet-vpn-rpc service can be started without any error. If you use local daemon you should have lethean-daemon running first and wait until blockchain is fully synced. But here we use the remote node so we don't have to wait for the letheand to sync.
 
 ```bash
 $ sudo systemctl start lethean-wallet-vpn-rpc.service
