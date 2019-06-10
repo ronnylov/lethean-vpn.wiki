@@ -365,7 +365,12 @@ $ cat /var/log/lthn/wallet-vpn-rpc.log
 It should not show any errors at bottom of the file (there may be old errors from previous runs still left in the file).
 
 ## Setup tinyproxy
-First we take a look at the content of the tinyproxy configuration file:
+First stop tinyproxy.service in case it is running.
+```bash
+$ sudo systemctl stop tinyproxy.service
+```
+
+Now we can take a look at the content of the tinyproxy configuration file:
 ```bash
 $ cat /etc/tinyproxy/tinyproxy.conf
 ```
@@ -384,9 +389,9 @@ Allow 127.0.0.1
 #Allow 172.16.0.0/12
 #Allow 10.0.0.0/8
 ```
-It should only allow 127.0.0.1 (this might also be the reason why we can't use localhost in dispatcher.ini and must change to 127.0.0.1 becuase then it might try ipv6 address for localhost).
+It should only allow 127.0.0.1.
 
-These lines are alos interesting:
+These lines are also interesting:
 ```bash
 #
 # ConnectPort: This is a list of ports allowed by tinyproxy when the
@@ -400,7 +405,7 @@ ConnectPort 443
 ConnectPort 563
 ```
 There is no reason to connect to port 563. This port is used for NNTP over TLS/SSL and we don't want to allow that.
-We should also allow port 80 for http and port 8443 to make Tradeogre work properly. Speedtest.net use ports 8080 and 5060 to measure speed but port 8080 might be good to not open because it can be abused. You decide but I choose following settings in that section:
+We should also allow port 80 for http and port 8443 to make Tradeogre work properly. Speedtest.net use ports 8080 and 5060 to measure speed but port 8080 might be good to not open because it can be abused by proxy scanners. You decide but I choose following settings in that section:
 ```bash
 ConnectPort 80
 ConnectPort 443
