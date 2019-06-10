@@ -189,6 +189,7 @@ $ cat deploy.log
 ```
 **NOTE:** _Here we got following error, after installing on clean debian 9:_
 _"dispatcher.ini already exists! Stopping. To continue, remove old /etc/lthn/dispatcher.ini and run again by yourself!"_
+Github issue [#111](https://github.com/LetheanMovement/lethean-vpn/issues/111)
 
 To fix this error we delete the file  /etc/lthn/dispatcher.ini
 ```bash
