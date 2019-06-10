@@ -208,7 +208,7 @@ The file contains all information needed to get access to the coins in the walle
 
 **NOTE:** _Got "unable to write 'random state'" messages in the deploy.log file_
 
-## Check that the wallet works
+## Syncronize the wallet with blockchain and test that it works
 The wallet files are stored in the directory /var/lib/lthn
 We can take a look:
 ```bash
@@ -300,7 +300,7 @@ reneg=60
 enabled=false
 
 ```
-In previous versions there have also been a variable telling what RPC port number to use. We can try without setting this variable first and see if it works. We need to change wallet-username and wallet-password to correspond with the settings in /etc/default/lethean-wallet-vpn-rpc
+We need to change wallet-username and wallet-password to correspond with the settings in /etc/default/lethean-wallet-vpn-rpc.
 We may also change the provider-name and provider-terms (not sure if used but still).
 We should also change "localhost" to "127.0.0.1" in backend_proxy_server variable because I have seen that tinyproxy might have issues and not work correctly if we don't do that.
 
