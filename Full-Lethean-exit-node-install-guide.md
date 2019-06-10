@@ -440,6 +440,9 @@ $ curl -x http://127.0.0.1:8888 -L https://www.youtube.com
 ```
 This should load html code that should fill your screen with text.
 If that works the proxy can be used by lethean-vpn, as specified in dispatcher.ini file.
+Double check that you changed to this line in dispatcher.ini to avoid issues with tinyproxy (127.0.0.1 instead of localhost). See previous section about dispatcher.ini
+
+backend_proxy_server=127.0.0.1:8888
 
 ## Configure the sdp.json file
 
