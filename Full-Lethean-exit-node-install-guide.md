@@ -208,12 +208,14 @@ The file contains all information needed to get access to the coins in the walle
 
 **NOTE:** _Got "unable to write 'random state'" messages in the deploy.log file_
 
-**NOTE2:** _haproxy.service is still running after executing lthn-easy-deploy-node as root. The part of the script that stop and disable haproxy.service does not seem to work._
+**NOTE2:** _haproxy.service is still running after executing lthn-easy-deploy-node as root. The part of the script that stop and disable haproxy.service and openvpn.service does not seem to work. Tinyproxy.service is running though._
 
-Temporary fix: Stop and disable haproxy.service manually
+Temporary fix: Stop and disable haproxy.service and openvpn.service manually
 ```bash
 $ sudo systemctl stop haproxy.service
 $ sudo systemctl disable haproxy.service
+$ sudo systemctl stop openvpn.service
+$ sudo systemctl disable openvpn.service
 ```
 
 ## Syncronize the wallet with blockchain and test that it works
