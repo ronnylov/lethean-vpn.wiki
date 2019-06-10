@@ -189,6 +189,7 @@ $ cat deploy.log
 ```
 **NOTE:** _Here we got following error, after installing on clean debian 9:_
 _"dispatcher.ini already exists! Stopping. To continue, remove old /etc/lthn/dispatcher.ini and run again by yourself!"_
+
 To fix this error we delete the file  /etc/lthn/dispatcher.ini
 ```bash
 $ sudo rm /etc/lthn/dispatcher.ini
@@ -197,6 +198,11 @@ Delete deploy.log file and run the deploy script again:
 ```bash
 $ rm deploy.log
 $ sudo custom-lthn-easy-deploy-node.sh &> deploy.log
+```
+
+When completed check the file with:
+```bash
+$ cat deploy.log
 ```
 The file contains all information needed to get access to the coins in the wallet (the 25 Words for recovery). Please write the 25 Words down at a safe place before deleting this file. Or store the file at a safe place. Also make backup of the generatted wallet.key file (here supereasynode.key) and your wallet password. You also would like to keep the your wallet address. 
 
