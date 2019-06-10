@@ -244,7 +244,11 @@ The refresh might take a while. It is the wallet syncing with the blockchain. Le
 ## Setup of lethean-wallet-vpn-rpc
 The exit node use automatic control of incoming transactions of LTHN cryptocurrency to the wallet before it accept incoming VPN connections. To programmatically control the wallet we need a wallet version specialized for remote programmatically usage. The lethean-wallet-vpn-rpc service enables an API (Applicaion Programming Interface) that can be used by other software to control the wallet functions programatically. RPC stands for Remote Programming Client.
 
-There is a lethean-wallet-vpn-rpc.service unit file for systemd. This service use settings that are stored in the file /etc/default/lethean-wallet-vpn-rpc. However by some reason the settings entered in the deploy script have not been copied to the default settings file. So we do it manually:
+There is a lethean-wallet-vpn-rpc.service unit file for systemd. This service use settings that are stored in the file /etc/default/lethean-wallet-vpn-rpc. However by some reason the settings entered in the deploy script have not been copied to the default settings file. 
+**NOTE:** _Created github issue [#110](https://github.com/LetheanMovement/lethean-vpn/issues/110) for this to make the setup easier._
+
+
+So we do it manually:
 
 ```bash
 $ sudo nano /etc/default/lethean-wallet-vpn-rpc
