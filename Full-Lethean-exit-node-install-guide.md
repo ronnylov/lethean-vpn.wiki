@@ -211,6 +211,8 @@ The file contains all information needed to get access to the coins in the walle
 
 **NOTE2:** _haproxy.service is still running after executing lthn-easy-deploy-node as root. The part of the script that stop and disable haproxy.service and openvpn.service does not seem to work. Tinyproxy.service is running though._
 
+Github issue [#112](https://github.com/LetheanMovement/lethean-vpn/issues/112)
+
 Temporary fix: Stop and disable haproxy.service and openvpn.service manually
 ```bash
 $ sudo systemctl stop haproxy.service
