@@ -462,6 +462,54 @@ Should be set same as in dispatcher.ini. It is the terms of usage of your exit n
 
 ### Services description
 
+Seen in sourcecode, sdp.py:
+```python
+    # sample SDPService dict
+    data = dict(
+                id=None,
+                disable=False,
+                name=None,
+                type=None,
+                allowRefunds=False,
+                cost=0.01,
+                downloadSpeed=None,
+                uploadSpeed=None,
+                firstPrePaidMinutes=30,
+                subsequentPrePaidMinutes=30,
+                firstVerificationsNeeded=0,
+                subsequentVerificationsNeeded=1,
+                proxy=dict(
+                    certificates=[],
+                    endpoints=[],
+                    port='',
+                    terms='',
+                    policy=dict(
+                        addresses=dict(
+                        blocked=[]
+                        )
+                    )
+                ),
+                vpn=dict(
+                    certificates=[],
+                    endpoints=[],
+                    port='',
+                    terms='',
+                    policy=dict(
+                        addresses=dict(
+                            blocked=[]
+                        )
+                    ),
+                    parameters=dict(
+                        cyphers=[
+                            "DESX-CBC",
+                            "AES-256-CBC"
+                        ],
+                        mtuSize=1
+                    )
+                )
+                )
+```
+
 "services": This field describes the services on the exit node. Can be one or more proxy and VPN services. Default is one proxy service. You need to edit some fields to match your exit node. See below.
 
 "allowRefunds": This is not implemented yet so don't change it. Keep it set to false.
@@ -480,9 +528,14 @@ This is the first payment period. I reccomend at least 30 minutes to make your n
 
 "firstVerificationsNeeded": This is how many blockchain verifications is needed to accept the payment for the first payment. This value must be set to 0 to make the exit node connect fast enough. Don't change this to anything else than 0!
 
-"id": This is the identification of this particular service. It is two characters, first is a digit second is a letter. I am not sure if hexadecimal (0-9, A-F) or if just digit and letter. I should ask this or look in source code to know for sure. I have used 1A, 1B, 1C, 1D, 2A, 2B and 2C without problems. You can leave this as "1A" for your first service. Only need to change this when having multiple services on one exit node.
+"id": 
+`# we use two hex digits to represent the service ID (range = 16 [0x10] to 255 since two digits must be used)`
+This is the identification of this particular service. It must be in range 10 - FF in hex. You can leave this as "1A" for your first service. Only need to change this when having multiple services on one exit node.
 
-"name": This is a description of the service. There is a limitation of the length (I think 32 characters max) and what characters that are allowed. You will get error message when uploading sdp.json if not set properly. Use it to let your users know what this service do. Many just leave it as Proxy or VPN but maybe you have some special thing you want to describe like "superfast proxy", "adblock" or whatever. The text is visible in GUI wallet and on nodes.lethean.io below the provider name.
+"name": 
+`'Specify name of service [32 characters, numbers and spaces allowed] '`
+`[a-zA-Z0-9 ,.-_]`
+This is a description of the service. There is a limitation of the length (32 characters max) and what characters that are allowed. You will get error message when uploading sdp.json if not set properly. Use it to let your users know what this service do. Many just leave it as Proxy or VPN but maybe you have some special thing you want to describe like "superfast proxy", "adblock" or whatever. The text is visible in GUI wallet and on nodes.lethean.io below the provider name.
 
 "proxy": This field have subfields "endpoint": describing what address/IP and "port" which incoming port to connect to. You must change it to match your exit node and if set in deploy script it is already prefilled but check that it is correct. Also you need to make sure that your firewall allows this connection.
 
