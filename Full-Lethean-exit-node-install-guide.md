@@ -603,186 +603,25 @@ $ sudo systemctl start lethean-vpn-server.service
 Then check the status of the service:
 ```bash
 $ systemctl status lethean-vpn-server.service
-● lethean-vpn-server.service - LTHN VPN server
-   Loaded: loaded (/lib/systemd/system/lethean-vpn-server.service; disabled; vendor preset: enabled)
-   Active: failed (Result: exit-code) since Sat 2019-06-08 11:29:45 CEST; 1min 32s ago
-  Process: 5234 ExecStopPost=/bin/rm -f /var/run/lthn/lthnvpnd.pid (code=exited, status=0/SUCCESS)
-  Process: 5229 ExecStart=/usr/bin/lthnvpnd $LTHNVPND_ARGS (code=exited, status=1/FAILURE)
- Main PID: 5229 (code=exited, status=1/FAILURE)
 ```
-Here it failed. We can examine the log in realtime using this command:
+We can also examine the log in realtime using this command to debug any failure:
 ```bash
 $ sudo journalctl -u lethean-vpn-server.service -fe
 ```
-Depending on your problem it may show different results than we got here. But here is what it reported:
-```bash
-Jun 08 11:29:45 pl01 lthnvpnd[5229]: INFO:audit:action=START,obj=lthnvpnd,type=SERVICE,
-Jun 08 11:29:45 pl01 lthnvpnd[5229]: Traceback (most recent call last):
-Jun 08 11:29:45 pl01 lthnvpnd[5229]:   File "/usr/bin/lthnvpnd", line 182, in <module>
-Jun 08 11:29:45 pl01 lthnvpnd[5229]:     main(sys.argv[1:])
-Jun 08 11:29:45 pl01 lthnvpnd[5229]:   File "/usr/bin/lthnvpnd", line 112, in main
-Jun 08 11:29:45 pl01 lthnvpnd[5229]:     pf = open(config.CONFIG.PIDFILE,"w")
-Jun 08 11:29:45 pl01 lthnvpnd[5229]: FileNotFoundError: [Errno 2] No such file or directory: '//var/run/lthn/lthnvpnd.pid'
-Jun 08 11:29:45 pl01 systemd[1]: lethean-vpn-server.service: Main process exited, code=exited, status=1/FAILURE
-Jun 08 11:29:45 pl01 systemd[1]: lethean-vpn-server.service: Unit entered failed state.
-Jun 08 11:29:45 pl01 systemd[1]: lethean-vpn-server.service: Failed with result 'exit-code'.
-Jun 08 11:29:45 pl01 systemd[1]: lethean-vpn-server.service: Service hold-off time over, scheduling restart.
-Jun 08 11:29:45 pl01 systemd[1]: Stopped LTHN VPN server.
-Jun 08 11:29:45 pl01 systemd[1]: lethean-vpn-server.service: Start request repeated too quickly.
-Jun 08 11:29:45 pl01 systemd[1]: Failed to start LTHN VPN server.
-Jun 08 11:29:45 pl01 systemd[1]: lethean-vpn-server.service: Unit entered failed state.
-Jun 08 11:29:45 pl01 systemd[1]: lethean-vpn-server.service: Failed with result 'exit-code'.
-```
-Press Ctrl-C to stop the live view of the systemd unit log.
-The error we got was 
-```bash
-FileNotFoundError: [Errno 2] No such file or directory: '//var/run/lthn/lthnvpnd.pid'
-```
-We can stop the lethean-vpn-server.service:
-```bash
-$ sudo systemctl stop lethean-vpn-server.service
-```
-Now let's examine the lethean-vpn-server.service systemd unit file (that configures how the service is run):
-```bash
-$ cat /lib/systemd/system/lethean-vpn-server.service 
-[Unit]
-Description=LTHN VPN server
-ConditionPathExists=/usr/bin/lthnvpnd
-After=syslog.target
+To stop viewing log press Ctrl-C
 
-[Service]
-EnvironmentFile=/etc/default/lethean-vpn-server
-Type=simple
-ExecStart=/usr/bin/lthnvpnd $LTHNVPND_ARGS
-ExecStopPost=/bin/rm -f /var/run/lthn/lthnvpnd.pid
-User=lthn
-Restart=always
-StandardOutput=syslog
-StandardError=syslog
-PIDFile=/var/run/lthn/lthnvpnd.pid
+**NOTE:** _There was some problems at the time of writing this guide. See issue [#102](https://github.com/LetheanMovement/lethean-vpn/issues/102). Did the workaround described in the issue and could continue._
 
-[Install]
-WantedBy=multi-user.target
-```
-The error complained about the file PIDFile. Maybe there is a permission problem? The service is run as user lthn. Can the user lthn create this PIDFile? We take a look in the directory /var/run
-```bash
-$ ls -al /var/run
-lrwxrwxrwx 1 root root 4 Feb 24 11:42 /var/run -> /run
-```
-It is just saying that /var/run is a symlink to /run directory.
-Well we change directory to /var/run and take a look again:
-```bash
-$ cd /var/run
-$ ls -al
-total 28
-drwxr-xr-x 20 root      root       600 Jun  7 12:27 .
-drwxr-xr-x 22 root      root      4096 Jun  4 18:05 ..
--rw-------  1 root      root         0 Jun  4 18:05 agetty.reload
-drwxr-xr-x  2 root      root        80 Jun  4 18:05 blkid
-drwxr-xr-x  2 root      root       160 Jun  4 18:05 cloud-init
-drwxr-xr-x  2 root      root        80 Jun  4 18:05 console-setup
--rw-r--r--  1 root      root         4 Jun  4 18:05 crond.pid
-----------  1 root      root         0 Jun  4 18:05 crond.reboot
-drwxr-xr-x  2 root      root        60 Jun  4 18:05 dbus
--rw-r--r--  1 root      root         4 Jun  4 18:05 dhclient.ens3.pid
-drwxrwsr-x  2 haproxy   haproxy     40 Jun  4 18:05 haproxy
-lrwxrwxrwx  1 root      root        25 Jun  4 18:05 initctl -> /run/systemd/initctl/fifo
-drwxr-xr-x  2 root      root        80 Jun  4 18:05 initramfs
-drwxrwxrwt  3 root      root        60 Jun  4 18:05 lock
-drwxr-xr-x  3 root      root        60 Jun  4 18:05 log
--rw-r--r--  1 root      root        76 Jun  7 12:27 motd.dynamic
-drwxr-xr-x  2 root      root        60 Jun  4 18:05 mount
-drwxr-xr-x  2 root      root       120 Jun  4 18:05 network
-drwxr-xr-x  2 root      root        40 Jun  4 18:05 openvpn
--rw-r--r--  1 root      root         3 Jun  4 18:05 rsyslogd.pid
-drwxr-xr-x  2 root      root        40 Jun  4 18:05 sendsigs.omit.d
-lrwxrwxrwx  1 root      root         8 Jun  4 18:05 shm -> /dev/shm
-drwxr-xr-x  2 root      root        40 Jun  4 18:05 sshd
--rw-r--r--  1 root      root         4 Jun  4 18:05 sshd.pid
-drwxr-xr-x 17 root      root       440 Jun  5 18:30 systemd
-drwxr-x---  2 tinyproxy tinyproxy   60 Jun  5 18:30 tinyproxy
-drwxr-xr-x  2 root      root        60 Jun  4 18:05 tmpfiles.d
-drwxr-xr-x  7 root      root       160 Jun  7 10:20 udev
-drwxr-xr-x  2 root      root        40 Jun  4 18:05 user
--rw-rw-r--  1 root      utmp      2304 Jun  7 12:27 utmp
-```
-There is no lthn directory there and the /var/run directory itself is owned by root user and no other user have write permissions to create directories or files there. Not sure if this is what caused the issue. We can try to run lthnvpnd manually (this is the lethean-vpn dispatcher which is called by lethean-vpn-server.service). If it works to run it manually then the problem is with systemd service setup and not the dispatcher setup.
-
-```bash
-$ lthnvpnd 
-INFO:audit:action=START,obj=lthnvpnd,type=SERVICE,
-Traceback (most recent call last):
-  File "/usr/bin/lthnvpnd", line 182, in <module>
-    main(sys.argv[1:])
-  File "/usr/bin/lthnvpnd", line 112, in main
-    pf = open(config.CONFIG.PIDFILE,"w")
-FileNotFoundError: [Errno 2] No such file or directory: '//var/run/lthn/lthnvpnd.pid'
-```
-The same error here. We can try run it manually in debug mode to get more detaled output.
-```bash
-$ lthnvpnd -l DEBUG
-```
-**NOTE:** _-l is lowercase L, not uppercase i or digit one_
-
-In this case we got the exact same output as without debug mode. We can try to manually create the directory /var/run/lthn and give lthn user and group the ownership of the directory.
-```bash
-$ sudo mkdir /var/run/lthn
-$ sudo chown lthn:lthn /var/run/lthn
-```
-Now we try again to run lthnvpnd manually.
-```bash
-$ lthnvpnd
-INFO:audit:type=SERVICE,action=START,obj=lthnvpnd,
-WARNING:lthnvpnd:Unknown parameter endpoint for service 1A
-WARNING:lthnvpnd:Unknown parameter enabled for service 1A
-INFO:audit:type=SERVICE,serviceid=1A,action=START,cmd='/usr/sbin/haproxy -Ds -p //var/lib/lthn/proxy_1A/pid -f //var/lib/lthn/proxy_1A/cfg',
-```
-This time it started. It gives a warning about an unknown parameter but I have seen this before. It is normal and have never caused problems. I am not sure what the unknown parameter is. Stop the manual run by pressing Ctrl-C.
-
-Now we can try to run the lethean-vpn-server.service again.
-```bash
-$ sudo systemctl start lethean-vpn-server.service
-```
-Then check the status of the service:
-```bash
-$ systemctl status lethean-vpn-server.service
-● lethean-vpn-server.service - LTHN VPN server
-   Loaded: loaded (/lib/systemd/system/lethean-vpn-server.service; disabled; vendor preset: enabled)
-   Active: active (running) since Sat 2019-06-08 12:21:48 CEST; 22s ago
-  Process: 5234 ExecStopPost=/bin/rm -f /var/run/lthn/lthnvpnd.pid (code=exited, status=0/SUCCESS)
- Main PID: 5576 (lthnvpnd)
-    Tasks: 4 (limit: 4915)
-   CGroup: /system.slice/lethean-vpn-server.service
-           ├─5576 /usr/bin/python3 /usr/bin/lthnvpnd
-           ├─5580 /usr/sbin/haproxy-master
-           ├─5581 /usr/sbin/haproxy -Ds -p //var/lib/lthn/proxy_1A/pid -f //var/lib/lthn/proxy_1A/cfg
-           └─5586 /usr/bin/python3 /usr/bin/lthnvpnd
-
-Jun 08 12:21:48 pl01 systemd[1]: Started LTHN VPN server.
-Jun 08 12:21:49 pl01 lthnvpnd[5576]: INFO:audit:obj=lthnvpnd,action=START,type=SERVICE,
-Jun 08 12:21:49 pl01 lthnvpnd[5576]: WARNING:lthnvpnd:Unknown parameter endpoint for service 1A
-Jun 08 12:21:49 pl01 lthnvpnd[5576]: WARNING:lthnvpnd:Unknown parameter enabled for service 1A
-Jun 08 12:21:49 pl01 lthnvpnd[5576]: INFO:audit:serviceid=1A,action=START,type=SERVICE,cmd='/usr/sbin/haproxy -Ds -p //var/lib/lthn/proxy_1A/pid -f //var/lib/lthn/proxy_1A/cfg',
-```
-This time it started correctly.
+This time it started correctly so no debugging was needed.
 Now we enable the service to make it autostart at boot.
 ```bash
 $ sudo systemctl enable lethean-vpn-server.service
 Created symlink /etc/systemd/system/multi-user.target.wants/lethean-vpn-server.service → /lib/systemd/system/lethean-vpn-server.service.
 ```
 
-OK. This is a known issue and solved here:
-https://github.com/LetheanMovement/lethean/commit/ec64475004554bcb748f085d49f93a5b3e2a345c
-It was probably not yet implemented in the package I used.
-So I try to solve it by doing this manually:
+We should check that it starts correctly after reboot but now we continue with exit node setup.
 
-```bash
-$ sudo chown lthn:lthn /var/run/lthn -R
-$ sudo chmod 770 /var/run/lthn
-$ touch /var/run/lthn/.keep
-```
-
-We should later check that it starts correctly after reboot but now we continue with exit node setup.
+**NOTE:** _I got another issue with startup order of services. Had to do some adjustments to make it work. See github issue [#109](https://github.com/LetheanMovement/lethean-vpn/issues/109)_
 
 ### Publish the exit node on the marketplace
 To make the exit node visible for customers in Lethean GUI wallet, in lthnvpnc client and on nodes.lethean.io we must upload the service description file sdp.json to Lethean SDP server. This is done by using the lvmgmt program like this:
@@ -836,11 +675,6 @@ Log in to exit node and check status of services.
 $ systemctl status
 ```
 Everything should work and there should be no errors.
-However I got problems with following issues:
-A known bug: https://github.com/LetheanMovement/lethean-vpn/issues/102
-Start order of services: https://github.com/LetheanMovement/lethean-vpn/issues/109
-
-After fixing (or doing workarounds) it worked after reboot.
 
 ### Using loacal Lethean daemon (optional)
 Start Lethean daemon
@@ -863,7 +697,7 @@ RPCPORT=13660
 #DAEMONHOST=sync.lethean.io
 DAEMONHOST=localhost
 
-RPCLOGIN="ajkldfhkl:s94rmkkf"
+RPCLOGIN="user:pass"
 
 WALLETPASS="sdriuwe589ns9e8"
 ```
