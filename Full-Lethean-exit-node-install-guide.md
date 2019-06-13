@@ -728,3 +728,8 @@ net.ipv4.ip_forward=1
 ```
 Then save with Ctrl-O and exit nano editor with Ctrl-X
 This change will enable packet forwarding after next reboot. We don't need to enable it at runtime now, we can just reboot when we have completed firewall setup.
+
+Now we are going to download the iptables script example "iptables_lethernet.sh". You may need to install wget first if not already installed. Download the script exaple like this:
+```bash
+$ wget https://raw.githubusercontent.com/ronnylov/lethean-vpn/feature/ronnylov/iptables/server/firewall/examples/iptables_lethernet.sh
+```
