@@ -838,3 +838,5 @@ If it works reboot:
 ```bash
 $ sudo reboot
 ```
+
+**NOTE:** _Shit id did not work to connect after reboot. I guess I have to either try some tools to get access from server web interface at VPS host or simply reinstall the VPS from scratch. Wonder what went wrong?_
