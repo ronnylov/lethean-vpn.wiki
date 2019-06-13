@@ -778,7 +778,7 @@ VPNPORT_TCP1=      # This is the endpoint port set in sdp.json for the first Ope
 VPNPORT_TCP2=      # This is the endpoint port set in sdp.json for the first OpenVPN service if using TCP
 VPNPORT_TCP3=      # This is the endpoint port set in sdp.json for the first OpenVPN service if using TCP
 
-DNS1=172.28.0.11   # IP-address to DNS server that is forced to be used on VPN1 (clients on tun0 interface)
+DNS1=              # IP-address to DNS server that is forced to be used on VPN1 (clients on tun0 interface)
 DNS2=              # IP-address to DNS server that is forced to be used on VPN2 (clients on tun1 interface)
 DNS3=              # IP-address to DNS server that is forced to be used on VPN3 (clients on tun2 interface)
 
