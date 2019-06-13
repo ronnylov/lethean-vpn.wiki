@@ -810,5 +810,31 @@ And also remove masqerading for these interfaces a bit further down:
 # Special docker bridge br_dns used for DNS servers and tinyproxy containers
 # iptables -t nat -A POSTROUTING -s 172.28.0.1/24 -o $EXTIF -j MASQUERADE
 ```
-These customizations have already been done in a special supereasynode script example (but still remember to set EXTIF if you use that): **NOTE:** _Upload this to github and put link here!_
+These customizations have already been done in a special supereasynode script example (but still remember to set EXTIF if you use that example script): **NOTE:** _Upload this to github and put link here!_
 
+Now we try to apply the rules by running the script as root using sudo after making the script executable:
+```bash
+$ chmod +x iptables.sh
+$ sudo ./iptables.sh
+```
+Save the iptables rules to a file rules.v4
+```bash
+$ sudo iptables-save > rules.v4
+```
+
+To make rules stay after reboot we use iptables-persistent. We need to install it:
+```bash
+$ sudo apt-get update
+$ sudo apt-get upgrade
+$ sudo apt-get install iptables-persistent
+```
+Say yes to ipv4 rules and no to ipv6 rules (we have only mada a configuration for ipv4 here).
+We can now move our saved rules (already done by package installation but I will show you in case you modify rules):
+```bash
+$ sudo cp rules.v4 /etc/iptables/rules.v4
+```
+You could try a remote connection with ssh or PuTTY now to be sure it works before rebooting.
+If it works reboot:
+```bash
+$ sudo reboot
+```
