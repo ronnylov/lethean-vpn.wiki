@@ -801,3 +801,14 @@ Since we are not using docker in this example we can remove these on fw-interfac
 # iptables -A fw-interfaces -i docker0 -j ACCEPT
 # iptables -A fw-interfaces -i br_dns -j ACCEPT
 ```
+
+And also remove masqerading for these interfaces a bit further down:
+```bash
+# Docker
+# iptables -t nat -A POSTROUTING -s 172.17.0.1/16 -o $EXTIF -j MASQUERADE
+
+# Special docker bridge br_dns used for DNS servers and tinyproxy containers
+# iptables -t nat -A POSTROUTING -s 172.28.0.1/24 -o $EXTIF -j MASQUERADE
+```
+These customizations have already been done in a special supereasynode script example (but still remember to set EXTIF if you use that): **NOTE:** _Upload this to github and put link here!_
+
