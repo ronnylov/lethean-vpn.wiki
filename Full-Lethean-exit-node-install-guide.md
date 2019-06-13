@@ -729,7 +729,68 @@ net.ipv4.ip_forward=1
 Then save with Ctrl-O and exit nano editor with Ctrl-X
 This change will enable packet forwarding after next reboot. We don't need to enable it at runtime now, we can just reboot when we have completed firewall setup.
 
-Now we are going to download the iptables script example "iptables_lethernet.sh". You may need to install wget first if not already installed. Download the script exaple like this:
+Now we are going to download the iptables script example "iptables_lethernet.sh". You may need to install wget first if not already installed. Download the script example like this:
 ```bash
 $ wget https://raw.githubusercontent.com/ronnylov/lethean-vpn/feature/ronnylov/iptables/server/firewall/examples/iptables_lethernet.sh
+```
+We can rename it to iptables.sh
+```bash
+$ mv iptables_lethernet.sh iptables.sh
+```
+We need to figure out what is the name of the external network interface that connects to internet
+```bash
+$ ip address | grep inet
+    inet 127.0.0.1/8 scope host lo
+    inet6 ::1/128 scope host
+    inet 147.135.208.118/32 brd 147.135.208.118 scope global ens3
+    inet6 fe80::f816:3eff:fe7e:436c/64 scope link
+$ ip route
+default via 147.135.208.1 dev ens3
+147.135.208.1 dev ens3 scope link
+```
+In this case we only had one network interface other than lo (lo is for localhost, loopback interface). Your server may have many interfaces but look after the one with your external ip address. The ip route command show default route which usually goes to external internet interface too. So the conclusion is that in this case we connect to internet through the network interface named ens3.
+
+We need to set this in iptables.sh
+EXTIF=ens3
+We also set other variables as discussed in the firewall readme and in script comments to match our setup.
+
+Edit the file:
+```bash
+$ nano iptables.sh
+```
+
+Knowing name of external interface is ens3 and the other stuff mentioned in beginning of this chapter we should set the variables like this:
+```bash
+EXTIF=ens3         # The name of the network interface which is connected to internet
+
+POLICY=reduced     # See description of polices below
+TORRENTS=no        # Setting TORRENTS=no does not mean all torrents are blocked, just that common torrents port are blocked.
+
+PROXYPORT1=8081    # This is the endport port set in sdp.json for the first proxy service
+PROXYPORT2=        # This is the endport port set in sdp.json for the second proxy service
+PROXYPORT3=        # This is the endport port set in sdp.json for the third proxy service
+
+VPNPORT_UDP1=20001 # This is the endpoint port set in sdp.json for the first OpenVPN service if using UDP
+VPNPORT_UDP2=      # This is the endpoint port set in sdp.json for the second OpenVPN service if using UDP
+VPNPORT_UDP3=      # This is the endpoint port set in sdp.json for the third OpenVPN service if using UDP
+
+VPNPORT_TCP1=      # This is the endpoint port set in sdp.json for the first OpenVPN service if using TCP
+VPNPORT_TCP2=      # This is the endpoint port set in sdp.json for the first OpenVPN service if using TCP
+VPNPORT_TCP3=      # This is the endpoint port set in sdp.json for the first OpenVPN service if using TCP
+
+DNS1=172.28.0.11   # IP-address to DNS server that is forced to be used on VPN1 (clients on tun0 interface)
+DNS2=              # IP-address to DNS server that is forced to be used on VPN2 (clients on tun1 interface)
+DNS3=              # IP-address to DNS server that is forced to be used on VPN3 (clients on tun2 interface)
+
+HOSTDNS=true       # Set to true if the exit node have a "bare metal" DNS server like unbound, dnsmasq or bind
+                   # and you want to allow VPN clients on tun interfaces to use that DNS server (on 127.0.0.1 port 53)
+                   # When the service is run directly on host and not in a container
+                   # then  we must use INPUT chain instead of FORWARD
+
+PUBLICDNS=yes      # If set to yes it permits VPN clients to use unencrypted public DNS.
+                   # Beware of the risk of man-in-the-middle attacks!
+
+IPRANGE_TUN0=10.11.0.0/16    # The IP address range used by tun0 interface. This is set in dispatcher.ini for first OpenVPN Service
+IPRANGE_TUN1=                # The IP address range used by tun1 interface. This is set in dispatcher.ini for second OpenVPN Service
+IPRANGE_TUN2=                # The IP address range used by tun2 interface. This is set in dispatcher.ini for third OpenVPN Service
 ```
