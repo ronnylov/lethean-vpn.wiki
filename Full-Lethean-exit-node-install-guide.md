@@ -794,3 +794,10 @@ IPRANGE_TUN0=10.11.0.0/16    # The IP address range used by tun0 interface. This
 IPRANGE_TUN1=                # The IP address range used by tun1 interface. This is set in dispatcher.ini for second OpenVPN Service
 IPRANGE_TUN2=                # The IP address range used by tun2 interface. This is set in dispatcher.ini for third OpenVPN Service
 ```
+
+Since we are not using docker in this example we can remove these on fw-interfaces a bit down in the script by commenting out the lines like this:
+```bash
+# Docker containers are allowed to use all outgoing ports everywhere
+# iptables -A fw-interfaces -i docker0 -j ACCEPT
+# iptables -A fw-interfaces -i br_dns -j ACCEPT
+```
