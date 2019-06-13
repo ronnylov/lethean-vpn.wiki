@@ -706,3 +706,25 @@ Restart the lethean-wallet-vpn-rpc.service and lethean-vpn-server.service.
 $ sudo systemctl restart lethean-wallet-vpn-rpc.service
 $ sudo systemctl restart lethean-vpn-server.service
 ```
+
+### Setting up firewall with iptables
+Firewall setup is described separately [here](https://github.com/ronnylov/lethean-vpn/blob/feature/ronnylov/iptables/server/firewall/FIREWALL.md).
+
+We are going to make a custom firewall setup for the SuperEasyNode example (the exit node we set up in this guide). We are going to add one OpenVPN service using port 20001 UDP so we can as well prepare the firewall for this too. We are going to have a simple DNS setup where the clients can use any public DNS server on internet or (if we setup one) a DNS server on the exit node itself. We are going to use a restricted exit policy (see the firewall doc linked above). We are also allowing ssh connections to the server but doing some limiting to block some abusers.
+
+First to make the OpenVPN server work we must enable forwarding in Linux. Edit /etc/sysctl.conf
+```bash
+$ sudo nano /etc/sysctl.conf
+```
+A bit down in the document you should see following lines:
+```bash
+# Uncomment the next line to enable packet forwarding for IPv4
+#net.ipv4.ip_forward=1
+```
+Lines starting with # is comments. So to uncomment we remove the # character like this:
+```bash
+# Uncomment the next line to enable packet forwarding for IPv4
+net.ipv4.ip_forward=1
+```
+Then save with Ctrl-O and exit nano editor with Ctrl-X
+This change will enable packet forwarding after next reboot. We don't need to enable it at runtime now, we can just reboot when we have completed firewall setup.
