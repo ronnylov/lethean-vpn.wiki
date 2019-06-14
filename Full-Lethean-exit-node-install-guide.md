@@ -1237,3 +1237,4 @@ So we use 213.186.33.99 in /etc/unbound/unbound.conf instead of 9.9.9.9 at forwa
 
 Now we can reboot and try drill again afterwards to confirm everything works. You know how to do this :-)
 
+Tinyproxy should use the DNS server that is setup in /etc/resolv.conf so you do not need to do any more configuration to make proxy users to benefit of your local DNS cache. When using OpenVPN we need to setup default DNS server to point on the exit node DNS IP address. We come to that later.
