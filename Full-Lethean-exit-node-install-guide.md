@@ -929,3 +929,108 @@ Maybe some other problem with /etc/cloud/cloud.cfg ?
 I could login using KVM...
 
 I am stuck. Why does not iptables work on OVH VPS?
+
+I got n idea. Maybe it is a startup order problem of services. When no iptables are applied everything works. If iptables are applied manually after boot everything works. But when iptables are applied it breaks ssh login and breaks cloud.config.service. A possible solution could be to make sure iptables is autostarted after cloud-config is completed. After some investigation I found that netfilter.persistent.service is the one that controls iptables-persistent setup.
+
+```bash
+$ systemctl status netfilter-persistent.service
+● netfilter-persistent.service - netfilter persistent configuration
+   Loaded: loaded (/lib/systemd/system/netfilter-persistent.service; enabled; vendor preset: enabled)
+   Active: active (exited) since Fri 2019-06-14 12:34:23 CEST; 1h 35min ago
+  Process: 490 ExecStart=/usr/sbin/netfilter-persistent start (code=exited, status=0/SUCCESS)
+ Main PID: 490 (code=exited, status=0/SUCCESS)
+    Tasks: 0 (limit: 4915)
+   CGroup: /system.slice/netfilter-persistent.service
+```
+
+Take a look at the unit file
+```bash
+$ cat /lib/systemd/system/netfilter-persistent.service
+[Unit]
+Description=netfilter persistent configuration
+DefaultDependencies=no
+
+Before=network-pre.target
+Wants=network-pre.target
+
+Wants=systemd-modules-load.service local-fs.target
+After=systemd-modules-load.service local-fs.target
+
+Conflicts=shutdown.target
+Before=shutdown.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/netfilter-persistent start
+ExecStop=/usr/sbin/netfilter-persistent stop
+
+[Install]
+WantedBy=multi-user.target
+
+```
+And we also take a look at cloud-config.service
+
+```bash
+$ cat /lib/systemd/system/cloud-config.service
+[Unit]
+Description=Apply the settings specified in cloud-config
+After=network-online.target cloud-config.target
+Wants=network-online.target cloud-config.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/cloud-init modules --mode=config
+RemainAfterExit=yes
+TimeoutSec=0
+
+# Output needs to appear in instance console output
+StandardOutput=journal+console
+
+[Install]
+WantedBy=cloud-init.target
+```
+network-pre.target is before network-online.target so netfilter is started before cloud-config. Hmmm. Maybe we can make a customized netfilter service and try to run it after cloud-init. Since cloud-init is type oneshot I could just set the customized netfilter service to start after it.
+
+```bash
+$ sudo cp /lib/systemd/system/netfilter-persistent.service /etc/systemd/system/custom-netfilter-persistent.service
+$ sudo systemctl disable netfilter-persistent.service
+$ sudo nano /etc/systemd/system/custom-netfilter-persistent.service
+```
+Make it look like this:
+
+```bash
+[Unit]
+Description=customized netfilter persistent configuration
+DefaultDependencies=no
+
+Wants=cloud-config.service
+After=cloud-config.service
+
+Conflicts=shutdown.target
+Before=shutdown.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/netfilter-persistent start
+ExecStop=/usr/sbin/netfilter-persistent stop
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Enable custom-netfilter-persistent.service
+```bash
+$ sudo systemctl enable custom-netfilter-persistent.service
+```
+
+Run iptables.sh, save to make persistent. Then reboot.
+```bash
+$ sudo ./iptables.sh
+$ sudo iptables-save > rules.v4
+$ sudo cp rules.v4 /etc/iptables/rules.v4
+$ sudo reboot
+```
+
+```
