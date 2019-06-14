@@ -1237,7 +1237,7 @@ So we use 213.186.33.99 in /etc/unbound/unbound.conf instead of 9.9.9.9 at forwa
 
 Now we can reboot and try drill again afterwards to confirm everything works. You know how to do this :-)
 
-**NOTE:** _Below special config to troubleshoot the issue is not a general config. It is very special for this OVH VPS. It should be moved to a special document that describe this special case. I live it here until this document is created._
+**NOTE:** _Below special config to troubleshoot the issue is not a general config. It is very special for this OVH VPS. It should be moved to a special document that describe this special case. I leave it here until this document is created._
 
 However in my case the drill command told me it was using server 213.186.33.39 instead of 127.0.0.1 I told it to use before. This could be if exit node have resolvconf package installed or if it is using dhcp client to get DNS server address. In my case it was DHCP that cause it.
 
