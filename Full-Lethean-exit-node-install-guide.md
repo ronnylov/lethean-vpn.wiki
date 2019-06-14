@@ -901,7 +901,7 @@ StandardOutput=journal+console
 [Install]
 WantedBy=cloud-init.target
 ```
-network-pre.target is before network-online.target so netfilter-persistent.service is started before cloud-config.service. We can make a customized netfilter-persistent service and configure it to atart after cloud-init.service.
+network-pre.target is before network-online.target so netfilter-persistent.service is started before cloud-config.service. We can make a customized netfilter-persistent service and configure it to start after cloud-init.service.
 
 ```bash
 $ sudo cp /lib/systemd/system/netfilter-persistent.service /etc/systemd/system/custom-netfilter-persistent.service
@@ -947,3 +947,6 @@ $ sudo reboot
 After this reboot I was able to login with ssh again without problems and the rules in /etc/iptables/rules.v4 were applied. Problem solved! 
 
 **NOTE:** _This problem is specific to certain types of cloud VPS like this one from OVH. Move this fix to some "Troubleshooting, tips and tricks or similar document. It should not be here in general instructions!_
+
+### Disable ipv6 (currently recommended, maybe works better with ipv6 in future)
+I have experienced issues with lethean-vpn when using a server with ipv6 enabled. Especially on a network without ipv6 support. To remove ipv6 problems I disable ipv6. Maybe it is possible to create a working ipv6 configuration but until it is officially supported by lethean-vpn I am disabling ipv6 on my exit nodes.
