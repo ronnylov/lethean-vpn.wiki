@@ -967,7 +967,7 @@ $ ip address
     inet6 fe80::f816:3eff:fe7e:436c/64 scope link
        valid_lft forever preferred_lft forever
 ```
-The lines starting with "inet6" is the ipv6 address of the interface. Here we have two interfaces l0 and ens3 and both have ipv6 addresses assigned to them. When we start openvpn server we will also get a tun interface for each openvpn service and since we are going to add one openvpn service we will also get a tun0 interface. We can already now make sure ipv6 is going to be disabled on that interface too.
+The lines starting with "inet6" is the ipv6 address of the interface. Here we have two interfaces lo and ens3 and both have ipv6 addresses assigned to them. When we start openvpn server we will also get a tun interface for each openvpn service and since we are going to add one openvpn service we will also get a tun0 interface. We can already now make sure ipv6 is going to be disabled on that interface too.
 
 The method I use is "avoid assigning IPv6 addresses to specific network interfaces", see [Arch Linux Wiki](https://wiki.archlinux.org/index.php/IPv6#Disable_IPv6). Some guides say to make these changes in /etc/sysctl.conf file which also is possible but if we put it in a new file in /etc/sysctl.d/ directory we can just delete the whole file later if we want to undo the changes.
 
