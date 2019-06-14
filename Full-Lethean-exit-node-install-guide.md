@@ -1199,28 +1199,9 @@ lethean.io.     300     IN      A       198.185.159.145
 
 ```
 141 ms is not very fast. But this was first trial after starting unbound. Now this lookup should be cached in memory so we try it again.
+
 ```bash
 $ drill lethean.io
-;; ->>HEADER<<- opcode: QUERY, rcode: NOERROR, id: 59754
-;; flags: qr rd ra ; QUERY: 1, ANSWER: 4, AUTHORITY: 0, ADDITIONAL: 0
-;; QUESTION SECTION:
-;; lethean.io.  IN      A
-
-;; ANSWER SECTION:
-lethean.io.     300     IN      A       198.49.23.145
-lethean.io.     300     IN      A       198.185.159.144
-lethean.io.     300     IN      A       198.49.23.144
-lethean.io.     300     IN      A       198.185.159.145
-
-;; AUTHORITY SECTION:
-
-;; ADDITIONAL SECTION:
-
-;; Query time: 141 msec
-;; SERVER: 127.0.0.1
-;; WHEN: Fri Jun 14 17:40:45 2019
-;; MSG SIZE  rcvd: 92
-lthn@pl01:~$ drill lethean.io
 ;; ->>HEADER<<- opcode: QUERY, rcode: NOERROR, id: 15965
 ;; flags: qr rd ra ; QUERY: 1, ANSWER: 4, AUTHORITY: 0, ADDITIONAL: 0
 ;; QUESTION SECTION:
