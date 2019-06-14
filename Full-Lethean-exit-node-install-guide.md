@@ -839,7 +839,7 @@ If it works reboot:
 $ sudo reboot
 ```
 
-**NOTE:** _Got an issue with my OVH VPS, never happened before. SSH does not work until after long time of waiting and then there is error in cloud-config.service. Troubleshooting below should be moved somewhere else!_
+**NOTE:** _Got an issue with my OVH VPS, never happened with any of my other servers. SSH does not work until after long time of waiting and then there is error in cloud-config.service. Troubleshooting below should be moved somewhere else!_
 
 The problem is caused by startup order problem of services. When no iptables are applied everything works. If iptables are applied manually after boot everything works. But when iptables are applied with iptables-persistent then it breaks ssh login and breaks cloud.config.service. A working solution is to make sure iptables is autostarted after cloud-config is completed. After some investigation I found that netfilter.persistent.service is the one that controls iptables-persistent setup.
 
@@ -950,3 +950,57 @@ After this reboot I was able to login with ssh again without problems and the ru
 
 ### Disable ipv6 (currently recommended)
 I have experienced issues with lethean-vpn when using a server with ipv6 enabled. Especially on a network without ipv6 support. To remove ipv6 problems I disable ipv6. Maybe it is possible to create a working ipv6 configuration but until it is officially supported by lethean-vpn I am disabling ipv6 on my exit nodes.
+
+First we can take a look and see if there are any ipv6 addresses assigned to the network interfaces:
+```bash
+$ ip address
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host
+       valid_lft forever preferred_lft forever
+2: ens3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
+    link/ether fa:16:3e:7e:43:6c brd ff:ff:ff:ff:ff:ff
+    inet 147.135.208.118/32 brd 147.135.208.118 scope global ens3
+       valid_lft forever preferred_lft forever
+    inet6 fe80::f816:3eff:fe7e:436c/64 scope link
+       valid_lft forever preferred_lft forever
+```
+The lines starting with "inet6" is the ipv6 address of the interface. Here we have two interfaces l0 and ens3 and both have ipv6 addresses assigned to them. When we start openvpn server we will also get a tun interface for each openvpn service and since we are going to add one openvpn service we will also get a tun0 interface. We can already now make sure ipv6 is going to be disabled on that interface too.
+
+The method I use is "avoid assigning IPv6 addresses to specific network interfaces", see [Arch Linux Wiki](https://wiki.archlinux.org/index.php/IPv6#Disable_IPv6). Some guides say to make these changes in /etc/sysctl.conf file which also is possible but if we put it in a new file in /etc/sysctl.d/ directory we can just delete the whole file later if we want to undo the changes.
+
+Let's create and edit /etc/sysctl.d/40-ipv6.conf:
+```bash
+$ sudo nano /etc/sysctl.d/40-ipv6.conf
+```
+We are going to disable it on lo, ens3 and tun0. If you have more interfaces add them all. As Arch Linux wiki say you must do it on every individual interface to make sure it ipv6 get disabled at boot. In our example we make the file look like this:
+```bash
+# Disable IPv6
+net.ipv6.conf.all.disable_ipv6 = 1
+net.ipv6.conf.lo.disable_ipv6 = 1
+net.ipv6.conf.ens3.disable_ipv6 = 1
+net.ipv6.conf.tun0.disable_ipv6 = 1
+```
+Save with Ctrl-O and exit nano with Ctrl-X
+
+Reboot:
+```bash
+$ sudo reboot
+```
+
+Log in again and we check again if there are any ipv6 addresses assigned to the network interfaces:
+```bash
+$ ip address
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+2: ens3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
+    link/ether fa:16:3e:7e:43:6c brd ff:ff:ff:ff:ff:ff
+    inet 147.135.208.118/32 brd 147.135.208.118 scope global ens3
+       valid_lft forever preferred_lft forever
+```
+There are no inet6 lines with ipv6 addresses assigned to the network interfaces. This means ipv6 is disabled.
+
