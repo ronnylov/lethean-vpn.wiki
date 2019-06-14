@@ -985,6 +985,26 @@ net.ipv6.conf.tun0.disable_ipv6 = 1
 ```
 Save with Ctrl-O and exit nano with Ctrl-X
 
+Now we should also remove any ipv6 entries in the file /etc/hosts
+Edit and comment out the lines with ipv6
+```bash
+$ sudo nano /etc/hosts
+```
+
+As example like this:
+```bash
+127.0.1.1 pl01.lethernet.com pl01
+127.0.0.1 localhost
+
+# The following lines are desirable for IPv6 capable hosts
+#::1 ip6-localhost ip6-loopback
+#fe00::0 ip6-localnet
+#ff00::0 ip6-mcastprefix
+#ff02::1 ip6-allnodes
+#ff02::2 ip6-allrouters
+#ff02::3 ip6-allhosts
+```
+
 Reboot:
 ```bash
 $ sudo reboot
