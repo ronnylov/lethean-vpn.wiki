@@ -1133,7 +1133,7 @@ Now we are going to set up unbound as DNS forwarder, which means it use another 
 ```bash
 $ sudo nano /etc/unbound/unbound.conf
 ```
-**NOTE:** If you have disabled ipv6 as recommended above you should also disable ipv in unbound. The following example config disable ipv6 and also set it to use 9.9.9.9 as remote DNS forwarding server.
+**NOTE:** _If you have disabled ipv6 as recommended above you should also disable ipv6 in unbound. The following example config disable ipv6 and also set it to use 9.9.9.9 as remote DNS forwarding server._
 
 ```bash
 # Unbound configuration file for Debian.
