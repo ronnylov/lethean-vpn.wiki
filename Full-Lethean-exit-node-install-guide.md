@@ -1281,6 +1281,6 @@ iface ens3 inet static
 ```
 Then I had to edit /etc/resolf.conf again to set nameserver to 127.0.0.1
 
-**NOTE:** _Above special config is not a general config. It is very special for this OVH VPS. It should be moved to a special document that describe this special case. I live it here until this document is created._
+**NOTE:** _Above special config is not a general config. It is very special for this OVH VPS. It should be moved to a special document that describe this special case. I leave it here until this document is created._
 
 Tinyproxy should use the DNS server that is setup in /etc/resolv.conf so you do not need to do any more configuration to make proxy users to benefit of your local DNS cache. When using OpenVPN we need to setup default DNS server to point on the exit node DNS IP address. We come to that later.
