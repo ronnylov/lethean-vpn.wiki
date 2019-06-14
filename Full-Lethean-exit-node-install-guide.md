@@ -839,98 +839,9 @@ If it works reboot:
 $ sudo reboot
 ```
 
-**NOTE:** _Shit it did not work to connect after reboot. I guess I have to either try some tools to get access from server web interface at VPS host or simply reinstall the VPS from scratch. Wonder what went wrong?_
-After waiting a long time I could log in again...
-Resetted rules and rebooted. Then I could access server again directly.
-Must made something wrong.
+**NOTE:** _Got an issue with my OVH VPS, never happened before. SSH does not work until after long time of waiting and then there is error in cloud-config.service. Troubleshooting below should be moved somewhere else!_
 
-Try again, just using the lethernet example and only change EXTIF and nothing else.
-OK it seems that it works but boot is very slow.
-
-Checking logs with
-```bash
-$ sudo journalctl -xe
-```
-
-Found this:
-```bash
-Jun 14 11:28:39 pl01 cloud-init[717]: Can not apply stage config, no datasource found! Likely bad things to come!
-Jun 14 11:28:39 pl01 cloud-init[717]: ------------------------------------------------------------
-Jun 14 11:28:39 pl01 cloud-init[717]: Traceback (most recent call last):
-Jun 14 11:28:39 pl01 cloud-init[717]:   File "/usr/lib/python3/dist-packages/cloudinit/cmd/main.py", line 343, in main_modules
-Jun 14 11:28:39 pl01 cloud-init[717]:     init.fetch(existing="trust")
-Jun 14 11:28:39 pl01 cloud-init[717]:   File "/usr/lib/python3/dist-packages/cloudinit/stages.py", line 342, in fetch
-Jun 14 11:28:39 pl01 cloud-init[717]:     return self._get_data_source(existing=existing)
-Jun 14 11:28:39 pl01 cloud-init[717]:   File "/usr/lib/python3/dist-packages/cloudinit/stages.py", line 252, in _get_data_source
-Jun 14 11:28:39 pl01 cloud-init[717]:     pkg_list, self.reporter)
-Jun 14 11:28:39 pl01 cloud-init[717]:   File "/usr/lib/python3/dist-packages/cloudinit/sources/__init__.py", line 320, in find_source
-Jun 14 11:28:39 pl01 cloud-init[717]:     raise DataSourceNotFoundException(msg)
-Jun 14 11:28:39 pl01 cloud-init[717]: cloudinit.sources.DataSourceNotFoundException: Did not find any data source, searched classes: ()
-Jun 14 11:28:39 pl01 cloud-init[717]: ------------------------------------------------------------
-Jun 14 11:28:39 pl01 systemd[1]: cloud-config.service: Main process exited, code=exited, status=1/FAILURE
-Jun 14 11:28:39 pl01 systemd[1]: Failed to start Apply the settings specified in cloud-config.
--- Subject: Unit cloud-config.service has failed
--- Defined-By: systemd
--- Support: https://www.debian.org/support
---
--- Unit cloud-config.service has failed.
---
--- The result is failed.
-Jun 14 11:28:39 pl01 systemd[1]: cloud-config.service: Unit entered failed state.
-Jun 14 11:28:39 pl01 systemd[1]: cloud-config.service: Failed with result 'exit-code'.
-
-```
-
-What is cloud-config.service?
-Check log of it:
-```bash
-$ sudo journalctl -u cloud-config.service -fe
--- Logs begin at Fri 2019-06-14 11:26:30 CEST. --
-Jun 14 11:28:39 pl01 systemd[1]: Starting Apply the settings specified in cloud-config...
-Jun 14 11:28:39 pl01 cloud-init[717]: Can not apply stage config, no datasource found! Likely bad things to come!
-Jun 14 11:28:39 pl01 cloud-init[717]: ------------------------------------------------------------
-Jun 14 11:28:39 pl01 cloud-init[717]: Traceback (most recent call last):
-Jun 14 11:28:39 pl01 cloud-init[717]:   File "/usr/lib/python3/dist-packages/cloudinit/cmd/main.py", line 343, in main_modules
-Jun 14 11:28:39 pl01 cloud-init[717]:     init.fetch(existing="trust")
-Jun 14 11:28:39 pl01 cloud-init[717]:   File "/usr/lib/python3/dist-packages/cloudinit/stages.py", line 342, in fetch
-Jun 14 11:28:39 pl01 cloud-init[717]:     return self._get_data_source(existing=existing)
-Jun 14 11:28:39 pl01 cloud-init[717]:   File "/usr/lib/python3/dist-packages/cloudinit/stages.py", line 252, in _get_data_source
-Jun 14 11:28:39 pl01 cloud-init[717]:     pkg_list, self.reporter)
-Jun 14 11:28:39 pl01 cloud-init[717]:   File "/usr/lib/python3/dist-packages/cloudinit/sources/__init__.py", line 320, in find_source
-Jun 14 11:28:39 pl01 cloud-init[717]:     raise DataSourceNotFoundException(msg)
-Jun 14 11:28:39 pl01 cloud-init[717]: cloudinit.sources.DataSourceNotFoundException: Did not find any data source, searched classes: ()
-Jun 14 11:28:39 pl01 cloud-init[717]: ------------------------------------------------------------
-Jun 14 11:28:39 pl01 systemd[1]: cloud-config.service: Main process exited, code=exited, status=1/FAILURE
-Jun 14 11:28:39 pl01 systemd[1]: Failed to start Apply the settings specified in cloud-config.
-Jun 14 11:28:39 pl01 systemd[1]: cloud-config.service: Unit entered failed state.
-Jun 14 11:28:39 pl01 systemd[1]: cloud-config.service: Failed with result 'exit-code'.
-```
-
-Hmmm. Check service status
-```bash
-lthn@pl01:~$ systemctl status cloud-config.service
-● cloud-config.service - Apply the settings specified in cloud-config
-   Loaded: loaded (/lib/systemd/system/cloud-config.service; enabled; vendor preset: enabled)
-   Active: failed (Result: exit-code) since Fri 2019-06-14 11:28:39 CEST; 15min ago
-  Process: 717 ExecStart=/usr/bin/cloud-init modules --mode=config (code=exited, status=1/FAILURE)
- Main PID: 717 (code=exited, status=1/FAILURE)
-
-```
-
-Maybe something with this?
-https://docs.ovh.com/gb/en/public-cloud/changing_the_hostname_of_an_instance/
-
-I had not set 
-`preserve_hostname: true`
-So I chahged that checked the /etc/hostname and /etc/hosts
-Did not seem to have changed since I edited them.
-Maybe some other problem with /etc/cloud/cloud.cfg ?
-
-I could login using KVM...
-
-I am stuck. Why does not iptables work on OVH VPS?
-
-I got n idea. Maybe it is a startup order problem of services. When no iptables are applied everything works. If iptables are applied manually after boot everything works. But when iptables are applied it breaks ssh login and breaks cloud.config.service. A possible solution could be to make sure iptables is autostarted after cloud-config is completed. After some investigation I found that netfilter.persistent.service is the one that controls iptables-persistent setup.
+The problem is caused by startup order problem of services. When no iptables are applied everything works. If iptables are applied manually after boot everything works. But when iptables are applied with iptables-persistent then it breaks ssh login and breaks cloud.config.service. A working solution is to make sure iptables is autostarted after cloud-config is completed. After some investigation I found that netfilter.persistent.service is the one that controls iptables-persistent setup.
 
 ```bash
 $ systemctl status netfilter-persistent.service
@@ -990,7 +901,7 @@ StandardOutput=journal+console
 [Install]
 WantedBy=cloud-init.target
 ```
-network-pre.target is before network-online.target so netfilter is started before cloud-config. Hmmm. Maybe we can make a customized netfilter service and try to run it after cloud-init. Since cloud-init is type oneshot I could just set the customized netfilter service to start after it.
+network-pre.target is before network-online.target so netfilter-persistent.service is started before cloud-config.service. We can make a customized netfilter-persistent service and configure it to atart after cloud-init.service.
 
 ```bash
 $ sudo cp /lib/systemd/system/netfilter-persistent.service /etc/systemd/system/custom-netfilter-persistent.service
@@ -1033,4 +944,6 @@ $ sudo cp rules.v4 /etc/iptables/rules.v4
 $ sudo reboot
 ```
 
-```
+After this reboot I was able to login with ssh again without problems and the rules in /etc/iptables/rules.v4 were applied. Problem solved! 
+
+**NOTE:** _This problem is specific to certain types of cloud VPS like this one from OVH. Move this fix to some "Troubleshooting, tips and tricks or similar document. It should not be here in general instructions!_
