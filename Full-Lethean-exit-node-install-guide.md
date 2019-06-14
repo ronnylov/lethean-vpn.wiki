@@ -948,5 +948,5 @@ After this reboot I was able to login with ssh again without problems and the ru
 
 **NOTE:** _This problem is specific to certain types of cloud VPS like this one from OVH. Move this fix to some "Troubleshooting, tips and tricks or similar document. It should not be here in general instructions!_
 
-### Disable ipv6 (currently recommended, maybe works better with ipv6 in future)
+### Disable ipv6 (currently recommended)
 I have experienced issues with lethean-vpn when using a server with ipv6 enabled. Especially on a network without ipv6 support. To remove ipv6 problems I disable ipv6. Maybe it is possible to create a working ipv6 configuration but until it is officially supported by lethean-vpn I am disabling ipv6 on my exit nodes.
