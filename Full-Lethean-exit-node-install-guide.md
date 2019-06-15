@@ -1262,7 +1262,7 @@ iface ens3 inet dhcp
 So I had to create /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg and add a line 
 `network: {config: disabled}`
 
-An then:
+And then:
 ```bash
 $ sudo nano /etc/network/interfaces.d/50-cloud-init.cfg
 ```
@@ -1286,3 +1286,92 @@ Then I had to edit /etc/resolf.conf again to set nameserver to 127.0.0.1
 **NOTE:** _Above special config is not a general config. It is very special for this OVH VPS. It should be moved to a special document that describe this special case. I leave it here until this document is created._
 
 Tinyproxy should use the DNS server that is setup in /etc/resolv.conf so you do not need to do any more configuration to make proxy users to benefit of your local DNS cache. When using OpenVPN we need to setup default DNS server to point on the exit node DNS IP address. We come to that later.
+
+### Adding an OpenVPN service
+We have already prepared for this in the Firewall instructions above by enabling ip forwarding and setting up firewall to allow incoming connections on UDP port 20001. In the iptables script we setup that tun0 interface have forwarding of connections to the external network interface masqerading the ip address. Only a limited number of outgong ports are permitted in the firewall setup example we used. The tun0 interface was setup for using ip address range 10.11.0.0/16.
+
+We need to setup lethean-vpn to use these settings.
+
+#### Edit sdp.json
+We edit sdp.json file to add the second service which is VPN instead of proxy.
+
+```bash
+$ sudo nano /etc/lthn/sdp.json
+```
+There are example configurations [here](https://github.com/LetheanMovement/lethean-vpn/tree/master/templates). We can copy one of the vpn services like the one with id 1D from [this](https://raw.githubusercontent.com/LetheanMovement/lethean-vpn/master/templates/sdpvpnproxy.json) file. But we change the id to 2A (I use 1A, 1B, 1C and so on for proxies and 2A, 2B, 2C and so on for VPN's but you can use whatever ID you want).
+
+Note that we changed some other things too but see previous explanation of fields in sdp.json to figure it out. We have also adjusted the speed for the proxy service with the results we got from speedtest.net tests (in this case 80 Mbit/s). Additionally we lowered the price on the proxy service. So our sdp.json will look like something like this when edited:
+
+```bash
+{
+   "protocolVersion": 1,
+   "provider": {
+      "certificates": [
+         {
+            "cn": "ignored",
+            "content": "-----BEGIN CERTIFICATE-----MIIFGDCCAwCgAwIBAgIJAMt6wFAS9JyQMA0GCSqGSIb3DQEBCwUAMBkxFzAVBgNVBAMMDkxUSE5FYXN5RGVwbG95MB4XDTE5MDYwNTE0NDkyN1oXDTM5MDUzMTE0NDkyN1owGTEXMBUGA1UEAwwOTFRITkVhc3lEZXBsb3kwggIiMA0GCSqGSIb3DQEBAQUAA4ICDwAwggIKAoICAQDSfb9fVnTJOaCuP9fp/s9rPeLguIzgsjkWNIpd5MqalxyoDzymk74C2O8f3lekrO9HXutgmawQPXs02IFtHTOV69iAsytHuLHgFwOpT3QYEKbkHgWlWbjBjLlvtfCHYt7MhnPcJ2hTDUH1PMKFwa+9PiXNFNU+LbZMHPMQ7cAmh5Bu4L6YdzfE0EwNLc7AJuG/5xeV2kokzMkSUyr6SWm3A/wgbo0mxHHAWJDNMJy0OWKqQArlfiGziCrGw0v1IATM5MDUzMTE0NDkyN1owGTEXMBUGA1UEAwwOTFRITkVhc3lEZXBsb3kwggIiMA0GCSqGSIb3DQEBAQUAA4ICDwAwggIKAoICAQDSfb9fVnTJOaCuP9fp/s9rPeLguIzgsjkWNIpd5Mqalxy/oDz/ymk74C2O8f3lekrO9HXu/tgmawQPXs02IFtHTOV69iAsytHuLHgFwOpT3QYEKbkHgWlWbjBjLlvtfCHYt7MhnPcJ2hTDUH1PMKFwa+9PiXNFNU+LbZMHPMQ7cAmh5Bu4L6YdzfE0EwNLc7AJuG/5xeV2kokzMkSUyr6SWm3A/wgbo0mxHHAWJDNMJy0OWKqQArlfiGziCrSQb8aFzuULSuqXtT2JgZ/6t2leyGJiOn4iL2ZjyyySnqOQ/ktTo60NBa6tZ6yj0ojOQ1iJHocgsUZbHpcxlg+4PZAIf1BnX7TfUQ2l7arcfHP4hGoch74/+Ld00+AtnDeensR5psVmsq2WVe0J+UT5RlhprbilNIMc01vID1IOIU6DVlc55f6t+46OzLgfd9Zx52P3Xk7IO5SOKsHvtrAkauh0c8IuHuZoqTLoKAlVg2DKaQBGBQYWrIqfpZS1c1yqt1kVe/4nAWVhaiTK6FNST4TXop24edPaHoKbBXPkE7SPw7fys1Y3zEyQlf5SymQ8vi/hrVOn+GzUoUBlUdHvksWRK3BQ+dLqAU6q5AT+RVQ91zDRxoi+NkIBFut7JtHd8gNAoaWt7WxqnK3JnNHDBerE5U4jvN9fJChgFoTwRmuAVkHVx/HbI-----END CERTIFICATE-----",
+            "id": 0
+         }
+      ],
+      "id": "2e257307d9e17b5a04aa00ed45019efefb24c9c0fe1f07d9e17b5a04aacf4a76e",
+      "name": "SuperEasyNode",
+      "nodeType": "commercial",
+      "terms": "See https://extremenet.com",
+      "wallet": "iz4GWcmt8BVbct3GhaEBNAJBknfb2yL1iQkCcfDgnEm2g3q7UrwukXoMteJGhUyFAyME6QNMFJddQ1jUdJBEQR6U2jQi1Z2zn"
+   },
+   "services": [
+      {
+         "allowRefunds": false,
+         "certificates": [
+            {
+               "id": 0
+            }
+         ],
+         "cost": "0.05000000",
+         "disable": false,
+         "downloadSpeed": 80000000,
+         "firstPrePaidMinutes": 30,
+         "firstVerificationsNeeded": 0,
+         "id": "1A",
+         "name": "My very special proxy service",
+         "proxy": [
+            {
+               "endpoint": "usnode.extremenet.com",
+               "port": "8081/TCP"
+            }
+         ],
+         "subsequentPrePaidMinutes": 30,
+         "subsequentVerificationsNeeded": 1,
+         "type": "proxy",
+         "uploadSpeed": 80000000,
+         "vpn": []
+      },
+      {
+         "allowRefunds": false,
+         "certificates": [
+            {
+               "id": 0
+            }
+         ],
+         "cost": "0.10000000",
+         "disable": false,
+         "downloadSpeed": 30000000,
+         "firstPrePaidMinutes": 30,
+         "firstVerificationsNeeded": 0,
+         "id": "2A",
+         "name": "My tiny VPN server",
+         "vpn": [
+            {
+               "endpoint": "usnode.extremenet.com",
+               "port": "20001/UDP"
+            }
+         ],
+         "subsequentPrePaidMinutes": 30,
+         "subsequentVerificationsNeeded": 1,
+         "type": "vpn",
+         "uploadSpeed": 30000000,
+         "proxy": []
+      }
+   ]
+}
+```
