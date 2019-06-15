@@ -1150,9 +1150,12 @@ $ sudo nano /etc/unbound/unbound.conf
 include: "/etc/unbound/unbound.conf.d/*.conf"
 
 server:
-    interface: 127.0.0.1
+    interface: 0.0.0.0
     do-ip4: yes
     do-ip6: no
+    do-udp: yes
+    do-tcp: no
+    access-control: 0.0.0.0/0 allow
 
 remote-control:
     control-enable: no
