@@ -1375,3 +1375,110 @@ Note that we changed some other things too but see previous explanation of field
    ]
 }
 ```
+
+#### Edit dispatcher.ini
+We must also add this new service to the configuration file /etc/lthn/dispatcher.ini. There are examples of dispatcher.ini [here](https://github.com/LetheanMovement/lethean-vpn/tree/master/templates). So we need to edit the file:
+```bash
+$ sudo nano /etc/lthn/dispatcher.ini
+```
+We make it look similar to this by adding the [service-2A] section to your dispatcher.ini file at the bottom.
+```bash
+[global]
+;log-level=DEBUG
+ca=/etc/lthn/ca/certs/ca.cert.pem
+provider-id=2e2573577e9b6c924b500ed45019efefb24c9c0fe1f07d9e17b5a04aacf4a76e
+provider-key=690c1a59ca4b2d4b1da2008278f76070decd1b4e59df6544cf565984e892e824
+provider-name=SuperEasyNode
+provider-terms=See https://www.extremenet.com
+
+wallet-address=iz4GWcmt8BVbct3GhaEBNAJBknfb2yL1iQkCcfDgnEm2g3q7UrwukXoMteJGhUyFAyME6QNMFJddQ1jUdJBEQR6U2jQi1Z2zn
+wallet-username=user
+wallet-password=pass
+
+[service-1A]
+name=My very special proxy service
+backend_proxy_server=127.0.0.1:8888
+crt=/etc/lthn/ca/certs/ha.cert.pem
+key=/etc/lthn/ca/private/ha.key.pem
+crtkey=/etc/lthn/ca/certs/ha.both.pem
+
+[service-2A]
+name=My tiny VPN server  
+crt=/opt/lthn/etc/ca/certs/openvpn.cert.pem
+key=/opt/lthn/etc/ca/private/openvpn.key.pem
+crtkey=/opt/lthn/etc/ca/certs/openvpn.both.pem
+enabled=true
+mgmtport=10111
+iprange=10.11.0.0
+ipmask=255.255.0.0
+dns=10.11.0.1
+tundev=tun0
+```
+**NOTE:** _The file paths crt, key and crtkey have been changed compared to the example files on github. This is because the debian packages use /etc/lthn directory instead of the old /opt/lthn/etc directory. There should be a note about this on github docs._
+
+Things to note here is that tundev, iprange and dns must match the settings you have in the iptables.sh script. The settings above means that OpenVPN service with ID "2A" will be using a tunnel network interface with name tun0 and with iprange 10.11.0.0/16. The DNS server IP address 10.11.0.1 will be pushed to VPN clients with DHCP. Now 10.11.0.1 DNS address points to the exit node itself, seen from the VPN client. So in order for this to work you must have set up unbound DNS forwarding as described erlier (optional but recommended). The setup also allows for VPN clients to use any DNS server accessible from the exit node so it can be a public DNS on internet like cloudflare 1.1.1.1, Google 8.8.8.8 or something else. If you haven't set up unbound your best bet is probably to just use the same IP address as the exit node use. You can just take a look in the /etc/resolv.conf file on the exit node. Use that IP address on dns setting in dispatcher.ini, unless resolv.onf points to 127.0.0.1 (then set it to 10.11.0.1 as in example above).
+
+#### Edit /etc/lthn/openvpn_server.tmpl
+We still have unsolved issues with [DNS leak](https://github.com/LetheanMovement/lethean-vpn/pull/85). This pull does not implement my suggested push "block-outside-dns" which is a very good way to solve it for Windows users without any negative effects on Linux or MacOSX. Devs told me that "Leaking of DNS queries will be solved by another way". I have not seen this solution yet but my guess is on client side. There is nothing that stops to make this work for Windows users by applying a small mod like I will describe below.
+
+We also have the issue that we need to improve speed, especially for windows users. It is possible to do some tweaks on server side in OpenVPN configuration. For Linux users `txqueuelen 1000` seems to help somewhat. Tweaking buffers is said to help for Windows users. The speed issue can be found [here](https://github.com/LetheanMovement/lethean-vpn/issues/87). These tweaks can probably be further improved but so far they seems to not harm compared to default settings.
+
+So we edit the /etc/lthn/openvpn_server.tmpl template configuration file to address the issues above.
+```bash
+$ sudo nano /etc/lthn/openvpn_server.tmpl
+```
+Add following lines to the bottom of the file:
+```bash
+txqueuelen 1000
+sndbuf 0
+rcvbuf 0
+push "sndbuf 393216"
+push "rcvbuf 393216"
+push "block-outside-dns"
+```
+Save the file in nano editor with Ctrl-O and exit nano with Ctrl-X.
+
+#### Restart lethean VPN server daemon
+Since we have made workarounds to solve issue with in what order services are started and to fix the missing /var/run/lthn directory at boot we are currently using a customized service named custom-lethean-vpn-server.service. We need to restart the service to use the changed configuration files.
+
+```bash
+$ sudo systemctl restart custom-lethean-vpn-server.service
+```
+Check that there are no errors:
+```bash
+$ systemctl status custom-lethean-vpn-server.service
+```
+Should be no fail. Should be "active (running)" in green colour.
+
+Check logs:
+```bash
+$ sudo journalctl -u custom-lethean-vpn-server.service -fe
+```
+Should be no error.
+Stop viewing with Ctrl-C
+
+#### Upload sdp.json
+When we have modified sdp.json (as we did above) we need to upload it to the sdp server again to make the new VPN service visible in the GUI wallet to allow users to connect. This time we don't need to pay again becuase it was less than one month ago we paid it (if you are quick enough following this guide).
+
+```bash
+$ lvmgmt -U
+```
+You should get this line if it was successful:
+`WARNING:lvmgmt:SDP upload succeeded!`
+
+#### Reboot
+Before rebooting I have a habit to always install upgrades:
+```bash
+$ sudo apt-get update
+$ sudo apt-get upgrade
+$ sudo reboot
+```
+Log in again and check there are no services with errors:
+```bash
+$ systemctl status
+```
+### Test your exit node!
+It should now be ready for use. Connect with Lethean GUI v4 for windows.
+Sheck that you don't have DNS leaks: https://www.dnsleaktest.com/
+Check that you get protected status on top of https://lethean.io/
+Check speed on https://www.speedtest.net/
