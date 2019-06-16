@@ -1136,53 +1136,9 @@ So in this example we use 213.186.33.99 in /etc/unbound/unbound.conf instead of 
 
 Now we can reboot and try drill again afterwards to confirm everything works. You know how to do this :-)
 
-**NOTE:** _Below special config to troubleshoot the issue is not a general config. It is very special for this OVH VPS. It should be moved to a special document that describe this special case. I leave it here until this document is created._
-
-However in my case the drill command told me it was using server 213.186.33.39 instead of 127.0.0.1 I told it to use before. This could be if exit node have resolvconf package installed or if it is using dhcp client to get DNS server address. In my case it was DHCP that cause it.
-
-There was a networking.service in use when I checked with systemctl status. This looks like some special kind of setup and chanses are big that your server is using something else. I found that it is the cloud-config that is doing this here too...
-
-```bash
-$ cat /etc/network/interfaces.d/50-cloud-init.cfg
-# This file is generated from information provided by
-# the datasource.  Changes to it will not persist across an instance.
-# To disable cloud-init's network configuration capabilities, write a file
-# /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg with the following:
-# network: {config: disabled}
-auto lo
-iface lo inet loopback
-
-auto ens3
-iface ens3 inet dhcp
-```
-
-So I had to create /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg and add a line 
-`network: {config: disabled}`
-
-And then:
-```bash
-$ sudo nano /etc/network/interfaces.d/50-cloud-init.cfg
-```
-In this particular case I changed it to
-```bash
-# This file is generated from information provided by
-# the datasource.  Changes to it will not persist across an instance.
-# To disable cloud-init's network configuration capabilities, write a file
-# /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg with the following:
-# network: {config: disabled}
-auto lo
-iface lo inet loopback
-
-auto ens3
-iface ens3 inet static
-        address 147.135.208.118/32
-        gateway 147.135.208.1
-```
-Then I had to edit /etc/resolf.conf again to set nameserver to 127.0.0.1
-
-**NOTE:** _Above special config is not a general config. It is very special for this OVH VPS. It should be moved to a special document that describe this special case. I leave it here until this document is created._
-
 Tinyproxy should use the DNS server that is setup in /etc/resolv.conf so you do not need to do any more configuration to make proxy users to benefit of your local DNS cache. When using OpenVPN we need to setup default DNS server to point on the exit node DNS IP address. We come to that later.
+
+**NOTE:** _When I was using an OVH VPS I had to do [additional steps](https://github.com/ronnylov/lethean-vpn/wiki/Handling-issues-on-OVH-cloud-VPS-exit-node#install-a-dns-cache-optional-but-recommended)._
 
 ### Adding an OpenVPN service
 We have already prepared for this in the Firewall instructions above by enabling ip forwarding and setting up firewall to allow incoming connections on UDP port 20001. In the iptables script we setup that tun0 interface have forwarding of connections to the external network interface masqerading the ip address. Only a limited number of outgong ports are permitted in the firewall setup example we used. The tun0 interface was setup for using ip address range 10.11.0.0/16.
