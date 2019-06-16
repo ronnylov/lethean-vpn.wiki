@@ -121,3 +121,49 @@ $ sudo reboot
 ```
 
 After this reboot I was able to login with ssh again without problems and the rules in /etc/iptables/rules.v4 were applied. Problem solved! 
+
+### Install a DNS cache (optional but recommended)
+
+The issue arised [here](https://github.com/ronnylov/lethean-vpn/wiki/Full-Lethean-exit-node-install-guide#install-a-dns-cache-optional-but-recommended).
+
+After reboot the drill command told me it was using server 213.186.33.39 instead of 127.0.0.1 I told it to use before. This could be if exit node have resolvconf package installed or if it is using dhcp client to get DNS server address. In my case it was DHCP that cause it.
+
+There was a networking.service in use when I checked with systemctl status. This looks like some special kind of setup and chanses are big that your server is using something else. I found that it is the cloud-config that is doing this here too...
+
+```bash
+$ cat /etc/network/interfaces.d/50-cloud-init.cfg
+# This file is generated from information provided by
+# the datasource.  Changes to it will not persist across an instance.
+# To disable cloud-init's network configuration capabilities, write a file
+# /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg with the following:
+# network: {config: disabled}
+auto lo
+iface lo inet loopback
+
+auto ens3
+iface ens3 inet dhcp
+```
+
+So I had to create /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg and add a line 
+`network: {config: disabled}`
+
+And then:
+```bash
+$ sudo nano /etc/network/interfaces.d/50-cloud-init.cfg
+```
+In this particular case I changed it to
+```bash
+# This file is generated from information provided by
+# the datasource.  Changes to it will not persist across an instance.
+# To disable cloud-init's network configuration capabilities, write a file
+# /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg with the following:
+# network: {config: disabled}
+auto lo
+iface lo inet loopback
+
+auto ens3
+iface ens3 inet static
+        address 147.135.208.118/32
+        gateway 147.135.208.1
+```
+Then I had to edit /etc/resolf.conf again to set nameserver to 127.0.0.1
