@@ -1264,10 +1264,10 @@ key=/etc/lthn/ca/private/ha.key.pem
 crtkey=/etc/lthn/ca/certs/ha.both.pem
 
 [service-2A]
-name=My tiny VPN server  
-crt=/opt/lthn/etc/ca/certs/openvpn.cert.pem
-key=/opt/lthn/etc/ca/private/openvpn.key.pem
-crtkey=/opt/lthn/etc/ca/certs/openvpn.both.pem
+name=My tiny VPN server
+crt=/etc/lthn/ca/certs/openvpn.cert.pem
+key=/etc/lthn/ca/private/openvpn.key.pem
+crtkey=/etc/lthn/ca/certs/openvpn.both.pem
 enabled=true
 mgmtport=10111
 iprange=10.11.0.0
