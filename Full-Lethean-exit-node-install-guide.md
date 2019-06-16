@@ -101,8 +101,6 @@ You should also replace this name and add your own domain (if you have one) in t
 ```bash
 $ sudo nano /etc/hosts
 ```
-On this particular server I also had to change "manage_etc_hosts" to false in the file /etc/cloud/cloud.cfg to allow this change (there was a message in the /etc/hosts file that told me to do so, first time I ever seen that).
-
 Reboot and and login again to see if the hostname at command line prompt was changed.
 Let's say you changed your host name to usnode then your command line prompt would look like this:
 ```bash
@@ -110,6 +108,7 @@ lthn@usnode:~$
 ```
 This is handy when you are remotely connected to different machines because you see which machine you are logged in to and what user is logged in. It is easy to mix up your terminal windows...
 
+**NOTE:** _If you are using OVH VPS (or similar VPS setup) I had to do some [additional steps](https://github.com/ronnylov/lethean-vpn/wiki/Handling-issues-on-OVH-cloud-VPS-exit-node)._
 
 ## Get a domain name for your exit node (optional)
 Let's say you own the domain extremenet.com and want to access your node by usnode.extremenet.com you add an A-record to your DNS settings for extremenet.com with the name usnode and enter your IP-address for the exit node to that A-record.
