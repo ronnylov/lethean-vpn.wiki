@@ -108,7 +108,7 @@ lthn@usnode:~$
 ```
 This is handy when you are remotely connected to different machines because you see which machine you are logged in to and what user is logged in. It is easy to mix up your terminal windows...
 
-**NOTE:** _If you are using OVH VPS (or similar VPS setup) I had to do some [additional steps](https://github.com/ronnylov/lethean-vpn/wiki/Handling-issues-on-OVH-cloud-VPS-exit-node)._
+**NOTE:** _If you are using OVH VPS (or similar VPS setup) I had to do some [additional steps](https://github.com/ronnylov/lethean-vpn/wiki/Handling-issues-on-OVH-cloud-VPS-exit-node#change-the-host-name-optional)._
 
 ## Get a domain name for your exit node (optional)
 Let's say you own the domain extremenet.com and want to access your node by usnode.extremenet.com you add an A-record to your DNS settings for extremenet.com with the name usnode and enter your IP-address for the exit node to that A-record. I am using [GoDaddy](https://www.godaddy.com) to purchase domains and handle DNS records for my domains. There are other companies too. GoDaddy works for me.
@@ -842,6 +842,9 @@ If it works reboot:
 ```bash
 $ sudo reboot
 ```
+
+**NOTE:** _If you are using OVH VPS (or similar VPS setup) I had to do some [additional steps](https://github.com/ronnylov/lethean-vpn/wiki/Handling-issues-on-OVH-cloud-VPS-exit-node#setting-up-firewall-with-iptables)._
+
 ### Disable ipv6 (currently recommended)
 I have experienced issues with lethean-vpn when using a server with ipv6 enabled. To remove ipv6 problems I disable ipv6. Maybe it is possible to create a working ipv6 configuration but until it is officially supported by lethean-vpn I am disabling ipv6 on my exit nodes.
 
