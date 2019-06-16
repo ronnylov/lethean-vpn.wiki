@@ -9,7 +9,7 @@ You can use nano instead of vim as editor if you prefer that:
 ```bash
 $ sudo nano /etc/cloud/cloud.cfg
 ```
-See the [article](https://docs.ovh.com/gb/en/public-cloud/changing_the_hostname_of_an_instance/) above how to edit the files.
+See the [article](https://docs.ovh.com/gb/en/public-cloud/changing_the_hostname_of_an_instance/) how to edit the files.
 
 
 https://github.com/ronnylov/lethean-vpn/wiki/Full-Lethean-exit-node-install-guide#setting-up-firewall-with-iptables
