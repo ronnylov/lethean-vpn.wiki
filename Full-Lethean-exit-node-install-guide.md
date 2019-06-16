@@ -315,24 +315,7 @@ Now we can take a look at the content of the tinyproxy configuration file:
 ```bash
 $ cat /etc/tinyproxy/tinyproxy.conf
 ```
-Following settings are good, it makes it only possible to connect to tinyproxy locally:
-```bash
-#
-# Allow: Customization of authorization controls. If there are any
-# access control keywords then the default action is to DENY. Otherwise,
-# the default action is ALLOW.
-#
-# The order of the controls are important. All incoming connections are
-# tested against the controls based on order.
-#
-Allow 127.0.0.1
-#Allow 192.168.0.0/16
-#Allow 172.16.0.0/12
-#Allow 10.0.0.0/8
-```
-It should only allow 127.0.0.1.
-
-These lines are also interesting:
+These lines are interesting:
 ```bash
 #
 # ConnectPort: This is a list of ports allowed by tinyproxy when the
