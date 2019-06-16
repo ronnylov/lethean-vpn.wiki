@@ -1228,17 +1228,16 @@ lethean.io.     214     IN      A       198.185.159.145
 ;; MSG SIZE  rcvd: 92
 ```
 0 ms is very good!
-So now it read the IP address from memory instead of asking a remote DNS server. After a while this will be cleared from memory (depends on TTL, time-to-live settings of lethean.io DNS entry). But if many users are using the exit node many popular addresses should be stored in unbound local cache memory and user experience will get much better.
+So now it read the IP address from memory instead of asking a remote DNS server. After a while this IP address will be cleared from memory. But if many users are using the exit node many popular addresses should be stored in unbound local cache memory and user experience will get much better.
 
-Since we had so fast default DNS server we can change the unbound.conf to use this fast DNS server (you probalby have som other server that works better for you, use what you want).
-We just commented out or original DNS IP address in /etc/resolv.conf so we can take a look again.
+Since we had so fast default remote nameserver we can change the unbound.conf to use this nameserver to forward requests that are not cached. We commented out or original DNS IP address in /etc/resolv.conf so we can take a look again.
 
 ```bash
 $ cat /etc/resolv.conf
 #nameserver 213.186.33.99
 nameserver 127.0.0.1
 ```
-So we use 213.186.33.99 in /etc/unbound/unbound.conf instead of 9.9.9.9 at forward-addr line and then restart unbound.service again. I don't need to show how to do this. Just do it in the same way as above when you changed unbound.conf and restarted it.
+So in this example we use 213.186.33.99 in /etc/unbound/unbound.conf instead of 9.9.9.9 at forward-addr line and then restart unbound.service again. You set the nameserver that works best for you. I don't need to show how to do this. Just do it in the same way as above when you changed unbound.conf and restarted it.
 
 Now we can reboot and try drill again afterwards to confirm everything works. You know how to do this :-)
 
