@@ -1,4 +1,4 @@
-I had some issues on OVH VPS which use something called cloud-config to setup debian Linux. So it behaves a bit different than a standard debian Linux installation. This article describes how I made workarounds for these issues. The issues arised when I was trying the ["Full Lethean exit node install guide"](https://github.com/ronnylov/lethean-vpn/wiki/Full-Lethean-exit-node-install-guide)..
+I had some issues on OVH VPS which use something called cloud-config to setup debian Linux. So it behaves a bit different than a standard debian Linux installation. This article describes how I made workarounds for these issues. The issues arised when I was trying the ["Full Lethean exit node install guide"](https://github.com/ronnylov/lethean-vpn/wiki/Full-Lethean-exit-node-install-guide).
 
 ### Change the host name (optional)
 This issue arised [here](https://github.com/ronnylov/lethean-vpn/wiki/Full-Lethean-exit-node-install-guide#change-the-host-name-optional).
