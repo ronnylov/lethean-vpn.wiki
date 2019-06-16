@@ -303,6 +303,9 @@ $ cat /var/log/lthn/wallet-vpn-rpc.log
 It should not show any errors at bottom of the file (there may be old errors from previous runs still left in the file).
 
 ## Setup tinyproxy
+
+**NOTE:** _If the ConnectPort settings could be setup automatically by the deploy script we could remove manual setup of tinyproxy. See github issue [#114](https://github.com/LetheanMovement/lethean-vpn/issues/114)._
+
 First stop tinyproxy.service in case it is running.
 ```bash
 $ sudo systemctl stop tinyproxy.service
