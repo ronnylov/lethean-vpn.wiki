@@ -383,7 +383,7 @@ This should load html code that should fill your screen with text. If that works
 
 backend_proxy_server=127.0.0.1:8888
 
-See github issue [#113](https://github.com/LetheanMovement/lethean-vpn/issues/113)
+**NOTE:** _See github issue [#113](https://github.com/LetheanMovement/lethean-vpn/issues/113)_
 
 ## Configure the sdp.json file
 
