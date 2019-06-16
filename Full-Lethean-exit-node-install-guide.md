@@ -680,14 +680,14 @@ $ systemctl status
 ```
 Everything should work and there should be no errors.
 
-### Using loacal Lethean daemon (optional)
+## Using local Lethean daemon (optional)
 Start Lethean daemon
 ```bash
 $ sudo systemctl start lethean-daemon.service
 ```
 You might have to wait several hours for it to download blockchain and syncing to blockchain. I have not been able to fully test this yet using debian pacages because I have not large enough disk drive on my VPS server. You would need more than the 20 GB I have.
 
-#### Change from remote daemon to local daemon
+### Change from remote daemon to local daemon
 Edit /etc/default/lethean-wallet-vpn-rpc file:
 ```bash
 $ sudo nano /etc/default/lethean-wallet-vpn-rpc
@@ -711,7 +711,7 @@ $ sudo systemctl restart lethean-wallet-vpn-rpc.service
 $ sudo systemctl restart lethean-vpn-server.service
 ```
 
-### Setting up firewall with iptables
+## Setting up firewall with iptables
 Firewall setup is described separately [here](https://github.com/ronnylov/lethean-vpn/blob/feature/ronnylov/iptables/server/firewall/FIREWALL.md).
 
 We are going to make a custom firewall setup for the SuperEasyNode example (the exit node we set up in this guide). We are going to add one OpenVPN service using port 20001 UDP so we can as well prepare the firewall for this too. We are going to have a simple DNS setup where the clients can use any public DNS server on internet or (if we setup one) a DNS server on the exit node itself. We are going to use a restricted exit policy (see the firewall doc linked above). We are also allowing ssh connections to the server but doing some limiting to block some abusers.
@@ -845,7 +845,7 @@ $ sudo reboot
 
 **NOTE:** _If you are using OVH VPS (or similar VPS setup) I had to do some [additional steps](https://github.com/ronnylov/lethean-vpn/wiki/Handling-issues-on-OVH-cloud-VPS-exit-node#setting-up-firewall-with-iptables)._
 
-### Disable ipv6 (currently recommended)
+## Disable ipv6 (currently recommended)
 I have experienced issues with lethean-vpn when using a server with ipv6 enabled. To remove ipv6 problems I disable ipv6. Maybe it is possible to create a working ipv6 configuration but until it is officially supported by lethean-vpn I am disabling ipv6 on my exit nodes.
 
 First we can take a look and see if there are any ipv6 addresses assigned to the network interfaces:
@@ -921,7 +921,7 @@ $ ip address
 ```
 There are no inet6 lines with ipv6 addresses assigned to the network interfaces. This means ipv6 is disabled.
 
-### Install a DNS cache (optional but recommended)
+## Install a DNS cache (optional but recommended)
 When a user opens a web page in a web browser he/she enters a web address in name form like https://www.youtube.com. To make the connection the web browser have to ask a Domain name Server what IP address to use to connect to this server. This is called DNS lookup. When using VPN this lookup goes through the VPN tunnel (hopefully if you don't have a DNS leak) and connects to the DNS server from the exit node. The Internet Service Provider normally have a DNS server but there are also other public DNS servers on internet. The DNS lookup needs some time, especially if it goes through VPN tunnel to an exit node in other country, then from the exit node to a DNS server that could be in a third country.
 
 It is possible to install a DNS server on the exit node itself that forwards requests and store the answers in a cache memory. This means the second time a VPN user want to connect to the same server the local DNS server read the answer from cache memory instead of ask the remote server. This make the request much faster and the user will get better response. So shortly described the user will feel that wep pages start to load faster. This can make a huge impact on the user experience and make the difference to get rated "fast" instead of "slow". In other words it would give you happier users.
@@ -1140,12 +1140,12 @@ Tinyproxy should use the DNS server that is setup in /etc/resolv.conf so you do 
 
 **NOTE:** _When I was using an OVH VPS I had to do [additional steps](https://github.com/ronnylov/lethean-vpn/wiki/Handling-issues-on-OVH-cloud-VPS-exit-node#install-a-dns-cache-optional-but-recommended)._
 
-### Adding an OpenVPN service
+## Adding an OpenVPN service
 We have already prepared for this in the Firewall instructions above by enabling ip forwarding and setting up firewall to allow incoming connections on UDP port 20001. In the iptables script we setup that tun0 interface have forwarding of connections to the external network interface masqerading the ip address. Only a limited number of outgong ports are permitted in the firewall setup example we used. The tun0 interface was setup for using ip address range 10.11.0.0/16.
 
 We need to setup lethean-vpn to use these settings.
 
-#### Edit sdp.json
+### Edit sdp.json
 We edit sdp.json file to add the second service which is VPN instead of proxy.
 
 ```bash
@@ -1229,7 +1229,7 @@ Note that we changed some other things too but see previous explanation of field
 }
 ```
 
-#### Edit dispatcher.ini
+### Edit dispatcher.ini
 We must also add this new service to the configuration file /etc/lthn/dispatcher.ini. There are examples of dispatcher.ini [here](https://github.com/LetheanMovement/lethean-vpn/tree/master/templates). So we need to edit the file:
 ```bash
 $ sudo nano /etc/lthn/dispatcher.ini
@@ -1271,7 +1271,7 @@ tundev=tun0
 
 Things to note here is that tundev, iprange and dns must match the settings you have in the iptables.sh script. The settings above means that OpenVPN service with ID "2A" will be using a tunnel network interface with name tun0 and with iprange 10.11.0.0/16. The DNS server IP address 10.11.0.1 will be pushed to VPN clients with DHCP. Now 10.11.0.1 DNS address points to the exit node itself, seen from the VPN client. So in order for this to work you must have set up unbound DNS forwarding as described erlier (optional but recommended). The setup also allows for VPN clients to use any DNS server accessible from the exit node so it can be a public DNS on internet like cloudflare 1.1.1.1, Google 8.8.8.8 or something else. If you haven't set up unbound your best bet is probably to just use the same IP address as the exit node use. You can just take a look in the /etc/resolv.conf file on the exit node. Use that IP address on dns setting in dispatcher.ini, unless resolv.onf points to 127.0.0.1 (then set it to 10.11.0.1 as in example above).
 
-#### Edit /etc/lthn/openvpn_server.tmpl
+### Edit /etc/lthn/openvpn_server.tmpl
 We still have unsolved issues with [DNS leak](https://github.com/LetheanMovement/lethean-vpn/pull/85). This pull does not implement my suggested push "block-outside-dns" which is a very good way to solve it for Windows users without any negative effects on Linux or MacOSX. Devs told me that "Leaking of DNS queries will be solved by another way". I have not seen this solution yet but my guess is on client side. There is nothing that stops to make this work for Windows users by applying a small mod like I will describe below.
 
 We also have the issue that we need to improve speed, especially for windows users. It is possible to do some tweaks on server side in OpenVPN configuration. For Linux users `txqueuelen 1000` seems to help somewhat. Tweaking buffers is said to help for Windows users. The speed issue can be found [here](https://github.com/LetheanMovement/lethean-vpn/issues/87). These tweaks can probably be further improved but so far they seems to not harm compared to default settings.
@@ -1291,7 +1291,7 @@ push "block-outside-dns"
 ```
 Save the file in nano editor with Ctrl-O and exit nano with Ctrl-X.
 
-#### Restart lethean VPN server daemon
+### Restart lethean VPN server daemon
 Since we have made workarounds to solve issue with in what order services are started and to fix the missing /var/run/lthn directory at boot we are currently using a customized service named custom-lethean-vpn-server.service. We need to restart the service to use the changed configuration files.
 
 ```bash
@@ -1310,7 +1310,7 @@ $ sudo journalctl -u custom-lethean-vpn-server.service -fe
 Should be no error.
 Stop viewing with Ctrl-C
 
-#### Upload sdp.json
+### Upload sdp.json
 When we have modified sdp.json (as we did above) we need to upload it to the sdp server again to make the new VPN service visible in the GUI wallet to allow users to connect. This time we don't need to pay again becuase it was less than one month ago we paid it (if you are quick enough following this guide).
 
 ```bash
@@ -1319,7 +1319,7 @@ $ lvmgmt -U
 You should get this line if it was successful:
 `WARNING:lvmgmt:SDP upload succeeded!`
 
-#### Reboot
+### Reboot
 Before rebooting I have a habit to always install upgrades:
 ```bash
 $ sudo apt-get update
@@ -1330,7 +1330,7 @@ Log in again and check there are no services with errors:
 ```bash
 $ systemctl status
 ```
-### Test your exit node!
+## Test your exit node!
 It should now be ready for use. Connect with Lethean GUI v4 for windows.
 Sheck that you don't have DNS leaks: https://www.dnsleaktest.com/
 Check that you get protected status on top of https://lethean.io/
