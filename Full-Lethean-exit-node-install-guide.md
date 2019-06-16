@@ -540,8 +540,8 @@ After editing the file should look similar to this
    ]
 }
 ```
-### Edit dispatcher.ini file
-Now it is time to take another look at the file /etc/lthn/dispatcher.ini
+## Configure the dispatcher.ini file
+Now it is time to take a look at the file /etc/lthn/dispatcher.ini
 This file together with sdp.json contains configuration that is used by the lthnvpnd (VPN dispatcher) service. 
 
 ```bash
@@ -580,7 +580,7 @@ crtkey=/etc/lthn/ca/certs/ha.both.pem
 
 **NOTE:** _The backend_proxy_server was originally set to localhost:8888 but I have experienced problems with tinyproxy when using localhost instead of 127.0.0.1. Instead of tinyproxy it is also possible to use squid proxy and then the default port is 3128 instead of 8888._
 
-### Setup lethean-vpn-server.service (lthnvpnd daemon)
+## Setup lethean-vpn-server.service (lthnvpnd daemon)
 Start the lethean-vpn-server.service with following command:
 ```bash
 $ sudo systemctl start lethean-vpn-server.service
@@ -608,7 +608,7 @@ We should check that it starts correctly after reboot but now we continue with e
 
 **NOTE:** _I got another issue with startup order of services. Had to do some adjustments to make it work. See github issue [#109](https://github.com/LetheanMovement/lethean-vpn/issues/109)_
 
-### Publish the exit node on the marketplace
+## Publish the exit node on the marketplace
 To make the exit node visible for customers in Lethean GUI wallet, in lthnvpnc client and on nodes.lethean.io we must upload the service description file sdp.json to Lethean SDP server. This is done by using the lvmgmt program like this:
 ```bash
 $ lvmgmt -U
