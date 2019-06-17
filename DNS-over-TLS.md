@@ -48,4 +48,89 @@ docker-compose up -d
 ```
 Next, point your DNS to the IP of your Docker host running the Unbound container.
 
+So we try it:
+```bash
+$ docker-compose up -d
+Creating network "stubby-docker_dns" with the default driver
+Pulling stubby (mvance/stubby:latest)...
+latest: Pulling from mvance/stubby
+54f7e8ac135a: Pull complete
+66170bcb01a5: Pull complete
+5881139a0be6: Pull complete
+a03aecab42b3: Pull complete
+55c847a40f60: Pull complete
+Digest: sha256:e93b3268e8a07b7cce38d22e8b4edfe6cd54b0087edd21692419005e601262c8
+Status: Downloaded newer image for mvance/stubby:latest
+Pulling unbound (mvance/unbound:1.9.1-stubby)...
+1.9.1-stubby: Pulling from mvance/unbound
+54f7e8ac135a: Already exists
+3eccb92b6ccd: Pull complete
+a70020235b32: Pull complete
+87c7b21b9491: Pull complete
+f8d023a3f8fb: Pull complete
+4cdd69e842f9: Pull complete
+7fe28bf832ab: Pull complete
+Digest: sha256:31154ca953ed07cfd0b1c411f5fe745aae3f29f496691cb6f89c21ec5a408db4
+Status: Downloaded newer image for mvance/unbound:1.9.1-stubby
+Creating stubby-docker_stubby_1 ... done
+Creating stubby-docker_unbound_1 ... error
+
+ERROR: for stubby-docker_unbound_1  Cannot start service unbound: driver failed programming external connectivity on endpoint stubby-docker_unbound_1 (fd86825918aa736aa63edf8392b2c7f745b32ae8e95b621a1d1d1b3c57a8d9ad): Error starting userland proxy: listen udp 0.0.0.0:53: bind: address already in use
+
+ERROR: for unbound  Cannot start service unbound: driver failed programming external connectivity on endpoint stubby-docker_unbound_1 (fd86825918aa736aa63edf8392b2c7f745b32ae8e95b621a1d1d1b3c57a8d9ad): Error starting userland proxy: listen udp 0.0.0.0:53: bind: address already in use
+ERROR: Encountered errors while bringing up the project.
 ```
+
+It downloads docker images from docker-hub and tried to start the containers. I got an error when starting unbound container because I already have unbound running on this machine. Docker is forwarding the container to localhost and it conflicts with local unbound. I could stop unbound.service but I don't want it to forward to localhost so I edit docker-compose.yml and remove ports section. First make sure container is stopped:
+```bash
+$ docker-compose down
+```
+Then edit docker-compose.yml file
+```bash
+$ nano docker-compose.yml
+```
+Made it look like this:
+```bash
+version: '3'
+services:
+  stubby:
+    image: "mvance/stubby:latest"
+    networks:
+     - dns
+    restart: unless-stopped
+  unbound:
+    image: "mvance/unbound:1.9.1-stubby"
+    depends_on:
+      - "stubby"
+    networks:
+     - dns
+    volumes:
+      - ./unbound/a-records.conf:/opt/unbound/etc/unbound/a-records.conf:ro
+    restart: unless-stopped
+
+networks:
+  dns:
+```
+The difference between original is that i removed this:
+```bash
+    ports:
+     - "53:53/udp"
+```
+These lines tells docker to forward port 53 to localhost and it cause the conflict with my unbound.service
+
+So we try to start it again (this time it does not need to download containers, already done):
+```bash
+$ docker-compose up -d
+Creating network "stubby-docker_dns" with the default driver
+Creating stubby-docker_stubby_1 ... done
+Creating stubby-docker_unbound_1 ... done
+```
+It looks like it started successfully!
+OK then how to use it?
+According to the README
+
+> Next, point your DNS to the IP of your Docker host running the Unbound container.
+
+How do I know "the IP of your Docker host running the Unbound container"? It is possible to look it up but I want to set a specific known IP-address and to be sure it is used every time. I fiddlered around quite a bit to make this work and ended up creating a dedicated network bridge in docker for DNS servers and set fixed ip addresses for each container. All this is controlled by editing the docker-compose.yml file.
+
+So first stop the containers `docker-compose down` and edit the docker-compose.yml file until it looks like this:
