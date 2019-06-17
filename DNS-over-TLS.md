@@ -111,12 +111,12 @@ services:
 networks:
   dns:
 ```
-The difference between original is that i removed this:
+The difference between original is that I removed this:
 ```bash
     ports:
      - "53:53/udp"
 ```
-These lines tells docker to forward port 53 to localhost and it cause the conflict with my unbound.service
+These lines tells docker to forward port 53 to localhost and it cause the conflict with my unbound.service. So by removing the lines it won't forward anything to localhost and there won't be any more conflicts.
 
 So we try to start it again (this time it does not need to download containers, already done):
 ```bash
