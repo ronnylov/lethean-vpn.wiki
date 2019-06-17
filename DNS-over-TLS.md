@@ -14,3 +14,15 @@ Installing Stubby on debian involves compiling from source code and may be a bit
 
 > This allows you to run a Stubby for better DNS over TLS support than Unbound provides without losing the performance benefits of having a local caching DNS resolver.
 
+### Install Docker and Docker-Compose
+On debian Linux we install docker and docker-compose by following official docker documentation. Take a look at the docker documentation how to [install Docker CE on debian](https://docs.docker.com/install/linux/docker-ce/debian/). Install Docker CE as described there.
+
+You need to do the [post-installation steps for Linux](https://docs.docker.com/install/linux/linux-postinstall/). The steps can be summarized as:
+```bash
+$ sudo groupadd docker
+$ sudo usermod -aG docker lthn
+$ sudo systemctl enable docker
+```
+
+They also have instructions about how to [install Docker Compose](https://docs.docker.com/compose/install/). Click on the Linux tab at "Install Compose" section to see instructions how to do it on Linux. Install docker-compose according to their instructions.
+
