@@ -26,3 +26,13 @@ $ sudo systemctl enable docker
 
 They also have instructions about how to [install Docker Compose](https://docs.docker.com/compose/install/). Click on the Linux tab at "Install Compose" section to see instructions how to do it on Linux. Install docker-compose according to their instructions.
 
+### Disable docker iptables support and ipv6
+Docker have its own mamagement of iptables firewall which is in conflict with our own customized iptables firewall setup. To get full contol over iptables we must disable iptables management by docker. IPv6 support seems to be disabled by default in docker but to be sure we add this to configuration too.
+
+Docker official documentation [Docker and iptables](https://docs.docker.com/network/iptables/).
+
+> To prevent Docker from manipulating the iptables policies at all, set the iptables key to false in /etc/docker/daemon.json. This is inappropriate for most users, because the iptables policies then need to be managed by hand.
+
+Well it is not inappropriate for us because we want to manage iptables by hand.
+
+Take a look at docker documentation how to [Enable IPv6 support](https://docs.docker.com/config/daemon/ipv6/), but we do it the other way around and disable it.
