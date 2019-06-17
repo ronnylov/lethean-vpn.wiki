@@ -40,4 +40,8 @@ sudo reboot
 ```
 Wait for the server to reboot and then login as lthn user.
 
-To check that docker works you can follow 
+Verify that Docker CE is installed correctly by running the `hello-world` image.
+```bash
+$ docker run hello-world
+```
+This command downloads a test image and runs it in a container. When the container runs, it prints an informational message and exits.
