@@ -16,3 +16,36 @@ Installing Stubby on debian involves compiling from source code and may be a bit
 
 ## Install Docker and Docker Compose
 You need docker and docker-compose to follow this guide. If you have not already installed it you can take a look at our [Docker and Docker Compose](https://github.com/ronnylov/lethean-vpn/wiki/Docker-and-Docker-Compose) guide.
+
+## Install stubby-docker
+First we create the directory structure. I make a hidden directory .docker-compose with sub-directory dns and then switch to this directory:
+```bash
+$ mkdir -p .docker-compose/dns
+$ cd .docker-compose/dns
+```
+If you don't already have git installed you must install it:
+```bash
+$ sudo apt-get update
+$ sudo apt-get upgrade
+$ sudo apt-get install git
+```
+Now we clone the github repository for stubby-docker. It will download the files from github.
+```bash
+$ git clone https://github.com/MatthewVance/stubby-docker.git
+```
+It should have created a sub-directory stubby-docker. So whe change to this directory and take a look.
+```bash
+$ cd stubby-docker
+$ ls
+docker-compose.yml  LICENSE  README.md  stubby  unbound
+```
+So the files are there. Let's look at [README](https://github.com/MatthewVance/stubby-docker/blob/master/README.md)
+It say:
+
+Run these containers with the following command:
+```bash
+docker-compose up -d
+```
+Next, point your DNS to the IP of your Docker host running the Unbound container.
+
+```
