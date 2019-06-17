@@ -14,5 +14,5 @@ Installing Stubby on debian involves compiling from source code and may be a bit
 
 > This allows you to run a Stubby for better DNS over TLS support than Unbound provides without losing the performance benefits of having a local caching DNS resolver.
 
-## Install Docker and Docker-Compose
+## Install Docker and Docker Compose
 You need docker and docker-compose to follow this guide. If you have not already installed it you can take a look at our [Docker and Docker Compose](https://github.com/ronnylov/lethean-vpn/wiki/Docker-and-Docker-Compose) guide.
