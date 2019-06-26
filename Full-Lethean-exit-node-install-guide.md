@@ -218,7 +218,7 @@ Height 210625 / 452801
 The refresh might take a while but normally it is quick. It is the wallet syncing with the blockchain and the deploy script have just done that. Let it complete. You really want to be able to use this wallet because it is here you receive the payments to your exit node. If you want you can copy the wallet files (use the scp command or WinSCP if you are on Windows) and use them in your GUI wallet at home to access your funds on the exit node. However it is still good to know how to use the command line wallet. Once the refresh is completed you can learn more by entering help command in the wallet. Stop the wallet by Writing exit and press enter.
 
 ## Setup of lethean-wallet-vpn-rpc
-This is already taken care of by the deploy script. You might want to change to another daemon host (change remote node) or use local daemon so it is good to know how to change it if needed. Now we just take a look.
+The configuration is already taken care of by the deploy script. You might want to change to another daemon host (change remote node) or use local daemon so it is good to know how to change it if needed. Now we just take a look.
 ```bash
 $ cat /etc/default/lethean-wallet-vpn-rpc
 RPCPORT=13660
