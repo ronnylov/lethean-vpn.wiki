@@ -238,7 +238,7 @@ RPCLOGIN="lthnrpcuser:rpcpass"
 LETHEANWALLET="/var/lib/lthn/supereasynode"
 ```
 
-**NOTE:** _See "Using local Lethean daemon (optional)" below if you want to use local daemon instead of remote node. For now we don't change anything in /etc/default/lethean-wallet-vpn-rpc. Above was only for information._
+**NOTE:** _See [Using local Lethean daemon (optional)](https://github.com/ronnylov/lethean-vpn/wiki/Full-Lethean-exit-node-install-guide#using-local-lethean-daemon-optional) below if you want to use local daemon instead of remote node. For now we don't change anything in /etc/default/lethean-wallet-vpn-rpc. Above was only for information._
 
 Now is a good time to test if the lethean-wallet-vpn-rpc service can be started without any error. If you use local daemon you should have lethean-daemon running first and wait until blockchain is fully synced. But here we use the remote node so we don't have to wait for the letheand to sync.
 
