@@ -186,45 +186,15 @@ $ sudo custom-lthn-easy-deploy-node.sh &> deploy.log
 ```
 The command may take a while because it generates certificates that need some time of calculation. It does also sync the wallet with blockchain data. Just be patient until the command is completed. It may need several minutes.
 
-When completed check the file with:
+When completed check the first 250 lines (adjust if needed) of the file with:
 ```bash
-$ cat deploy.log
+$ head -n 250 deploy.log
 ```
-**NOTE:** _Here we got following error, after installing on clean debian 9:_
-_"dispatcher.ini already exists! Stopping. To continue, remove old /etc/lthn/dispatcher.ini and run again by yourself!"_
-Github issue [#111](https://github.com/LetheanMovement/lethean-vpn/issues/111)
+The file ends with a long log of wallet syncing which is not so interesting to see for now, that is why we limit to see first 250 lines. Check if you see any errors. 
 
-To fix this error we delete the file  /etc/lthn/dispatcher.ini
-```bash
-$ sudo rm /etc/lthn/dispatcher.ini
-```
-Delete deploy.log file and run the deploy script again:
-```bash
-$ rm deploy.log
-$ sudo custom-lthn-easy-deploy-node.sh &> deploy.log
-```
-
-When completed check the file with:
-```bash
-$ cat deploy.log
-```
 The file contains all information needed to get access to the coins in the wallet (the 25 Words for recovery). Please write the 25 Words down at a safe place before deleting this file. Or store the file at a safe place. Also make backup of the generatted wallet.key file (here supereasynode.key) and your wallet password. You also would like to keep the your wallet address. 
 
-**NOTE:** _Got "unable to write 'random state'" messages in the deploy.log file_
-
-**NOTE2:** _haproxy.service is still running after executing lthn-easy-deploy-node as root. The part of the script that stop and disable haproxy.service and openvpn.service does not seem to work. Tinyproxy.service is running though._
-
-Github issue [#112](https://github.com/LetheanMovement/lethean-vpn/issues/112)
-
-Temporary fix: Stop and disable haproxy.service and openvpn.service manually
-```bash
-$ sudo systemctl stop haproxy.service
-$ sudo systemctl disable haproxy.service
-$ sudo systemctl stop openvpn.service
-$ sudo systemctl disable openvpn.service
-```
-
-## Syncronize the wallet with blockchain and test that it works
+## Check that the new generated wallet works (optional but recommended)
 The wallet files are stored in the directory /var/lib/lthn
 We can take a look:
 ```bash
@@ -232,7 +202,7 @@ $ ls /var/lib/lthn/
 ha  log  ovpn  run  supereasynode  supereasynode.address.txt  supereasynode.keys
 ```
 
-To confirm that the wallet is OK we can try it with the command line wallet lethean-wallet-cli using sync.lethean.io as daemon host. Use the wallet password entered in WALLETPASS variable in the custom-lthn-easy-deploy-node.sh file above.
+To confirm that the wallet is OK we can try it with the command line wallet lethean-wallet-cli using sync.lethean.io as daemon host. Use the wallet password entered in WALLETPASS variable in the custom-lthn-easy-deploy-node.sh file above. If you did not change the wallet file it should be /var/lib/lthn/wallet instead of /var/lib/lthn/supereasynode.
 ```bash
 $ lethean-wallet-cli --daemon-host sync.lethean.io --wallet-file /var/lib/lthn/supereasynode
 Lethean 'Congo' (v3.1.0-89c3f11)
