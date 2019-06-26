@@ -156,7 +156,7 @@ And now we can edit our copy using the nano editor
 ```bash
 $ sudo nano /usr/bin/custom-lthn-easy-deploy-node.sh
 ```
-Let's say we want our node to be named SuperEasyNode, have our own wallet password "sdriuwe589ns9e8" and wallet name "supereasynode". We want to use sync.lethean.io as daemon host (as default) and change the CA password to "syriymnw49". Let's also set certificate name CACN to "SuperEasyNode". We want to change te Proxy port to 8081 because many port scanners is abusing port 8080 so we want to use some other port. We must change the endpoint to use our exit node address or domain name. As discussed earlier we can say we have the name usnode.extremenet.com. The PROVTYPE is set to "residental" if you have the exit node at home. If you rent a server from a server host it is not residental so we set it to commercial because we rent a VPS in this case. So with all this info we edit the contents in the variables as follows (leave the rest of the file untouched):
+At minimum you must change ENDPOINT which is IP address or FQDN to your exit node. It is recommended to set your own passwords, especially for your wallet. You may want to change your wallet file name but it is not necessary. Here is an example how it can look like after editing some variables:
 ```bash
 # Set defaults. Can be overriden by env variables
 [ -z "$LTHNPREFIX" ] && LTHNPREFIX=/
@@ -165,12 +165,16 @@ Let's say we want our node to be named SuperEasyNode, have our own wallet passwo
 [ -z "$DAEMON_HOST" ] && DAEMON_HOST="sync.lethean.io"
 [ -z "$WALLETFILE" ] && WALLETFILE="/var/lib/lthn/supereasynode"
 [ -z "$WALLETPASS" ] && WALLETPASS="sdriuwe589ns9e8"
+[ -z "$WALLETRPCUSER" ] && WALLETRPCUSER="lthnrpcuser"
+[ -z "$WALLETRPCPASS" ] && WALLETRPCPASS="rpcpass"
+[ -z "$WALLETRPCHOST" ] && WALLETRPCHOST="127.0.0.1"
+[ -z "$WALLETRPCPORT" ] && WALLETRPCPORT="13660"
+[ -z "$WALLETRESTOREHEIGHT" ] && WALLETRESTOREHEIGHT="464227"
 [ -z "$CAPASS" ] && CAPASS=syriymnw49
 [ -z "$CACN" ] && CACN=SuperEasyNode
 [ -z "$ENDPOINT" ] && ENDPOINT="usnode.extremenet.com"
 [ -z "$PORT" ] && PORT="8081"
 [ -z "$PROVTYPE" ] && PROVTYPE="commercial"
-
 ```
 Please don't just copy these settings. Choose your own settings you want to use on your own exit node!
 Save the script file in nano with Crtrl-O and then exit nano with Crtrl-X
