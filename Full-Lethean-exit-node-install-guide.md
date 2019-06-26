@@ -215,48 +215,30 @@ Use "help" command to see the list of available commands.
 Starting refresh...
 Height 210625 / 452801
 ```
-The refresh might take a while. It is the wallet syncing with the blockchain. Let it complete. You really want to be able to use this wallet because it is here you receive the payments to your exit node. If you want you can copy the wallet files (use the scp command or WinSCP if you are on Windows) and use them in your GUI wallet at home to access your funds on the exit node. However it is still good to know how to use the command line wallet. Once the refresh is completed you can learn more by entering help command in the wallet. Stop the wallet by Writing exit and press enter.
+The refresh might take a while but normally it is quick. It is the wallet syncing with the blockchain and the deploy script have just done that. Let it complete. You really want to be able to use this wallet because it is here you receive the payments to your exit node. If you want you can copy the wallet files (use the scp command or WinSCP if you are on Windows) and use them in your GUI wallet at home to access your funds on the exit node. However it is still good to know how to use the command line wallet. Once the refresh is completed you can learn more by entering help command in the wallet. Stop the wallet by Writing exit and press enter.
 
 ## Setup of lethean-wallet-vpn-rpc
-The exit node use automatic control of incoming transactions of LTHN cryptocurrency to the wallet before it accept incoming VPN connections. To programmatically control the wallet we need a wallet version specialized for remote programmatically usage. The lethean-wallet-vpn-rpc service enables an API (Applicaion Programming Interface) that can be used by other software to control the wallet functions programatically. RPC stands for Remote Programming Client.
-
-There is a lethean-wallet-vpn-rpc.service unit file for systemd. This service use settings that are stored in the file /etc/default/lethean-wallet-vpn-rpc. However by some reason the settings entered in the deploy script have not been copied to the default settings file. 
-
-**NOTE:** _Created github issue [#110](https://github.com/LetheanMovement/lethean-vpn/issues/110) for this to make the setup easier._
-
-So we do it manually:
-
+This is already taken care of by the deploy script. You might want to change to another daemon host (change remote node) or use local daemon so it is good to know how to change it if needed. Now we just take a look.
 ```bash
-$ sudo nano /etc/default/lethean-wallet-vpn-rpc
-```
-
-It looks like this when opened:
-```bash
-LETHEANWALLET=/var/lib/lthn/wallet
+$ cat /etc/default/lethean-wallet-vpn-rpc
 RPCPORT=13660
-
-# To redirect to global daemon
-#DAEMONHOST=sync.lethean.io
-DAEMONHOST=localhost
-
-RPCLOGIN="user:pass"
-
-WALLETPASS="walletpass"
-```
-If you changed WALLETFILE in the deploy script you need to change LETHEANWALLET here. Since we are not using a local daemon we need to change DAEMONHOST. WALLETPASS should be set to same as the password for the wallet. Here is an example how we may do it:
-```bash
-LETHEANWALLET=/var/lib/lthn/supereasynode
-RPCPORT=13660
-
-# To redirect to global daemon
-DAEMONHOST=sync.lethean.io
-#DAEMONHOST=localhost
-
-RPCLOGIN="user:pass"
-
+DAEMONHOST=sync.lethan.io
 WALLETPASS="sdriuwe589ns9e8"
+WALLETRPCURI="http://127.0.0.1:13660/json_rpc"
+RPCLOGIN="lthnrpcuser:rpcpass"
+LETHEANWALLET="/var/lib/lthn/supereasynode"
 ```
-If you change RPCLOGIN you need to also change dispatcher.ini to use that as wallet-username and wallet-password variables to the same.
+The only thing you normally might want to change here is DAEMONHOST. Here is an example how to change to localhost if you deside to run a local daemon instead of remote node:
+```bash
+RPCPORT=13660
+DAEMONHOST=localhost
+WALLETPASS="sdriuwe589ns9e8"
+WALLETRPCURI="http://127.0.0.1:13660/json_rpc"
+RPCLOGIN="lthnrpcuser:rpcpass"
+LETHEANWALLET="/var/lib/lthn/supereasynode"
+```
+
+**NOTE:** _See "Using local Lethean daemon (optional)" below if you want to use local daemon instead of remote node. For now we don't change anything in /etc/default/lethean-wallet-vpn-rpc. Above was only for information._
 
 Now is a good time to test if the lethean-wallet-vpn-rpc service can be started without any error. If you use local daemon you should have lethean-daemon running first and wait until blockchain is fully synced. But here we use the remote node so we don't have to wait for the letheand to sync.
 
@@ -276,39 +258,12 @@ $ cat /var/log/lthn/wallet-vpn-rpc.log
 ```
 It should not show any errors at bottom of the file (there may be old errors from previous runs still left in the file).
 
-## Setup tinyproxy
-
-**NOTE:** _If the ConnectPort settings could be setup automatically by the deploy script we could remove manual setup of tinyproxy. See github issue [#114](https://github.com/LetheanMovement/lethean-vpn/issues/114)._
+## Setup tinyproxy (optional, only if needed)
+Tinyproxy should already be set up enabled and running and set up to work properly on most web sites. Some websites might use websockets or other non-standard ports. If your users have problems because of blocked ports this can be fixed like following:
 
 First stop tinyproxy.service in case it is running.
 ```bash
 $ sudo systemctl stop tinyproxy.service
-```
-
-Now we can take a look at the content of the tinyproxy configuration file:
-```bash
-$ cat /etc/tinyproxy/tinyproxy.conf
-```
-These lines are interesting:
-```bash
-#
-# ConnectPort: This is a list of ports allowed by tinyproxy when the
-# CONNECT method is used.  To disable the CONNECT method altogether, set
-# the value to 0.  If no ConnectPort line is found, all ports are
-# allowed (which is not very secure.)
-#
-# The following two ports are used by SSL.
-#
-ConnectPort 443
-ConnectPort 563
-```
-There is no reason to connect to port 563. This port is used for NNTP over TLS/SSL and we don't want to allow that.
-We should also allow port 80 for http and port 8443 to make Tradeogre work properly. Speedtest.net use ports 8080 and 5060 to measure speed but port 8080 might be good to not open because it can be abused by proxy scanners. You decide but I choose following settings in that section:
-```bash
-ConnectPort 80
-ConnectPort 443
-ConnectPort 5060
-ConnectPort 8443
 ```
 Edit the file as usual with nano
 ```bash
@@ -336,11 +291,7 @@ By using the -x option in curl we can specify a proxy address to use to load the
 ```bash
 $ curl -x http://127.0.0.1:8888 -L https://www.youtube.com
 ```
-This should load html code that should fill your screen with text. If that works the proxy can be used by lethean-vpn, as specified in dispatcher.ini file. You may need to edit a line in dispatcher.ini to avoid issues with tinyproxy. Probably ipv6 issues that may cause problems if you don't change it: 
-
-backend_proxy_server=127.0.0.1:8888
-
-**NOTE:** _See github issue [#113](https://github.com/LetheanMovement/lethean-vpn/issues/113)_
+This should load html code that should fill your screen with text. If that works the proxy can be used by lethean-vpn
 
 ## Configure the sdp.json file
 
