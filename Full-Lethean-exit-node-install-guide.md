@@ -184,7 +184,7 @@ It is good to save the output when the script run because it show important info
 ```bash
 $ sudo custom-lthn-easy-deploy-node.sh &> deploy.log
 ```
-The command may take a while because it generates certificates that need some time of calculation. Just be patient until the command is completed. It may need several minutes.
+The command may take a while because it generates certificates that need some time of calculation. It does also sync the wallet with blockchain data. Just be patient until the command is completed. It may need several minutes.
 
 When completed check the file with:
 ```bash
