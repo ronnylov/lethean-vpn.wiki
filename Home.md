@@ -1,6 +1,8 @@
 Welcome to the lethean-vpn wiki!
 
 ## Installation guides
+[Initial Debian Linux setup before using Lethean](https://github.com/ronnylov/lethean-vpn/wiki/Initial-Debian-Linux-setup)
+
 [Full Lethean exit node install guide](https://github.com/ronnylov/lethean-vpn/wiki/Full-Lethean-exit-node-install-guide)
 
 [How to install Docker and Docker Compose](https://github.com/ronnylov/lethean-vpn/wiki/Docker-and-Docker-Compose)
