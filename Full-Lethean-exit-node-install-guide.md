@@ -492,8 +492,8 @@ provider-name=SuperEasyNode
 provider-terms=See https://www.extremenet.com
 
 wallet-address=iz4GWcmt8BVbct3GhaEBNAJBknfb2yL1iQkCcfDgnEm2g3q7UrwukXoMteJGhUyFAyME6QNMFJddQ1jUdJBEQR6U2jQi1Z2zn
-wallet-username=user
-wallet-password=pass
+wallet-username=lthnrpcuser
+wallet-password=rpcpass
 
 [service-1A]
 name=My very special proxy service
