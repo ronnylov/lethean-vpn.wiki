@@ -1,7 +1,7 @@
 Welcome to the lethean-vpn wiki!
 
 ## Installation guides
-[Initial Debian Linux setup before using Lethean](https://github.com/ronnylov/lethean-vpn/wiki/Initial-Debian-Linux-setup)
+[Initial Debian Linux setup](https://github.com/ronnylov/lethean-vpn/wiki/Initial-Debian-Linux-setup)
 
 [Full Lethean exit node install guide](https://github.com/ronnylov/lethean-vpn/wiki/Full-Lethean-exit-node-install-guide)
 
