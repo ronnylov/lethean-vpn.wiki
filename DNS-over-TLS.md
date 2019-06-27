@@ -242,7 +242,7 @@ We can try the same command again and see if unbound is using cashe to make repe
 ```
 It works!
 
-If we have problems we can check if stubby is working. Stubby is configured to use port 8053 here. Which port a container is using can be checked by `docker ps` command. We have set the stubby container to use IP address 172.28.0.11 in docker-compose.yml. Unbound is talking with stubby over port 8053 but we can do it manyally directly with drill command making the request on IP and port of stubby:
+If we have problems we can check if stubby is working. Stubby is configured to use port 8053 here. Which port a container is using can be checked by `docker ps` command. We have set the stubby container to use IP address 172.28.0.111 in docker-compose.yml. Unbound is talking with stubby over port 8053 but we can do it manyally directly with drill command making the request on IP and port of stubby:
 
 ```bash
 $ drill @172.28.0.111 -p 8053  lethean.io
