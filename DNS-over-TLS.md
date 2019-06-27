@@ -162,7 +162,6 @@ services:
         ipv4_address: 172.28.0.11
     volumes:
       - ./unbound/a-records.conf:/opt/unbound/etc/unbound/a-records.conf:ro
-      - ./unbound/unbound.conf:/opt/unbound/etc/unbound/unbound.conf:ro
     restart: unless-stopped
 
 networks:
