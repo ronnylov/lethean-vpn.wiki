@@ -639,20 +639,20 @@ push "block-outside-dns"
 Save the file in nano editor with Ctrl-O and exit nano with Ctrl-X.
 
 ### Restart lethean VPN server daemon
-Since we have made workarounds to solve issue with in what order services are started and to fix the missing /var/run/lthn directory at boot we are currently using a customized service named custom-lethean-vpn-server.service. We need to restart the service to use the changed configuration files.
+We need to restart the service to use the changed configuration files.
 
 ```bash
-$ sudo systemctl restart custom-lethean-vpn-server.service
+$ sudo systemctl restart lethean-vpn-server.service
 ```
 Check that there are no errors:
 ```bash
-$ systemctl status custom-lethean-vpn-server.service
+$ systemctl status lethean-vpn-server.service
 ```
 Should be no fail. Should be "active (running)" in green colour.
 
 Check logs:
 ```bash
-$ sudo journalctl -u custom-lethean-vpn-server.service -fe
+$ sudo journalctl -u lethean-vpn-server.service -fe
 ```
 Should be no error.
 Stop viewing with Ctrl-C
