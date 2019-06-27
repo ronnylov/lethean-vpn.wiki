@@ -268,7 +268,7 @@ lethean.io.     300     IN      A       198.49.23.144
 
 ```
 
-To use stubby-unbound as default system DNS resolver we set the nameserver in /etc/resolv.conf to address 172.28.0.11. This will make tinyproxy use this nameserver. To make OpenVPN services use it you can set the dns in the dispatcher.ini file. Another option is using iptables to forward all DNS requests from VPN clients to only use this IP address if you want to make sure only secure DNS is used.
+To use stubby-docker as default system DNS resolver we set the nameserver in /etc/resolv.conf to address 172.28.0.11. This will make tinyproxy use this nameserver. To make OpenVPN services use it you can set the dns in the dispatcher.ini file. Another option is using iptables to forward all DNS requests from VPN clients to only use this IP address if you want to make sure only secure DNS is used.
 
 ## Change DNS provider 
 There are a number of public DNS providers that support DNS over TLS. You can check which providers support DNS over TLS on [Wikipedia](https://en.wikipedia.org/wiki/Public_recursive_name_server). In this example we want to use [CleanBrowsing](https://cleanbrowsing.org/guides/dnsovertls) Security Filter to get a basic protection against phishing, malware and malicious domains. They also have Family Filter and Adult Filter options if you want to give your VPN clients additional protection options. Another provider that have malware proteqtion is [Quad9](https://www.quad9.net/faq/#Does_Quad9_support_DNS_over_TLS).
@@ -277,7 +277,7 @@ To change stubby configuration we need to edit the stybby.yml file:
 ```bash
 $ sudo nano /home/lthn/.docker-compose/dns/stubby-docker/stubby/stubby.yml
 ```
-The default configuration in stubby-unbound docker setup is set to use cloudflare DNS over TLS servers, both ipv4 and ipv6. Since we have disabled ipv6 in the docker-compose.yml we should remove The ipv6 upstreams in stubby.yml. So remove all lines below following comment:
+The default configuration in stubby-docker setup is set to use cloudflare DNS over TLS servers, both ipv4 and ipv6. Since we have disabled ipv6 in the docker-compose.yml we should remove The ipv6 upstreams in stubby.yml. So remove all lines below following comment:
 ```bash
 ####### IPv6 addresses ######
 ```
