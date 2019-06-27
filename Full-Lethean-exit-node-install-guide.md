@@ -292,7 +292,6 @@ Now we enable the service to make it autostart at boot.
 $ sudo systemctl enable lethean-vpn-server.service
 Created symlink /etc/systemd/system/multi-user.target.wants/lethean-vpn-server.service → /lib/systemd/system/lethean-vpn-server.service.
 ```
-Check that it starts correctly after reboot.
 
 ## Publish the exit node on the marketplace
 To make the exit node visible for customers in Lethean GUI wallet, in lthnvpnc client and on nodes.lethean.io we must upload the service description file sdp.json to Lethean SDP server. This is done by using the lvmgmt program like this:
