@@ -349,9 +349,10 @@ $ systemctl status
 Everything should work and there should be no errors.
 
 ## Using local Lethean daemon (optional)
-Start Lethean daemon
+Start and enable Lethean daemon to autostart after boot.
 ```bash
 $ sudo systemctl start lethean-daemon.service
+$ sudo systemctl enable lethean-daemon.service
 ```
 You might have to wait several hours for it to download blockchain and syncing to blockchain. I have not been able to fully test this yet using debian pacages because I have not large enough disk drive on my VPS server. You would need more than the 20 GB I have.
 
