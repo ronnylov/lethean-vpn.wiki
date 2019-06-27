@@ -356,6 +356,23 @@ $ sudo systemctl enable lethean-daemon.service
 ```
 You might have to wait several hours for it to download blockchain and syncing to blockchain. I have not been able to fully test this yet using debian pacages because I have not large enough disk drive on my VPS server. You would need more than the 20 GB I have.
 
+To check the status of the syncing process:
+```bash
+$ letheand status
+
+!! We are fast syncing blockchain now. Please wait until synced.
+Pid of sync process: 1259
+
+** Blockchain daemon is not running
+* Blockchain data:
+total 9.4G
+drwxr-xr-x 2 lthn lthn 4.0K Jun 27 17:21 .
+drwxrwx--- 8 lthn lthn 4.0K Jun 27 17:21 ..
+-rw------- 1 lthn lthn 9.4G Jun 27 17:37 data.mdb.part
+-rw-r--r-- 1 lthn lthn  11K Jun 27 17:21 data.mdb.zsync
+```
+It is self explaining :-)
+
 ### Change from remote daemon to local daemon
 Edit /etc/default/lethean-wallet-vpn-rpc file:
 ```bash
