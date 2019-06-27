@@ -186,8 +186,16 @@ Changes we made:
 
 **NOTE:** _We need to setup iptables to allow the docker containers on the new br_dns bridge adapter to talk with internet and local services. See firewall setup._
 
-In iptables.sh these lines should be uncommented:
+In iptables.sh these lines should be uncommented to allow outgoing traffic from the docker interfaces:
 ```bash
 iptables -A fw-interfaces -i docker0 -j ACCEPT
 iptables -A fw-interfaces -i br_dns -j ACCEPT
+```
+Also these lines in iptables.sh to forward connections to internet from the docker interfaces:
+```bash
+# Docker
+iptables -t nat -A POSTROUTING -s 172.17.0.1/16 -o $EXTIF -j MASQUERADE
+
+# Special docker bridge br_dns used for DNS servers and tinyproxy containers
+iptables -t nat -A POSTROUTING -s 172.28.0.1/24 -o $EXTIF -j MASQUERADE
 ```
