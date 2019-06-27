@@ -282,4 +282,57 @@ The default configuration in stubby-unbound docker setup is set to use cloudflar
 ```bash
 ####### IPv6 addresses ######
 ```
+A quick way to remove a line in nano is Ctrl-K when cursor is placed on the line to be removed.
 
+Then we replace all the lines under IPv4 upstream addresses to use CleanBrowsing Security Filter DNS over TLS:
+```bash
+####### IPv4 addresses ######
+## Cleanbrowsing Security Filter 185.228.168.9 and 185.228.169.9
+  - address_data: 185.228.169.9
+    tls_auth_name: "security-filter-dns.cleanbrowsing.org"
+  - address_data: 185.228.168.9
+    tls_auth_name: "security-filter-dns.cleanbrowsing.org"
+```
+Save the file in nano with Ctrl-O and exit nano with Ctrl-X.
+
+To start using the new settings we need to restart stubby-unbound with docker-compose:
+```bash
+lthn@pl01:~/.docker-compose/dns/stubby-docker/stubby$ docker-compose down
+Stopping stubby-docker_unbound_1 ... done
+Stopping stubby-docker_stubby_1  ... done
+Removing stubby-docker_unbound_1 ... done
+Removing stubby-docker_stubby_1  ... done
+Removing network stubby-docker_dns
+lthn@pl01:~/.docker-compose/dns/stubby-docker/stubby$ docker-compose up -d
+Creating network "stubby-docker_dns" with driver "bridge"
+Creating stubby-docker_stubby_1 ... done
+Creating stubby-docker_unbound_1 ... done
+lthn@pl01:~/.docker-compose/dns/stubby-docker/stubby$
+```
+Let's test it:
+```bash
+lthn@pl01:~/.docker-compose/dns/stubby-docker/stubby$ drill lethean.io
+;; ->>HEADER<<- opcode: QUERY, rcode: NOERROR, id: 4166
+;; flags: qr rd ra ; QUERY: 1, ANSWER: 4, AUTHORITY: 0, ADDITIONAL: 0
+;; QUESTION SECTION:
+;; lethean.io.  IN      A
+
+;; ANSWER SECTION:
+lethean.io.     300     IN      A       198.185.159.144
+lethean.io.     300     IN      A       198.49.23.145
+lethean.io.     300     IN      A       198.185.159.145
+lethean.io.     300     IN      A       198.49.23.144
+
+;; AUTHORITY SECTION:
+
+;; ADDITIONAL SECTION:
+
+;; Query time: 791 msec
+;; SERVER: 172.28.0.11
+;; WHEN: Thu Jun 27 16:04:43 2019
+;; MSG SIZE  rcvd: 92
+```
+And if we try it again the Query time should decrease to 0 ms when it is cached by unbound.
+
+Nice, it works!
+Now reboot and check if you can drill it again after rebooting. Everything should work.
