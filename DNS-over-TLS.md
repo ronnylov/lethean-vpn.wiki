@@ -134,3 +134,48 @@ According to the README
 How do I know "the IP of your Docker host running the Unbound container"? It is possible to look it up but I want to set a specific known IP-address and to be sure it is used every time. I fiddlered around quite a bit to make this work and ended up creating a dedicated network bridge in docker for DNS servers and set fixed ip addresses for each container. All this is controlled by editing the docker-compose.yml file.
 
 So first stop the containers `docker-compose down` and edit the docker-compose.yml file until it looks like this:
+```bash
+version: '3'
+services:
+  stubby:
+    sysctls:
+      - net.ipv6.conf.all.disable_ipv6=1
+      - net.ipv6.conf.default.disable_ipv6=1
+      - net.ipv6.conf.lo.disable_ipv6=1
+    image: "mvance/stubby:latest"
+    networks:
+      dns:
+        ipv4_address: 172.28.0.111
+    volumes:
+      - ./stubby/stubby.yml:/opt/stubby/etc/stubby/stubby.yml:ro
+    restart: unless-stopped
+  unbound:
+    sysctls:
+      - net.ipv6.conf.all.disable_ipv6=1
+      - net.ipv6.conf.default.disable_ipv6=1
+      - net.ipv6.conf.lo.disable_ipv6=1
+    image: "mvance/unbound:1.9.1-stubby"
+    depends_on:
+      - "stubby"
+    networks:
+      dns:
+        ipv4_address: 172.28.0.11
+    volumes:
+      - ./unbound/a-records.conf:/opt/unbound/etc/unbound/a-records.conf:ro
+      - ./unbound/unbound.conf:/opt/unbound/etc/unbound/unbound.conf:ro
+    restart: unless-stopped
+
+networks:
+  dns:
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+      -
+        subnet: 172.28.0.0/24
+    driver_opts:
+      com.docker.network.bridge.name: br_dns
+
+```
+Changes we made:
+* sysctls was added to disable ipv6 inside the containers. Used as tweak to maybe get better performance and maybe less problems if this is used on a server without ipv6 networks enabled.
