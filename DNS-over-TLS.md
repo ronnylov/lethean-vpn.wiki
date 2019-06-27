@@ -279,5 +279,7 @@ To change stubby configuration we need to edit the stybby.yml file:
 $ sudo nano /home/lthn/.docker-compose/dns/stubby-docker/stubby/stubby.yml
 ```
 The default configuration in stubby-unbound docker setup is set to use cloudflare DNS over TLS servers, both ipv4 and ipv6. Since we have disabled ipv6 in the docker-compose.yml we should remove The ipv6 upstreams in stubby.yml. So remove all lines below following comment:
-`####### IPv6 addresses ######`
+```bash
+####### IPv6 addresses ######
+```
 
