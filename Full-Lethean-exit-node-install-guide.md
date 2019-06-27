@@ -286,95 +286,13 @@ $ sudo journalctl -u lethean-vpn-server.service -fe
 ```
 To stop viewing log press Ctrl-C
 
-**NOTE:** _There was some problems at the time of writing this guide. See issue [#102](https://github.com/LetheanMovement/lethean-vpn/issues/102). Did the workaround described in the issue and could continue._
-
 This time it started correctly so no debugging was needed.
 Now we enable the service to make it autostart at boot.
 ```bash
 $ sudo systemctl enable lethean-vpn-server.service
 Created symlink /etc/systemd/system/multi-user.target.wants/lethean-vpn-server.service → /lib/systemd/system/lethean-vpn-server.service.
 ```
-
-We should check that it starts correctly after reboot but now we continue with exit node setup.
-
-**NOTE:** _I got another issue with startup order of services. Had to do some adjustments to make it work. See github issue [#109](https://github.com/LetheanMovement/lethean-vpn/issues/109)_
-
-### Workorounds to fix issues #102 and #109
-Following files are created and used instead of original services:
-
-/etc/systemd/system/custom-lethean-wallet-vpn-rpc.service
-```bash
-[Unit]
-Description=LTHN wallet VPN RPC daemon
-Wants=network-online.target
-After=syslog.target network.target network-online.target lethean-daemon.servic
-
-[Service]
-EnvironmentFile=/etc/default/lethean-wallet-vpn-rpc
-Type=simple
-WorkingDirectory=/var/lib/lthn
-ExecStartPre=/bin/rm -f /var/lib/lthn/lethean-wallet-vpn-rpc.*.login
-ExecStart=/usr/bin/lethean-wallet-vpn-rpc --vpn-rpc-bind-port ${RPCPORT} --password ${WALLETPASS} --rpc-login ${RPCLOGIN} --daemon-host ${DAEMONHOST} --wallet-file ${LETHEANWALLET} --log-file /var/log/lthn/wallet-vpn-rpc.log
-
-User=lthn
-Group=lthn
-Restart=always
-RestartSec=10
-StandardOutput=syslog
-StandardError=syslog
-
-[Install]
-WantedBy=multi-user.target
-```
-
-/etc/systemd/system/custom-lethean-vpn-server.service
-```bash
-[Unit]
-Description=LTHN VPN server
-ConditionPathExists=/usr/bin/lthnvpnd
-Requires=custom-lethean-wallet-vpn-rpc.service
-After=syslog.target custom-lethean-wallet-vpn-rpc.service
-
-[Service]
-EnvironmentFile=/etc/default/lethean-vpn-server
-Type=simple
-ExecStartPre=/bin/sleep 10
-ExecStartPre=/usr/bin/sudo /home/lthn/fixdir.sh
-ExecStart=/usr/bin/lthnvpnd $LTHNVPND_ARGS
-ExecStopPost=/bin/rm -f /var/run/lthn/lthnvpnd.pid
-User=lthn
-Restart=always
-RestartSec=20
-StandardOutput=syslog
-StandardError=syslog
-PIDFile=/var/run/lthn/lthnvpnd.pid
-
-[Install]
-WantedBy=multi-user.target
-```
-
-/home/lthn/fixdir.sh
-```bash
-#!/bin/bash
-mkdir -p  /var/run/lthn
-chown lthn:lthn /var/run/lthn -R
-chmod 770 /var/run/lthn
-```
-The script is made executable
-```bash
-$ chmod +x /home/lthn/fixdir.sh
-```
-Original services are disabled
-```bash
-$ sudo systemctl disable lethean-wallet-vpn-rpc.service
-$ sudo systemctl disable lethean-vpn-server.service
-```
-The customized replacement services are enabled
-```bash
-$ sudo systemctl enable custom-lethean-wallet-vpn-rpc.service
-$ sudo systemctl enable custom-lethean-vpn-server.service
-```
-Then reboot
+Check that it starts correctly after reboot.
 
 ## Publish the exit node on the marketplace
 To make the exit node visible for customers in Lethean GUI wallet, in lthnvpnc client and on nodes.lethean.io we must upload the service description file sdp.json to Lethean SDP server. This is done by using the lvmgmt program like this:
