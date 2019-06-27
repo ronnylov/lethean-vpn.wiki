@@ -185,3 +185,9 @@ Changes we made:
 * networks was customized in order to set static IPv4 addresses to each container
 
 **NOTE:** _We need to setup iptables to allow the docker containers on the new br_dns bridge adapter to talk with internet and local services. See firewall setup._
+
+In iptables.sh these lines should be uncommented:
+```bash
+iptables -A fw-interfaces -i docker0 -j ACCEPT
+iptables -A fw-interfaces -i br_dns -j ACCEPT
+```
