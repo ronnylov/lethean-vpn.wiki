@@ -180,7 +180,7 @@ networks:
 Changes we made:
 * sysctls was added to disable ipv6 inside the containers. Used as tweak to maybe get better performance and maybe less problems if this is used on a server without ipv6 networks enabled.
 
-* volumes added mounts for configuration files in order to customize the setup
+* volumes added mount for stubby configuration files in order to customize the setup (to make it possible change DNS host)
 
 * networks was customized in order to set static IPv4 addresses to each container
 
@@ -199,3 +199,74 @@ iptables -t nat -A POSTROUTING -s 172.17.0.1/16 -o $EXTIF -j MASQUERADE
 # Special docker bridge br_dns used for DNS servers and tinyproxy containers
 iptables -t nat -A POSTROUTING -s 172.28.0.1/24 -o $EXTIF -j MASQUERADE
 ```
+
+Now let's try it. First we go to the directory where we placed the docker-compose.yml file. For example:
+```bash
+$ cd /home/lthn/.docker-compose/dns/stubby-docker
+```
+Now we start the docker-compose containers in daemon mode. This will also make them autostart after reboot.
+```bash
+$ docker-compose up -d
+Creating network "stubby-docker_dns" with driver "bridge"
+Creating stubby-docker_stubby_1 ... done
+Creating stubby-docker_unbound_1 ... done
+```
+Now we use the drill command (or dig if you prefer that) to ask the DNS server on IP-address 172.28.0.11 (which was the IP address we set up for the unbound docker container) to lookup information about lethean.io.
+
+```bash
+$  drill @172.28.0.11  lethean.io
+;; ->>HEADER<<- opcode: QUERY, rcode: NOERROR, id: 59466
+;; flags: qr rd ra ; QUERY: 1, ANSWER: 4, AUTHORITY: 0, ADDITIONAL: 0
+;; QUESTION SECTION:
+;; lethean.io.  IN      A
+
+;; ANSWER SECTION:
+lethean.io.     300     IN      A       198.185.159.145
+lethean.io.     300     IN      A       198.49.23.144
+lethean.io.     300     IN      A       198.49.23.145
+lethean.io.     300     IN      A       198.185.159.144
+
+;; AUTHORITY SECTION:
+
+;; ADDITIONAL SECTION:
+
+;; Query time: 351 msec
+;; SERVER: 172.28.0.11
+;; WHEN: Thu Jun 27 14:30:23 2019
+;; MSG SIZE  rcvd: 92
+```
+
+We can try the same command again and see if unbound is using cashe to make repeated requests faster. Use up arrow in terminal to get last command then press enter. Take a look at Query time:
+```bash
+;; Query time: 0 msec
+```
+It works!
+
+If we have problems we can check if stubby is working. Stubby is configured to use port 8053 here. Which port a container is using can be checked by `docker ps` command. We have set the stubby container to use IP address 172.28.0.11 in docker-compose.yml. Unbound is talking with stubby over port 8053 but we can do it manyally directly with drill command making the request on IP and port of stubby:
+
+```bash
+$ drill @172.28.0.111 -p 8053  lethean.io
+;; ->>HEADER<<- opcode: QUERY, rcode: NOERROR, id: 60074
+;; flags: qr rd ra ; QUERY: 1, ANSWER: 4, AUTHORITY: 0, ADDITIONAL: 0
+;; QUESTION SECTION:
+;; lethean.io.  IN      A
+
+;; ANSWER SECTION:
+lethean.io.     300     IN      A       198.49.23.145
+lethean.io.     300     IN      A       198.185.159.144
+lethean.io.     300     IN      A       198.185.159.145
+lethean.io.     300     IN      A       198.49.23.144
+
+;; AUTHORITY SECTION:
+
+;; ADDITIONAL SECTION:
+
+;; Query time: 70 msec
+;; EDNS: version 0; flags: do ; udp: 1452
+;; SERVER: 172.28.0.111
+;; WHEN: Thu Jun 27 14:40:30 2019
+;; MSG SIZE  rcvd: 143
+
+```
+
+To use stubby-unbound as default system DNS resolver we set the nameserver in /etc/resolv.conf to address 172.28.0.11. This will make tinyproxy use this nameserver. To make OpenVPN services use it you can set the dns in the dispatcher.ini file. Another option is using iptables to forward all DNS requests from VPN clients to only use this IP address if you want to make sure only secure DNS is used.
