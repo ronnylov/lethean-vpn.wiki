@@ -179,3 +179,7 @@ networks:
 ```
 Changes we made:
 * sysctls was added to disable ipv6 inside the containers. Used as tweak to maybe get better performance and maybe less problems if this is used on a server without ipv6 networks enabled.
+
+* volumes added mounts for configuration files in order to customize the setup
+
+* networks was customized in order to set static IPv4 addresses to each container
