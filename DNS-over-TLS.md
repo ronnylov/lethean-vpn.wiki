@@ -183,3 +183,5 @@ Changes we made:
 * volumes added mounts for configuration files in order to customize the setup
 
 * networks was customized in order to set static IPv4 addresses to each container
+
+**NOTE:** _We need to setup iptables to allow the docker containers on the new br_dns bridge adapter to talk with internet and local services. See firewall setup._
