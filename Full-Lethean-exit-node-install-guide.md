@@ -101,27 +101,9 @@ Height 210625 / 452801
 The refresh might take a while but normally it is quick. It is the wallet syncing with the blockchain and the deploy script have just done that. Let it complete. You really want to be able to use this wallet because it is here you receive the payments to your exit node. If you want you can copy the wallet files (use the scp command or WinSCP if you are on Windows) and use them in your GUI wallet at home to access your funds on the exit node. However it is still good to know how to use the command line wallet. Once the refresh is completed you can learn more by entering help command in the wallet. Stop the wallet by Writing exit and press enter.
 
 ## Setup of lethean-wallet-vpn-rpc
-The configuration is already taken care of by the deploy script. You might want to change to another daemon host (change remote node) or use local daemon so it is good to know how to change it if needed. Now we just take a look.
-```bash
-$ cat /etc/default/lethean-wallet-vpn-rpc
-RPCPORT=13660
-DAEMONHOST=sync.lethan.io
-WALLETPASS="sdriuwe589ns9e8"
-WALLETRPCURI="http://127.0.0.1:13660/json_rpc"
-RPCLOGIN="lthnrpcuser:rpcpass"
-LETHEANWALLET="/var/lib/lthn/supereasynode"
-```
-The only thing you normally might want to change here is DAEMONHOST. Here is an example how to change to localhost if you deside to run a local daemon instead of remote node:
-```bash
-RPCPORT=13660
-DAEMONHOST=localhost
-WALLETPASS="sdriuwe589ns9e8"
-WALLETRPCURI="http://127.0.0.1:13660/json_rpc"
-RPCLOGIN="lthnrpcuser:rpcpass"
-LETHEANWALLET="/var/lib/lthn/supereasynode"
-```
+The configuration is already taken care of by the deploy script. 
 
-**NOTE:** _See [Using local Lethean daemon (optional)](https://github.com/ronnylov/lethean-vpn/wiki/Full-Lethean-exit-node-install-guide#using-local-lethean-daemon-optional) below if you want to use local daemon instead of remote node. For now we don't change anything in /etc/default/lethean-wallet-vpn-rpc. Above was only for information._
+**NOTE:** _See [Using local Lethean daemon (optional)](https://github.com/ronnylov/lethean-vpn/wiki/Full-Lethean-exit-node-install-guide#using-local-lethean-daemon-optional) below if you want to use local daemon instead of remote node. You could also change to another remote daemon in similar way. For now we don't change anything in /etc/default/lethean-wallet-vpn-rpc._
 
 Now is a good time to test if the lethean-wallet-vpn-rpc service can be started without any error. If you use local daemon you should have lethean-daemon running first and wait until blockchain is fully synced. But here we use the remote node so we don't have to wait for the letheand to sync.
 
