@@ -371,7 +371,13 @@ drwxrwx--- 8 lthn lthn 4.0K Jun 27 17:21 ..
 -rw------- 1 lthn lthn 9.4G Jun 27 17:37 data.mdb.part
 -rw-r--r-- 1 lthn lthn  11K Jun 27 17:21 data.mdb.zsync
 ```
-It is self explaining :-)
+You can also take a live look at the letheand.log file
+```bash
+$ tail -f /var/log/lthn/letheand.log
+```
+When you get a line that say `SYNCHRONIZED OK` the daemon is in sync with the blockchain.
+
+To stop watching it press Ctrl-C.
 
 ### Change from remote daemon to local daemon
 Edit /etc/default/lethean-wallet-vpn-rpc file:
@@ -380,16 +386,12 @@ $ sudo nano /etc/default/lethean-wallet-vpn-rpc
 ```
 Change the DAEMONHOST to localhost, similar to this:
 ```bash
-LETHEANWALLET=/var/lib/lthn/supereasynode
 RPCPORT=13660
-
-# To redirect to global daemon
-#DAEMONHOST=sync.lethean.io
 DAEMONHOST=localhost
-
-RPCLOGIN="user:pass"
-
 WALLETPASS="sdriuwe589ns9e8"
+WALLETRPCURI="http://127.0.0.1:13660/json_rpc"
+RPCLOGIN="lthnrpcuser:rpcpass"
+LETHEANWALLET="/var/lib/lthn/supereasynode"
 ```
 Restart the lethean-wallet-vpn-rpc.service and lethean-vpn-server.service.
 ```bash
