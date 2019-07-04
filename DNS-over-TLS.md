@@ -18,10 +18,10 @@ Installing Stubby on debian involves compiling from source code and may be a bit
 You need docker and docker-compose to follow this guide. If you have not already installed it you can take a look at our [Docker and Docker Compose](https://github.com/ronnylov/lethean-vpn/wiki/Docker-and-Docker-Compose) guide.
 
 ## Install stubby-docker
-First we create the directory structure. I make a hidden directory .docker-compose with sub-directory dns and then switch to this directory:
+First we create the directory structure. I make a hidden directory .docker-compose and then switch to this directory:
 ```bash
-$ mkdir -p .docker-compose/dns
-$ cd .docker-compose/dns
+$ mkdir .docker-compose/dns
+$ cd .docker-compose
 ```
 If you don't already have git installed you must install it:
 ```bash
