@@ -296,21 +296,20 @@ Save the file in nano with Ctrl-O and exit nano with Ctrl-X.
 
 To start using the new settings we need to restart stubby-unbound with docker-compose:
 ```bash
-lthn@pl01:~/.docker-compose/dns/stubby-docker/stubby$ docker-compose down
+lthn@pl01:~/.docker-compose/stubby-docker/stubby$ docker-compose down
 Stopping stubby-docker_unbound_1 ... done
 Stopping stubby-docker_stubby_1  ... done
 Removing stubby-docker_unbound_1 ... done
 Removing stubby-docker_stubby_1  ... done
 Removing network stubby-docker_dns
-lthn@pl01:~/.docker-compose/dns/stubby-docker/stubby$ docker-compose up -d
+lthn@pl01:~/.docker-compose/stubby-docker/stubby$ docker-compose up -d
 Creating network "stubby-docker_dns" with driver "bridge"
 Creating stubby-docker_stubby_1 ... done
 Creating stubby-docker_unbound_1 ... done
-lthn@pl01:~/.docker-compose/dns/stubby-docker/stubby$
 ```
 Let's test it:
 ```bash
-lthn@pl01:~/.docker-compose/dns/stubby-docker/stubby$ drill lethean.io
+lthn@pl01:~/.docker-compose/stubby-docker/stubby$ drill lethean.io
 ;; ->>HEADER<<- opcode: QUERY, rcode: NOERROR, id: 4166
 ;; flags: qr rd ra ; QUERY: 1, ANSWER: 4, AUTHORITY: 0, ADDITIONAL: 0
 ;; QUESTION SECTION:
