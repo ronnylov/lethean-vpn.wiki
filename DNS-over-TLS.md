@@ -20,7 +20,7 @@ You need docker and docker-compose to follow this guide. If you have not already
 ## Install stubby-docker
 First we create the directory structure. I make a hidden directory .docker-compose and then switch to this directory:
 ```bash
-$ mkdir .docker-compose/dns
+$ mkdir .docker-compose
 $ cd .docker-compose
 ```
 If you don't already have git installed you must install it:
