@@ -210,7 +210,7 @@ Creating network "stubby-docker_dns" with driver "bridge"
 Creating stubby-docker_stubby_1 ... done
 Creating stubby-docker_unbound_1 ... done
 ```
-Now we use the drill command (or dig if you prefer that) to ask the DNS server on IP-address 172.28.0.11 (which was the IP address we set up for the unbound docker container) to lookup information about lethean.io.
+Now we use the drill command (or dig if you prefer that) to ask the DNS server on IP-address 172.28.0.11 (which was the IP address we set up for the unbound docker container) to lookup information about lethean.io. The drill utility can be installed on debian by installing the package ldnsutils.
 
 ```bash
 $  drill @172.28.0.11  lethean.io
