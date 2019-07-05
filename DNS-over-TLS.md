@@ -142,6 +142,7 @@ services:
       - net.ipv6.conf.all.disable_ipv6=1
       - net.ipv6.conf.default.disable_ipv6=1
       - net.ipv6.conf.lo.disable_ipv6=1
+      - net.ipv6.conf.eth0.disable_ipv6=1
     image: "mvance/stubby:latest"
     networks:
       dns:
@@ -154,6 +155,7 @@ services:
       - net.ipv6.conf.all.disable_ipv6=1
       - net.ipv6.conf.default.disable_ipv6=1
       - net.ipv6.conf.lo.disable_ipv6=1
+      - net.ipv6.conf.eth0.disable_ipv6=1
     image: "mvance/unbound:1.9.1-stubby"
     depends_on:
       - "stubby"
