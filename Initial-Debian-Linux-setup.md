@@ -1,4 +1,4 @@
-You can rent a VPS online and remotely control it over ssh. If you are a windows user you can use [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html). Connect to the ip address of your server. If you connect from a Linux machine you can do it like this:
+You can rent a VPS online and remotely control it over ssh. If you are a windows user you can use [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html). Windows 10 has a [built in ssh client](https://www.howtogeek.com/336775/how-to-enable-and-use-windows-10s-built-in-ssh-commands/). Connect to the ip address of your server. If you connect from a Linux machine you can do it like this:
 ```bash
 ssh root@125.124.123.122
 ```
