@@ -1,5 +1,7 @@
 To follow this guide you need basic knowledge how to use Linux by command line interface. We are using a fresh installed debian 9 64-bit Linux installation. 
 
+**NOTE:** _This guide was written before the release of Debian 10 Buster. There are not yet any Lethean paxkages for Debian Buster. Make sure to use Debian 9, Stretch. Make sure any references to stable in /etc/apt/sources.list is changed to stretch or oldstable before upgrading or installing any packages_ 
+
 ## Initial Debian Linux setup
 You should setup a normal user named lthn, give him sudo access and make your system secure.
 Detailed instructions can be read [here](https://github.com/ronnylov/lethean-vpn/wiki/Initial-Debian-Linux-setup).
